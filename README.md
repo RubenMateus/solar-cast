@@ -23,5 +23,5 @@ The Supabase tables and access rules are in `supabase/migrations`. To test them 
 
 ```sh
 createdb solarcast_test
-psql -d solarcast_test -v ON_ERROR_STOP=1 -q -f supabase/tests/stub.sql -f supabase/migrations/20261229190000_initial_schema.sql -f supabase/tests/access.sql
+psql -d solarcast_test -v ON_ERROR_STOP=1 -q -f supabase/tests/stub.sql -f supabase/migrations/20261229193445_initial_schema.sql -f supabase/tests/access.sql
 ```
