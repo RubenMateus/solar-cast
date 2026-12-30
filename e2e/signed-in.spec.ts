@@ -1,23 +1,8 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { fillSetup, saveSetup, signIn } from "./steps";
 
 // Every sign-in is a new user, so each test starts with nothing saved.
-test.beforeEach(async ({ page }) => {
-  await page.goto("/login");
-  await page.getByRole("button", { name: "Continue with Google" }).click();
-  await expect(page.getByRole("heading", { name: "Your setup" })).toBeVisible();
-});
-
-async function saveSetup(page: Page) {
-  const panels = page.getByRole("group", { name: "Panel group 1" });
-  await panels.getByLabel("Name").fill("Garage");
-  await panels.getByLabel("Power (kWp)").fill("6,42");
-  await panels.getByLabel("Tilt (°)").fill("30");
-  await page.getByLabel("Inverter power (kW)").fill("10");
-  await page.getByLabel("Latitude").fill("38.7");
-  await page.getByLabel("Longitude").fill("-9.1");
-  await page.getByRole("button", { name: "Save setup" }).click();
-  await expect(page.getByText("Home · 6.42 kWp")).toBeVisible();
-}
+test.beforeEach(({ page }) => signIn(page));
 
 test("saves a setup and forecasts for it", async ({ page }) => {
   await saveSetup(page);
@@ -57,4 +42,26 @@ test("signs out", async ({ page }) => {
   await expect(page.getByText("This is an example roof.")).toBeVisible();
   await page.goto("/settings");
   await expect(page).toHaveURL("/login");
+});
+
+test("skips the sign-in page when already signed in", async ({ page }) => {
+  await page.goto("/login");
+  await expect(page).toHaveURL("/settings");
+});
+
+test("changes the language in settings", async ({ page }) => {
+  await page.getByRole("button", { name: "Português" }).click();
+  await expect(page.getByRole("button", { name: "Português" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("html")).toHaveAttribute("lang", /^pt/);
+});
+
+test("shows a friendly page when there is no weather, and recovers", async ({ page }) => {
+  await fillSetup(page);
+  await page.getByLabel("Latitude").fill("1");
+  // A place no other test uses, because the stand-in only refuses the first request for each.
+  await page.getByLabel("Longitude").fill((Math.random() * 100).toFixed(6));
+  await page.getByRole("button", { name: "Save setup" }).click();
+  await expect(page.getByText("This page couldn’t load. Try again in a minute.")).toBeVisible();
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByRole("heading", { name: "Next 7 days" })).toBeVisible();
 });

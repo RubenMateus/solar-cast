@@ -15,6 +15,8 @@ test("shows the day you pick", async ({ page }) => {
   await tomorrow.click();
   await expect(tomorrow).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByText("Weak solar day")).toBeVisible();
+  await expect(page.getByText(/^Best hours 10:00–\u2060?15:00$/)).toBeVisible();
+  await expect(page.getByText(/^Too little sun for big appliances/)).toBeVisible();
 });
 
 test("remembers the curve view", async ({ page }) => {

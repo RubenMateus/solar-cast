@@ -18,6 +18,24 @@ const users = new Map<string, User>();
 const lisbonDay = (offset = 0) =>
   new Date(Date.now() + offset * DAY_MS).toLocaleDateString("sv-SE", { timeZone: "Europe/Lisbon" });
 
+/** Homes at this latitude get no weather the first time they ask. */
+const STORMY_LATITUDE = "1";
+const refused = new Set<string>();
+/** Saving a home with this name fails. */
+const UNSAVABLE_PLACE = "Broken";
+/** The only token the evening job accepts. */
+const JOB_TOKEN = "evening-token";
+
+class Refusal extends Error {
+  status: number;
+  code?: string;
+  constructor(status: number, message: string, code?: string) {
+    super(message);
+    this.status = status;
+    this.code = code;
+  }
+}
+
 /** Eight days: a sunny one, a rainy one, then cloudy ones. */
 function weather() {
   const hourly = {
@@ -69,7 +87,13 @@ async function answer(request: IncomingMessage, url: URL): Promise<unknown> {
     return operator === "gte" ? day >= value : operator === "lte" ? day <= value : day === value;
   });
 
-  if (url.pathname.startsWith("/weather/")) return weather();
+  if (url.pathname.startsWith("/weather/")) {
+    if (url.searchParams.get("latitude") === STORMY_LATITUDE && !refused.has(url.search)) {
+      refused.add(url.search);
+      throw new Refusal(429, "Too many requests");
+    }
+    return weather();
+  }
   switch (`${request.method} ${url.pathname}`) {
     case "GET /health": return {};
     case "POST /auth/v1/token": return session();
@@ -80,8 +104,12 @@ async function answer(request: IncomingMessage, url: URL): Promise<unknown> {
       return home ? [home] : [];
     }
     case "POST /rest/v1/rpc/save_settings":
+      if (body.home.place === UNSAVABLE_PLACE) throw new Refusal(503, "The database is down");
       signedIn(request)[1].home = { ...body.home, panel_sections: body.sections };
       return null;
+    case "POST /rest/v1/rpc/homes_due_forecast":
+      if (body.token !== JOB_TOKEN) throw new Refusal(403, "Wrong token", "42501");
+      return [];
     case "GET /rest/v1/last_weather": {
       const { weather } = signedIn(request)[1];
       return weather ? [weather] : [];
@@ -119,7 +147,8 @@ createServer(async (request, response) => {
     if (result === null) response.writeHead(204).end();
     else response.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify(result));
   } catch (error) {
-    console.error(`${request.method} ${request.url}:`, error);
-    response.writeHead(500, { "content-type": "application/json" }).end(JSON.stringify({ message: String(error) }));
+    const { status, code } = error instanceof Refusal ? error : { status: 500, code: undefined };
+    if (status === 500) console.error(`${request.method} ${request.url}:`, error);
+    response.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify({ code, message: String(error) }));
   }
 }).listen(PORT);

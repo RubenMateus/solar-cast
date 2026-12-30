@@ -55,3 +55,35 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+
+  database:
+    name: Database rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 15
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: postgres
+    steps:
+      - uses: actions/checkout@v7
+      # The schedule needs Supabase's scheduler, which plain Postgres doesn't have.
+      - run: >-
+          psql -v ON_ERROR_STOP=1 -q
+          -f supabase/tests/stub.sql
+          $(ls supabase/migrations/*.sql | grep -v schedule | sed 's/^/-f /')
+          -f supabase/tests/access.sql
+          -f supabase/tests/save_settings.sql
+          -f supabase/tests/evening_forecast.sql
