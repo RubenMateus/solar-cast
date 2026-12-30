@@ -27,7 +27,11 @@ npm run dev
 
 Before `npm run dev`, fill in `.env.local` with your Supabase project's URL and publishable key. Both are in the [Supabase dashboard](https://supabase.com/dashboard) under **Connect**. On Vercel, set the same two names under the project's environment variables.
 
-`npm test` runs the forecast tests and `npm run typecheck` checks types.
+`npm test` runs the forecast tests, `npm run lint` runs ESLint and `npm run typecheck` checks types.
+
+`npm run test:e2e` builds the app and tests it in a browser, on desktop and phone sizes. Run `npx playwright install chromium` once first, and use Node.js 22.18 or newer. These tests never touch your database: `e2e/fake-services.mts` stands in for Supabase, Google sign-in and Open-Meteo.
+
+GitHub runs ESLint, the tests, the build, the database tests and the browser tests on every pull request and on `main`.
 
 Sign in with Google and open Settings to add your panels, battery, location and prices. Without that, the app shows an example roof.
 
