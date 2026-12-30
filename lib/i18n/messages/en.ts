@@ -117,6 +117,12 @@ export const en = {
     same: "same as forecast",
     addTotal: "Add total",
     change: "Change",
+    delete: "Delete",
+    deleteQuestion: "Delete everything saved for this day? This can’t be undone.",
+    cancel: "Cancel",
+    deleted: "Deleted.",
+    notDeleted: "That wasn’t deleted. Try again in a minute.",
+    showMore: "Show more",
     errors: {
       day: "Pick a day.",
       future: "Pick today or an earlier day.",

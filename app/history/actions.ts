@@ -40,3 +40,19 @@ export async function saveProduction(_previous: ProductionResult, input: { day: 
     return { notSaved: true };
   }
 }
+
+/** Deletes a day's real total and its saved forecast. Returns whether that worked. */
+export async function deleteDay(day: string): Promise<boolean> {
+  const supabase = await createClient();
+  const userId = await getUserId(supabase);
+  if (!userId) redirect("/login");
+  for (const table of ["daily_forecasts", "daily_production"]) {
+    const { error } = await supabase.from(table).delete().eq("user_id", userId).eq("day", day);
+    if (error) {
+      console.error(`Could not delete from ${table}:`, error);
+      return false;
+    }
+  }
+  revalidatePath("/", "layout");
+  return true;
+}

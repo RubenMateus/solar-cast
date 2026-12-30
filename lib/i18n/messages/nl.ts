@@ -109,6 +109,12 @@ export const nl: Messages = {
     same: "zoals voorspeld",
     addTotal: "Totaal invullen",
     change: "Wijzigen",
+    delete: "Verwijderen",
+    deleteQuestion: "Alles verwijderen wat voor deze dag is opgeslagen? Dit kan niet ongedaan worden gemaakt.",
+    cancel: "Annuleren",
+    deleted: "Verwijderd.",
+    notDeleted: "Dat is niet verwijderd. Probeer het over een minuut opnieuw.",
+    showMore: "Meer tonen",
     errors: {
       day: "Kies een dag.",
       future: "Kies vandaag of een eerdere dag.",

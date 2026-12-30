@@ -109,6 +109,12 @@ export const fi: Messages = {
     same: "ennusteen mukainen",
     addTotal: "Lisää tuotto",
     change: "Muuta",
+    delete: "Poista",
+    deleteQuestion: "Poistetaanko kaikki tälle päivälle tallennettu? Tätä ei voi kumota.",
+    cancel: "Peruuta",
+    deleted: "Poistettu.",
+    notDeleted: "Poistaminen ei onnistunut. Yritä uudelleen minuutin kuluttua.",
+    showMore: "Näytä lisää",
     errors: {
       day: "Valitse päivä.",
       future: "Valitse tämä päivä tai aiempi päivä.",

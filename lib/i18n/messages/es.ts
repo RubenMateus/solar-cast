@@ -109,6 +109,12 @@ export const es: Messages = {
     same: "igual que la previsión",
     addTotal: "Añadir total",
     change: "Cambiar",
+    delete: "Borrar",
+    deleteQuestion: "¿Borrar todo lo guardado para este día? No se puede deshacer.",
+    cancel: "Cancelar",
+    deleted: "Borrado.",
+    notDeleted: "No se ha borrado. Inténtalo de nuevo en un minuto.",
+    showMore: "Mostrar más",
     errors: {
       day: "Elige un día.",
       future: "Elige hoy o un día anterior.",

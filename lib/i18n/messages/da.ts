@@ -109,6 +109,12 @@ export const da: Messages = {
     same: "som prognosen",
     addTotal: "Tilføj",
     change: "Ret",
+    delete: "Slet",
+    deleteQuestion: "Slet alt, der er gemt for denne dag? Det kan ikke fortrydes.",
+    cancel: "Annuller",
+    deleted: "Slettet.",
+    notDeleted: "Det blev ikke slettet. Prøv igen om et minut.",
+    showMore: "Vis flere",
     errors: {
       day: "Vælg en dag.",
       future: "Vælg i dag eller en tidligere dag.",

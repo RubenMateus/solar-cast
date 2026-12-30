@@ -110,6 +110,12 @@ export const pt: Messages = {
     same: "igual à previsão",
     addTotal: "Adicionar total",
     change: "Alterar",
+    delete: "Apagar",
+    deleteQuestion: "Apagar tudo o que está guardado para este dia? Não é possível anular.",
+    cancel: "Cancelar",
+    deleted: "Apagado.",
+    notDeleted: "Não foi apagado. Tente novamente dentro de um minuto.",
+    showMore: "Mostrar mais",
     errors: {
       day: "Escolha um dia.",
       future: "Escolha hoje ou um dia anterior.",

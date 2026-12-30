@@ -109,6 +109,12 @@ export const sv: Messages = {
     same: "enligt prognosen",
     addTotal: "Lägg till",
     change: "Ändra",
+    delete: "Ta bort",
+    deleteQuestion: "Ta bort allt som sparats för den här dagen? Det går inte att ångra.",
+    cancel: "Avbryt",
+    deleted: "Borttaget.",
+    notDeleted: "Det togs inte bort. Försök igen om en minut.",
+    showMore: "Visa fler",
     errors: {
       day: "Välj en dag.",
       future: "Välj i dag eller en tidigare dag.",

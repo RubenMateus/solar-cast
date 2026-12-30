@@ -110,6 +110,12 @@ export const fr: Messages = {
     same: "comme prévu",
     addTotal: "Ajouter le total",
     change: "Modifier",
+    delete: "Effacer",
+    deleteQuestion: "Effacer tout ce qui est enregistré pour ce jour ? Cette action est irréversible.",
+    cancel: "Annuler",
+    deleted: "Effacé.",
+    notDeleted: "La suppression a échoué. Réessayez dans une minute.",
+    showMore: "Afficher plus",
     errors: {
       day: "Choisissez un jour.",
       future: "Choisissez aujourd’hui ou un jour passé.",

@@ -109,6 +109,12 @@ export const pl: Messages = {
     same: "zgodnie z prognozą",
     addTotal: "Dodaj wynik",
     change: "Zmień",
+    delete: "Usuń",
+    deleteQuestion: "Usunąć wszystko, co zapisano dla tego dnia? Tego nie można cofnąć.",
+    cancel: "Anuluj",
+    deleted: "Usunięto.",
+    notDeleted: "Nie udało się usunąć. Spróbuj ponownie za minutę.",
+    showMore: "Pokaż więcej",
     errors: {
       day: "Wybierz dzień.",
       future: "Wybierz dzisiejszy lub wcześniejszy dzień.",

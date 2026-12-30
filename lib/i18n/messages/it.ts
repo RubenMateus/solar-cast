@@ -109,6 +109,12 @@ export const it: Messages = {
     same: "come previsto",
     addTotal: "Aggiungi totale",
     change: "Modifica",
+    delete: "Elimina",
+    deleteQuestion: "Eliminare tutto ciò che è salvato per questo giorno? Non si può annullare.",
+    cancel: "Annulla",
+    deleted: "Eliminato.",
+    notDeleted: "Non è stato eliminato. Riprova tra un minuto.",
+    showMore: "Mostra altri",
     errors: {
       day: "Scegli un giorno.",
       future: "Scegli oggi o un giorno precedente.",

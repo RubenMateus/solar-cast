@@ -110,6 +110,12 @@ export const nb: Messages = {
     same: "som prognosen",
     addTotal: "Legg til",
     change: "Endre",
+    delete: "Slett",
+    deleteQuestion: "Slette alt som er lagret for denne dagen? Dette kan ikke angres.",
+    cancel: "Avbryt",
+    deleted: "Slettet.",
+    notDeleted: "Det ble ikke slettet. Prøv igjen om et minutt.",
+    showMore: "Vis flere",
     errors: {
       day: "Velg en dag.",
       future: "Velg i dag eller en tidligere dag.",

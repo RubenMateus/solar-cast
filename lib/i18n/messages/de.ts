@@ -109,6 +109,12 @@ export const de: Messages = {
     same: "wie vorhergesagt",
     addTotal: "Menge eingeben",
     change: "Ändern",
+    delete: "Löschen",
+    deleteQuestion: "Alles löschen, was für diesen Tag gespeichert ist? Das lässt sich nicht rückgängig machen.",
+    cancel: "Abbrechen",
+    deleted: "Gelöscht.",
+    notDeleted: "Das wurde nicht gelöscht. Versuche es in einer Minute noch einmal.",
+    showMore: "Mehr anzeigen",
     errors: {
       day: "Wähle einen Tag.",
       future: "Wähle heute oder einen früheren Tag.",
