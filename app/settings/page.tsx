@@ -1,3 +1,4 @@
+import { LogOut } from "lucide-react";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -31,7 +32,9 @@ export default async function SettingsPage() {
           <CardContent><LanguagePicker /></CardContent>
         </Card>
         <form action={signOut} className="mt-8">
-          <Button type="submit" variant="ghost">{t.settings.signOut}</Button>
+          <Button type="submit" variant="destructive" className="h-11 w-full text-base">
+            <LogOut aria-hidden /> {t.settings.signOut}
+          </Button>
         </form>
       </div>
     </AppShell>
