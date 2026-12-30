@@ -2,59 +2,60 @@
 
 # Solar Cast
 
-Shows how much energy your solar panels should produce over the coming days.
+Solar Cast tells you how much energy your solar panels should make over the next 7 days, and the best hours to run your appliances.
 
-![The forecast page in light mode with the hourly list, and in dark mode with the hourly curve](docs/images/forecast-page.png)
+**[Open the app](https://solar-cast-delta.vercel.app)**. You can look around with an example roof before signing in.
 
-- Expected kWh and weather for today and the next 6 days
-- How good a solar day it is, and the best hours to run appliances
-- Pick a day, or step through the week with the arrows, to see it hour by hour, as a list or a curve; the app remembers which you prefer
-- Bars change shade as the sun gets stronger
-- Drag the cards into the order you like
-- Type in what your panels really made and compare it with the forecast saved the evening before
-- Every evening at 20:00, a notification in the app says what tomorrow should bring
-- With your electricity prices, estimate what that energy saved you
-- In English, Portuguese, Spanish, French, German, Italian, Polish, Dutch, Finnish, Swedish, Danish and Norwegian, following your browser until you pick one
-- Light or dark, following your device
-- Can be added to your phone's home screen
+![Three phone screens: the forecast for today and the week, the history page with estimated savings, and the list of evening notifications in dark mode](docs/images/app.png)
 
-## Run it
+## What it does
 
-You need Node.js 20.9 or newer.
+- **Forecast:** expected kWh and weather for today and the next 6 days. Pick a day to see it hour by hour, as a list or a curve.
+- **Best hours:** how good a solar day it is, and when to run big appliances such as the dishwasher.
+- **Evening notification:** from 20:00, a message inside the app says what tomorrow should bring.
+- **Forecast and reality:** type in what your panels really made, and compare it with the forecast saved the evening before.
+- **Estimated savings:** add your electricity prices to see what that energy was worth.
+- **Your way:** drag the cards into the order you like. The app comes in 12 languages, follows your device's light or dark mode, and can be added to your phone's home screen.
 
-```sh
-npm install
-cp .env.example .env.local
-npm run dev
-```
+## Get started
 
-Before `npm run dev`, fill in `.env.local` with your Supabase project's URL and publishable key. Both are in the [Supabase dashboard](https://supabase.com/dashboard) under **Connect**. On Vercel, set the same two names under the project's environment variables.
+1. Open the app and sign in with Google.
+2. In **Settings**, add your panels: their power, direction, tilt and efficiency. Add one group for each direction they face.
+3. Add your inverter's power and your location. Battery size and electricity prices are optional.
+4. Save. The forecast is now for your own roof.
 
-`npm test` runs the forecast tests, `npm run lint` runs ESLint and `npm run typecheck` checks types.
+Each day, type in the total your panels made. The app doesn't read it from your inverter.
 
-`npm run test:e2e` builds the app and tests it in a browser, on desktop and phone sizes. Run `npx playwright install chromium` once first, and use Node.js 22.18 or newer. These tests never touch your database: `e2e/fake-services.mts` stands in for Supabase, Google sign-in and Open-Meteo.
+## How the forecast works
 
-GitHub runs ESLint, the tests, the build, the database tests and the browser tests on every pull request and on `main`.
+The app asks the weather service [Open-Meteo](https://open-meteo.com/) how much sun will reach your panels each hour, then works out the energy from your panels' power, their efficiency and temperature, and your inverter's limit.
 
-Sign in with Google and open Settings to add your panels, battery, location and prices. Without that, the app shows an example roof.
+It doesn't know about shade from trees or buildings, or snow on the panels, so real production can be lower.
 
-The interface uses [shadcn/ui](https://ui.shadcn.com/): add components with `npx shadcn@latest add <name>`. Colours are at the top of `app/globals.css`.
+## Services and your data
 
-The app's texts are in `lib/i18n/messages`, one file per language. Add new text to `en.ts` and to every other file under the same name; the type check fails while one is missing. Client components read them with `useLanguage()`, server components with `await getLanguage()`. Write numbers and dates with the helpers that come with them, so they get decimal commas where needed. To add a language, add it to `lib/i18n/languages.ts` and `lib/i18n/messages/index.ts`.
+| Service | What it does here |
+| --- | --- |
+| [Open-Meteo](https://open-meteo.com/) | Gives the weather and sunlight forecast |
+| [Google](https://developers.google.com/identity) | Signs you in |
+| [Supabase](https://supabase.com/) | Stores accounts and saved data |
+| [Vercel](https://vercel.com/) | Runs the app |
 
-The logo is drawn in `app/icon.svg`. If you change it, export `app/favicon.ico`, `app/apple-icon.png` and `public/icon-*.png` again.
+When you sign in, the app stores:
 
-See `docs/design.md` for how the forecast works and what comes next.
+- your Google name, email address and profile picture link
+- your setup: location, panels, inverter, battery and prices
+- the forecast saved each evening, and the totals you type in
+- the latest weather for your home
 
-Weather data by [Open-Meteo](https://open-meteo.com/), CC BY 4.0. Its free tier is for non-commercial use.
+Other users can't see any of it. The app has no ads or visitor tracking of its own. Open-Meteo gets your location and your panels' tilt and direction, but not your name or email.
 
-## Database
+[Services and stored data](docs/data-and-services.md) lists every field, what each service receives, and how to delete your data.
 
-The Supabase tables and access rules are in `supabase/migrations`. To test them on an empty local Postgres database:
+## More documentation
 
-```sh
-createdb solarcast_test
-psql -d solarcast_test -v ON_ERROR_STOP=1 -q -f supabase/tests/stub.sql $(ls supabase/migrations/*.sql | grep -v schedule | sed 's/^/-f /') -f supabase/tests/access.sql -f supabase/tests/save_settings.sql -f supabase/tests/evening_forecast.sql
-```
+- [Services and stored data](docs/data-and-services.md): the APIs used and everything the app keeps
+- [Developer guide](docs/development.md): run, test and change the app
+- [Design notes](docs/design.md): the formulas, and why things work the way they do
 
-The migration ending in `evening_schedule` needs Supabase's scheduler, so the tests skip it. If the app moves to another address, change the address in that schedule.
+Weather data by [Open-Meteo](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
