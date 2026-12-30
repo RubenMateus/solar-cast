@@ -47,6 +47,15 @@ export const es: Messages = {
     noShade: "Las sombras no están incluidas.",
     lastForecast: "El servicio meteorológico no responde. Esta es la última previsión recibida: {time}.",
   },
+  arrange: {
+    move: "Mover: {name}",
+    keys: "Arrastra o usa las teclas de flecha arriba y abajo.",
+    summary: "Resumen del día",
+    left: "Columna izquierda",
+    right: "Columna derecha",
+    wide: "Ancho completo",
+    position: "{position} de {count}",
+  },
   advice: {
     rating: {
       great: "Día solar excelente",

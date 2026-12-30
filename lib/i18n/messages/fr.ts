@@ -48,6 +48,15 @@ export const fr: Messages = {
     noShade: "L’ombre n’est pas prise en compte.",
     lastForecast: "Le service météo ne répond pas. Voici la dernière prévision reçue : {time}.",
   },
+  arrange: {
+    move: "Déplacer : {name}",
+    keys: "Faites glisser ou utilisez les flèches haut et bas du clavier.",
+    summary: "Résumé du jour",
+    left: "Colonne de gauche",
+    right: "Colonne de droite",
+    wide: "Pleine largeur",
+    position: "{position} sur {count}",
+  },
   advice: {
     rating: {
       great: "Excellente journée solaire",

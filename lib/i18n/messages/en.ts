@@ -51,6 +51,18 @@ export const en = {
     noShade: "Shade is not included.",
     lastForecast: "The weather service isn’t answering. This is the last forecast we got: {time}.",
   },
+  arrange: {
+    move: "Move: {name}",
+    /** Read out by screen readers. */
+    keys: "Drag, or use the up and down arrow keys.",
+    /** The card with the expected kWh and the best hours. */
+    summary: "Day summary",
+    /** The three parts of the page on a wide screen. */
+    left: "Left column",
+    right: "Right column",
+    wide: "Full width",
+    position: "{position} of {count}",
+  },
   advice: {
     rating: {
       great: "Great solar day",

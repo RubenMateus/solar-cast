@@ -48,6 +48,15 @@ export const nb: Messages = {
     noShade: "Skygge er ikke medregnet.",
     lastForecast: "Værtjenesten svarer ikke. Dette er den siste prognosen vi fikk: {time}.",
   },
+  arrange: {
+    move: "Flytt: {name}",
+    keys: "Dra, eller bruk pil opp og pil ned.",
+    summary: "Dagens oversikt",
+    left: "Venstre kolonne",
+    right: "Høyre kolonne",
+    wide: "Full bredde",
+    position: "{position} av {count}",
+  },
   advice: {
     rating: {
       great: "Strålende soldag",

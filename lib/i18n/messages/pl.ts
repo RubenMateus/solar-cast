@@ -47,6 +47,15 @@ export const pl: Messages = {
     noShade: "Zacienienie nie jest uwzględnione.",
     lastForecast: "Serwis pogodowy nie odpowiada. To ostatnia otrzymana prognoza: {time}.",
   },
+  arrange: {
+    move: "Przenieś: {name}",
+    keys: "Przeciągnij lub użyj strzałek w górę i w dół.",
+    summary: "Podsumowanie dnia",
+    left: "Lewa kolumna",
+    right: "Prawa kolumna",
+    wide: "Pełna szerokość",
+    position: "{position} z {count}",
+  },
   advice: {
     rating: {
       great: "Świetny dzień słoneczny",

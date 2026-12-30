@@ -47,6 +47,15 @@ export const nl: Messages = {
     noShade: "Schaduw is niet meegerekend.",
     lastForecast: "De weerdienst reageert niet. Dit is de laatste voorspelling die we kregen: {time}.",
   },
+  arrange: {
+    move: "Verplaatsen: {name}",
+    keys: "Sleep of gebruik de pijltoetsen omhoog en omlaag.",
+    summary: "Dagoverzicht",
+    left: "Linkerkolom",
+    right: "Rechterkolom",
+    wide: "Volledige breedte",
+    position: "{position} van {count}",
+  },
   advice: {
     rating: {
       great: "Uitstekende zonnedag",
