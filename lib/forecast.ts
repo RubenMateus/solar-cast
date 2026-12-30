@@ -1,3 +1,5 @@
+import { mainWeather, weatherFromCode, type Weather } from "./weather";
+
 export type SolarSystem = {
   /** Panel power in kWp. */
   peakKw: number;
@@ -13,7 +15,7 @@ export type SolarSystem = {
 };
 
 export type HourForecast = { hour: number; kwh: number; temperature: number | null };
-export type DayForecast = { date: string; kwh: number; hours: HourForecast[] };
+export type DayForecast = { date: string; kwh: number; hours: HourForecast[]; weather: Weather | null };
 
 export type WeatherResponse = {
   timezone: string;
@@ -22,6 +24,7 @@ export type WeatherResponse = {
     global_tilted_irradiance: (number | null)[];
     temperature_2m: (number | null)[];
     wind_speed_10m: (number | null)[];
+    weather_code?: (number | null)[];
   };
 };
 
@@ -39,7 +42,7 @@ export function forecastUrl(system: SolarSystem): string {
   const params = new URLSearchParams({
     latitude: String(system.latitude),
     longitude: String(system.longitude),
-    hourly: "global_tilted_irradiance,temperature_2m,wind_speed_10m",
+    hourly: "global_tilted_irradiance,temperature_2m,wind_speed_10m,weather_code",
     tilt: String(system.tilt),
     // Open-Meteo counts from south: -90 is east, 90 is west.
     azimuth: String(system.azimuth - 180),
@@ -58,8 +61,9 @@ function previousHour(time: string): { date: string; hour: number } {
 }
 
 export function buildForecast(system: SolarSystem, weather: WeatherResponse): DayForecast[] {
-  const { time, global_tilted_irradiance, temperature_2m, wind_speed_10m } = weather.hourly;
+  const { time, global_tilted_irradiance, temperature_2m, wind_speed_10m, weather_code } = weather.hourly;
   const days = new Map<string, DayForecast>();
+  const skies = new Map<string, (Weather | null)[]>();
   const incomplete = new Set<string>();
 
   time.forEach((stamp, i) => {
@@ -72,13 +76,18 @@ export function buildForecast(system: SolarSystem, weather: WeatherResponse): Da
     }
     const temperature = temperature_2m[i];
     const kwh = hourOutput(system, sun, temperature ?? 15, wind_speed_10m[i] ?? 1);
-    const day = days.get(date) ?? { date, kwh: 0, hours: [] };
+    const day = days.get(date) ?? { date, kwh: 0, hours: [], weather: null };
     day.kwh += kwh;
     day.hours.push({ hour, kwh, temperature });
     days.set(date, day);
+    const code = weather_code?.[i];
+    // Weather at night says nothing about production.
+    if (kwh > 0 && code != null) skies.set(date, [...(skies.get(date) ?? []), weatherFromCode(code)]);
   });
 
-  return [...days.values()].filter((day) => !incomplete.has(day.date));
+  return [...days.values()]
+    .filter((day) => !incomplete.has(day.date))
+    .map((day) => ({ ...day, weather: mainWeather(skies.get(day.date) ?? []) }));
 }
 
 export function localNow(timezone: string, now = new Date()): { date: string; hour: number } {

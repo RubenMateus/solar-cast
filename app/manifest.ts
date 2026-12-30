@@ -6,8 +6,8 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "Solar Cast",
     start_url: "/",
     display: "standalone",
-    background_color: "#10161d",
-    theme_color: "#10161d",
+    background_color: "#15110d",
+    theme_color: "#15110d",
     icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }],
   };
 }

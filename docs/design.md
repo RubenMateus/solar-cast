@@ -31,3 +31,5 @@ Not modelled: shade, horizon, and snow or dirt beyond the efficiency factor.
 - **Solcast:** returns PV output directly, but needs an account and has tighter free limits.
 
 Built with Next.js, as a web app that can be added to a phone's home screen.
+
+The look and the shadcn setup are described in `docs/superpowers/specs/2026-12-29-shadcn-redesign-design.md`.

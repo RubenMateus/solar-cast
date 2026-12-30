@@ -33,7 +33,7 @@ describe("forecastUrl", () => {
   );
 });
 
-function response(time: string[], sun: (number | null)[]) {
+function response(time: string[], sun: (number | null)[], codes?: (number | null)[]) {
   return {
     timezone: "Europe/Lisbon",
     hourly: {
@@ -41,6 +41,7 @@ function response(time: string[], sun: (number | null)[]) {
       global_tilted_irradiance: sun,
       temperature_2m: time.map(() => 10),
       wind_speed_10m: time.map(() => 2),
+      weather_code: codes,
     },
   };
 }
@@ -59,6 +60,19 @@ describe("buildForecast", () => {
     const days = buildForecast(system, response(
       ["2026-06-01T12:00", "2026-06-02T12:00", "2026-06-02T13:00"], [500, 500, null]));
     expect(days.map((d) => d.date)).toEqual(["2026-06-01"]);
+  });
+});
+
+describe("a day's weather", () => {
+  const time = ["2026-06-01T01:00", "2026-06-01T02:00", "2026-06-01T12:00"];
+  it("only counts hours with production", () => {
+    const [day] = buildForecast(system, response(time, [0, 0, 500], [95, 95, 0]));
+    expect(day.weather).toBe("clear");
+  });
+  it("is unknown when the service leaves it out", () => {
+    const [day] = buildForecast(system, response(time, [0, 0, 500]));
+    expect(day.weather).toBeNull();
+    expect(day.kwh).toBeGreaterThan(0);
   });
 });
 
