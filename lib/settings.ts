@@ -111,8 +111,14 @@ export async function loadSettings(supabase: SupabaseClient, userId: string): Pr
   return data && toSettings(data);
 }
 
-/** Reads a row of the homes table together with its panel_sections. */
-export function toSettings(home: any): Settings {
+/** A row of the homes table together with its panel_sections. */
+type HomeRow = {
+  place: string; latitude: number; longitude: number; timezone: string;
+  inverter_kw: number; battery_kwh: number | null; import_price: number | null; export_price: number | null;
+  panel_sections: { name: string; peak_kw: number; azimuth: number; tilt: number; efficiency: number }[];
+};
+
+export function toSettings(home: HomeRow): Settings {
   return {
     place: home.place,
     latitude: home.latitude,
@@ -122,7 +128,7 @@ export function toSettings(home: any): Settings {
     batteryKwh: home.battery_kwh,
     importPrice: home.import_price,
     exportPrice: home.export_price,
-    sections: home.panel_sections.map((s: Record<string, never>) => ({
+    sections: home.panel_sections.map((s) => ({
       name: s.name, peakKw: s.peak_kw, azimuth: s.azimuth, tilt: s.tilt, efficiency: s.efficiency,
     })),
   };
