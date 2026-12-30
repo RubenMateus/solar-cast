@@ -1,3 +1,4 @@
+import { LogOut } from "lucide-react";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -19,7 +20,9 @@ export default async function SettingsPage() {
       <div className="mx-auto max-w-xl">
         <SettingsForm saved={await loadSettings(supabase, userId)} />
         <form action={signOut} className="mt-8">
-          <Button type="submit" variant="ghost">Sign out</Button>
+          <Button type="submit" variant="outline" className="h-11 w-full text-base">
+            <LogOut aria-hidden /> Sign out
+          </Button>
         </form>
       </div>
     </AppShell>
