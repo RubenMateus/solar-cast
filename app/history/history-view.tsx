@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { startTransition, useActionState, useRef, useState } from "react";
+import { startTransition, useActionState, useLayoutEffect, useRef, useState } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -23,11 +23,22 @@ export function HistoryView({ history, first, today, initialDay, prices }: Props
   };
   const [day, setDay] = useState(initialDay);
   const [kwh, setKwh] = useState(() => actualFor(initialDay));
+  const dayInput = useRef<HTMLInputElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const errors = result && "errors" in result ? result.errors : {};
   const status = result && ("notSaved" in result ? t.notSaved
     : "saved" in result ? `${longDate(result.saved.day)}: ${result.saved.kwh === null ? t.removed : t.saved}` : null);
   const failed = result !== null && "notSaved" in result;
+
+  // The fields can be used before the page's scripts load, and React doesn't hear about that.
+  useLayoutEffect(() => {
+    const pickedDay = dayInput.current!.value;
+    const typedKwh = input.current!.value;
+    setDay(pickedDay);
+    // A total that nobody typed belongs to the first day, so show the picked day's instead.
+    setKwh((shown) => (typedKwh === shown ? actualFor(pickedDay) : typedKwh));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only for what happened before the scripts loaded
+  }, []);
 
   function pick(next: string) {
     setDay(next);
@@ -58,7 +69,7 @@ export function HistoryView({ history, first, today, initialDay, prices }: Props
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="grid min-w-0 content-start gap-1.5">
                   <Label htmlFor="day">{t.day}</Label>
-                  <Input id="day" type="date" value={day} min={first} max={today} className="h-11 appearance-none"
+                  <Input id="day" ref={dayInput} type="date" value={day} min={first} max={today} className="h-11 appearance-none"
                     aria-invalid={errors.day ? true : undefined} aria-describedby={errors.day ? "day-note" : undefined}
                     onChange={(event) => pick(event.target.value)} />
                   {errors.day && <p id="day-note" className="text-destructive">{fill(t.errors[errors.day], { days: HISTORY_DAYS })}</p>}
