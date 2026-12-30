@@ -18,8 +18,11 @@ You need Node.js 20.9 or newer.
 
 ```sh
 npm install
+cp .env.example .env.local
 npm run dev
 ```
+
+Before `npm run dev`, fill in `.env.local` with your Supabase project's URL and publishable key. Both are in the [Supabase dashboard](https://supabase.com/dashboard) under **Connect**. On Vercel, set the same two names under the project's environment variables.
 
 `npm test` runs the forecast tests and `npm run typecheck` checks types.
 
