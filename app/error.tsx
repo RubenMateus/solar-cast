@@ -13,7 +13,7 @@ export default function ForecastError({ reset }: { reset: () => void }) {
     <AppShell>
       <Card>
         <CardContent className="grid justify-items-start gap-4">
-          <p>The weather service didn’t send a forecast. Try again in a minute.</p>
+          <p>This page couldn’t load. Try again in a minute.</p>
           <Button onClick={retry}>Try again</Button>
         </CardContent>
       </Card>

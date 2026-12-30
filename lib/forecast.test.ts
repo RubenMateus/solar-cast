@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildForecast, forecastUrl, hourOutput, localNow, type SolarSystem } from "./forecast";
+import { buildForecast, combineSections, forecastUrl, hourOutput, localNow, type SolarSystem } from "./forecast";
 
 const system: SolarSystem = {
   peakKw: 4, azimuth: 180, tilt: 15, efficiency: 0.85, inverterKw: 5,
@@ -79,5 +79,21 @@ describe("a day's weather", () => {
 describe("localNow", () => {
   it("uses the panels' time zone", () => {
     expect(localNow("Europe/Lisbon", new Date("2026-06-30T23:30:00Z"))).toEqual({ date: "2026-07-01", hour: 0 });
+  });
+});
+
+describe("combineSections", () => {
+  const day = (date: string, kwh: number[]) => ({
+    date, weather: null, kwh: kwh.reduce((a, b) => a + b, 0),
+    hours: kwh.map((k, i) => ({ hour: 11 + i, kwh: k, temperature: 10 })),
+  });
+  it("adds the sections hour by hour and caps the total at the inverter", () => {
+    const [total] = combineSections([[day("2026-06-01", [2, 4])], [day("2026-06-01", [1, 3])]], 5);
+    expect(total.hours.map((h) => h.kwh)).toEqual([3, 5]);
+    expect(total.kwh).toBe(8);
+  });
+  it("leaves out days that one section has no forecast for", () => {
+    const days = combineSections([[day("2026-06-01", [1]), day("2026-06-02", [1])], [day("2026-06-02", [1])]], 5);
+    expect(days.map((d) => d.date)).toEqual(["2026-06-02"]);
   });
 });

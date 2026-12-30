@@ -112,6 +112,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background font-sans text-foreground;
+    /* Full height, so the background still fills the window when a browser extension colours the page behind it. */
+    @apply min-h-dvh bg-background font-sans text-foreground;
   }
 }
