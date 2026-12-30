@@ -93,7 +93,7 @@ export function HistoryView({ history, first, today, initialDay, prices }: Props
           </CardContent>
         </Card>
       </div>
-      <Days history={history} onEdit={edit} />
+      <Days history={history} today={today} onEdit={edit} />
     </div>
   );
 }
@@ -162,7 +162,7 @@ function Amount({ euros, when }: { euros: string; when: string }) {
   );
 }
 
-function Days({ history, onEdit }: { history: HistoryDay[]; onEdit: (day: string) => void }) {
+function Days({ history, today, onEdit }: { history: HistoryDay[]; today: string; onEdit: (day: string) => void }) {
   const { t: { history: t }, percent: percentText, shortDate, longDate } = useLanguage();
   if (history.length === 0) return null;
   const most = Math.max(...history.flatMap((d) => [d.forecast ?? 0, d.actual ?? 0]));
@@ -178,23 +178,29 @@ function Days({ history, onEdit }: { history: HistoryDay[]; onEdit: (day: string
       <CardContent>
         <ul className="divide-y">
           {history.map(({ day, forecast, actual }) => {
+            const upcoming = day > today;
             const percent = forecast != null && actual != null ? difference(forecast, actual) : null;
             return (
               <li key={day} className="grid gap-1.5 py-3 first:pt-0 last:pb-0">
                 <div className="flex min-h-11 items-center justify-between gap-2">
                   <span className="font-medium">{shortDate(day)}</span>
+                  {upcoming && <span className="text-muted-foreground">{t.tomorrow}</span>}
                   {percent !== null && (
                     <span className="ml-auto text-right text-muted-foreground">
                       {percent === 0 ? t.same : fill(percent > 0 ? t.more : t.less, { percent: percentText(Math.abs(percent)) })}
                     </span>
                   )}
-                  <Button variant={actual == null ? "outline" : "ghost"} className="h-11" onClick={() => onEdit(day)}
-                    aria-label={`${actual == null ? t.addTotal : t.change}: ${longDate(day)}`}>
-                    {actual == null ? t.addTotal : t.change}
-                  </Button>
+                  {!upcoming && (
+                    <Button variant={actual == null ? "outline" : "ghost"} className="h-11" onClick={() => onEdit(day)}
+                      aria-label={`${actual == null ? t.addTotal : t.change}: ${longDate(day)}`}>
+                      {actual == null ? t.addTotal : t.change}
+                    </Button>
+                  )}
                 </div>
-                <Bar label={t.forecast} kwh={forecast} most={most} className="bg-input" />
-                <Bar label={t.made} kwh={actual} most={most} className="bg-strength-3" />
+                {forecast == null
+                  ? <p className="text-muted-foreground">{t.noForecast}</p>
+                  : <Bar label={t.forecast} kwh={forecast} most={most} className="bg-input" />}
+                {!upcoming && <Bar label={t.made} kwh={actual} most={most} className="bg-strength-3" />}
               </li>
             );
           })}

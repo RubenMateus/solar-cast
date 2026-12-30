@@ -100,6 +100,7 @@ export const fi: Messages = {
     offForecast: "ero ennusteeseen",
     totals: "Tuotto: {actual} kWh. Ennuste: {forecast} kWh. Verrattuja päiviä: {days}.",
     dayByDay: "Päivä päivältä",
+    tomorrow: "Huomenna",
     forecast: "Ennuste",
     made: "Tuotto",
     none: "ei tietoa",

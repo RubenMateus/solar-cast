@@ -22,6 +22,7 @@ test("adds and changes the total of an older day", async ({ page }) => {
   await expect(page.getByRole("status")).toContainText("Saved.");
   await expect(page.getByText("7.5 kWh")).toBeVisible();
   // No forecast was saved for that day, so there is nothing to compare.
+  await expect(page.getByText("No forecast was saved for this day.")).toBeVisible();
   await expect(page.getByText(/^Each evening at 20:00/)).toBeVisible();
 
   await page.getByLabel("Day", { exact: true }).fill(lisbonDay(-1));
@@ -48,4 +49,14 @@ test("points out totals and days that can't be right", async ({ page }) => {
   await total.fill("5");
   await save.click();
   await expect(page.getByText("Pick today or an earlier day.")).toBeVisible();
+});
+
+test("shows tomorrow's saved forecast, without asking for its total", async ({ page }) => {
+  await saveSetup(page);
+  await page.goto("/history");
+  const tomorrow = page.getByRole("listitem").first();
+  await expect(tomorrow).toContainText("Tomorrow");
+  await expect(tomorrow).toContainText("10.0 kWh");
+  await expect(tomorrow.getByRole("button")).toHaveCount(0);
+  await expect(page.getByRole("listitem").nth(1).getByRole("button", { name: /^Add total: / })).toBeVisible();
 });

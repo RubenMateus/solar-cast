@@ -108,6 +108,7 @@ export const en = {
     offForecast: "difference from forecast",
     totals: "Made: {actual} kWh. Forecast: {forecast} kWh. Days compared: {days}.",
     dayByDay: "Day by day",
+    tomorrow: "Tomorrow",
     forecast: "Forecast",
     made: "Made",
     none: "none",

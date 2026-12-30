@@ -100,6 +100,7 @@ export const sv: Messages = {
     offForecast: "skillnad mot prognosen",
     totals: "Producerat: {actual} kWh. Prognos: {forecast} kWh. Jämförda dagar: {days}.",
     dayByDay: "Dag för dag",
+    tomorrow: "I morgon",
     forecast: "Prognos",
     made: "Producerat",
     none: "saknas",

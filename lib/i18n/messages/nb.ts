@@ -101,6 +101,7 @@ export const nb: Messages = {
     offForecast: "forskjell fra prognosen",
     totals: "Produsert: {actual} kWh. Prognose: {forecast} kWh. Sammenlignede dager: {days}.",
     dayByDay: "Dag for dag",
+    tomorrow: "I morgen",
     forecast: "Prognose",
     made: "Produsert",
     none: "mangler",

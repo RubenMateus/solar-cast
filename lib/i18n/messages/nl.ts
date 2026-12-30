@@ -100,6 +100,7 @@ export const nl: Messages = {
     offForecast: "verschil met de voorspelling",
     totals: "Opgewekt: {actual} kWh. Voorspeld: {forecast} kWh. Vergeleken dagen: {days}.",
     dayByDay: "Dag voor dag",
+    tomorrow: "Morgen",
     forecast: "Voorspeld",
     made: "Opgewekt",
     none: "geen",

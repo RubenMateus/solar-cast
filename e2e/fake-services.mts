@@ -8,7 +8,7 @@ import { createServer, type IncomingMessage } from "node:http";
 
 const PORT = 3101;
 const DAY_MS = 86_400_000;
-/** What the evening job "saved" for today and yesterday, for every user. */
+/** What the evening job "saved" for yesterday, today and tomorrow, for every user. */
 const FORECAST_KWH = 10;
 
 type Row = Record<string, unknown>;
@@ -118,7 +118,7 @@ async function answer(request: IncomingMessage, url: URL): Promise<unknown> {
       signedIn(request)[1].weather = body;
       return null;
     case "GET /rest/v1/daily_forecasts":
-      return [lisbonDay(-1), lisbonDay()].filter(inRange).map((day) => ({ day, kwh: FORECAST_KWH }));
+      return [lisbonDay(-1), lisbonDay(), lisbonDay(1)].filter(inRange).map((day) => ({ day, kwh: FORECAST_KWH }));
     case "GET /rest/v1/daily_production":
       return [...signedIn(request)[1].production].filter(([day]) => inRange(day)).map(([day, kwh]) => ({ day, kwh }));
     case "POST /rest/v1/daily_production":

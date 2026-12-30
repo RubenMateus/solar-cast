@@ -101,6 +101,7 @@ export const pt: Messages = {
     offForecast: "de diferença face à previsão",
     totals: "Produzido: {actual} kWh. Previsto: {forecast} kWh. Dias comparados: {days}.",
     dayByDay: "Dia a dia",
+    tomorrow: "Amanhã",
     forecast: "Previsto",
     made: "Produzido",
     none: "nenhum",
