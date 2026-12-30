@@ -16,6 +16,8 @@ export function translator(language: Language, t: Messages) {
     /** Always shows `digits` decimals: 4.7 with 2 is "4.70", or "4,70" in Portuguese. */
     number: (value: number, digits: number) =>
       new Intl.NumberFormat(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value),
+    /** Whole percent: "8%", or "8 %" where a space is usual. */
+    percent: (value: number) => new Intl.NumberFormat(locale, { style: "percent" }).format(value / 100),
     /** "Wednesday 30 December", with a capital in every language because it's used as a title. */
     longDate: (date: string) => {
       const text = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(day(date));
@@ -23,6 +25,9 @@ export function translator(language: Language, t: Messages) {
     },
     // Not from Intl: browsers disagree on short names, and some are too long for the week's columns.
     shortWeekday: (date: string) => t.weekdays[day(date).getUTCDay()],
+    /** "Wed 30/12". */
+    shortDate: (date: string) =>
+      `${t.weekdays[day(date).getUTCDay()]} ${new Intl.DateTimeFormat(locale, { day: "numeric", month: "numeric", timeZone: "UTC" }).format(day(date))}`,
     /** A saved number as someone would type it, keeping every decimal. */
     typed: (value: number | string) => (language === "en" ? String(value) : String(value).replace(".", ",")),
   };

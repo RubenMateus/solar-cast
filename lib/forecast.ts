@@ -114,21 +114,29 @@ export function combineSections(sections: DayForecast[][], inverterKw: number): 
   });
 }
 
-async function getWeather(system: SolarSystem): Promise<WeatherResponse> {
-  const response = await fetch(forecastUrl(system), {
-    next: { revalidate: 1800 },
-    signal: AbortSignal.timeout(10_000),
-  });
-  if (!response.ok) throw new Error(`Open-Meteo answered ${response.status}`);
-  return response.json();
+/** The weather service's answers, by the address each one came from. */
+export type WeatherByUrl = Record<string, WeatherResponse>;
+
+// The inverter's limit applies to the total, so each section is worked out without it.
+const sectionSystems = ({ sections, latitude, longitude }: Settings): SolarSystem[] =>
+  sections.map((section) => ({ ...section, latitude, longitude, inverterKw: Infinity }));
+
+export const forecastUrls = (settings: Settings) => sectionSystems(settings).map(forecastUrl);
+
+export async function fetchWeather(settings: Settings, cache: Pick<RequestInit, "cache" | "next">): Promise<WeatherByUrl> {
+  const urls = [...new Set(forecastUrls(settings))];
+  return Object.fromEntries(await Promise.all(urls.map(async (url) => {
+    const response = await fetch(url, { ...cache, signal: AbortSignal.timeout(10_000) });
+    if (!response.ok) throw new Error(`Open-Meteo answered ${response.status}`);
+    return [url, (await response.json()) as WeatherResponse] as const;
+  })));
 }
 
-export async function getForecast({ sections, latitude, longitude, inverterKw }: Settings) {
-  // The inverter's limit applies to the total, so each section is worked out without it.
-  const systems = sections.map((section) => ({ ...section, latitude, longitude, inverterKw: Infinity }));
-  const weather = await Promise.all(systems.map(getWeather));
-  const now = localNow(weather[0].timezone);
-  const days = combineSections(systems.map((system, i) => buildForecast(system, weather[i])), inverterKw)
+export function forecastFrom(settings: Settings, weather: WeatherByUrl, at = new Date()) {
+  const systems = sectionSystems(settings);
+  const responses = systems.map((system) => weather[forecastUrl(system)]);
+  const now = localNow(responses[0].timezone, at);
+  const days = combineSections(systems.map((system, i) => buildForecast(system, responses[i])), settings.inverterKw)
     .filter((day) => day.date >= now.date)
     .slice(0, DAYS_SHOWN);
   if (days.length === 0) throw new Error("Open-Meteo returned no usable days");

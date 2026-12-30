@@ -26,6 +26,8 @@ describe("translator", () => {
     expect(pt.typed(-9.142)).toBe("-9,142");
     expect(pt.longDate("2026-12-30")).toBe("Quarta-feira, 30 de dezembro");
     expect(pt.shortWeekday("2026-12-30")).toBe("qua");
+    expect(pt.shortDate("2026-12-30")).toBe("qua 30/12");
+    expect(translator("de", MESSAGES.de).percent(8)).toBe("8\u00a0%");
     const en = translator("en", MESSAGES.en);
     expect(en.number(4.7, 2)).toBe("4.70");
     expect(en.typed(-9.142)).toBe("-9.142");
