@@ -26,6 +26,7 @@ export const de: Messages = {
     addSetup: "Füge deine Anlage hinzu",
     signInAndAdd: "Melde dich an und füge deins hinzu",
     today: "Heute",
+    todayShort: "Heute",
     kwhExpected: "kWh erwartet",
     nextDays: "Nächste {count} Tage",
     total: "{kwh} kWh insgesamt",
@@ -43,6 +44,24 @@ export const de: Messages = {
     curveHint: "Zeige oder tippe auf eine Stunde, um ihre Werte zu sehen.",
     weatherBy: "Wetterdaten:",
     noShade: "Schatten ist nicht berücksichtigt.",
+  },
+  advice: {
+    rating: {
+      great: "Hervorragender Solartag",
+      good: "Guter Solartag",
+      fair: "Mäßiger Solartag",
+      poor: "Schwacher Solartag",
+    },
+    capacity: {
+      several: "Genug Sonne für Spülmaschine und Waschmaschine gleichzeitig.",
+      one: "Genug Sonne für ein großes Gerät auf einmal, zum Beispiel die Spülmaschine.",
+      part: "Die Sonne deckt einen Teil eines Spül- oder Waschgangs. Der Rest kommt aus der Batterie oder dem Netz.",
+      little: "Zu wenig Sonne für große Geräte. Wenn sie warten können, nimm einen sonnigeren Tag.",
+    },
+    best: "Beste Stunden: {hours}",
+    bestNow: "Die besten Stunden sind jetzt, bis {end}",
+    bestOver: "Die besten Stunden waren {hours}",
+    tomorrow: "Die besten Stunden morgen sind {hours}.",
   },
   login: {
     pageTitle: "Anmelden",

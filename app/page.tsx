@@ -30,7 +30,7 @@ export default async function Home() {
           </AlertDescription>
         </Alert>
       )}
-      <ForecastView days={days} now={now} initialView={parseView(jar.get(VIEW_COOKIE)?.value)} />
+      <ForecastView days={days} now={now} peakKw={peakKw} initialView={parseView(jar.get(VIEW_COOKIE)?.value)} />
       <footer className="mt-6 text-[0.8125rem] text-muted-foreground">
         {t.forecast.weatherBy} <a className="underline underline-offset-2" href="https://open-meteo.com/">Open-Meteo</a>. {t.forecast.noShade}
       </footer>

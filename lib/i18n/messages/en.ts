@@ -28,6 +28,8 @@ export const en = {
     addSetup: "Add your setup",
     signInAndAdd: "Sign in and add yours",
     today: "Today",
+    /** Under the narrow bars of the week: seven letters at most. */
+    todayShort: "Today",
     kwhExpected: "kWh expected",
     nextDays: "Next {count} days",
     total: "{kwh} kWh in total",
@@ -46,6 +48,25 @@ export const en = {
     /** Followed by a link to Open-Meteo. */
     weatherBy: "Weather data by",
     noShade: "Shade is not included.",
+  },
+  advice: {
+    rating: {
+      great: "Great solar day",
+      good: "Good solar day",
+      fair: "Fair solar day",
+      poor: "Weak solar day",
+    },
+    /** What the best hours can run. */
+    capacity: {
+      several: "Enough sun to run the dishwasher and washing machine together.",
+      one: "Enough sun for one big appliance at a time, such as the dishwasher.",
+      part: "The sun covers part of a dishwasher or washing machine cycle. The rest comes from your battery or the grid.",
+      little: "Too little sun for big appliances. If they can wait, pick a sunnier day.",
+    },
+    best: "Best hours {hours}",
+    bestNow: "Best hours are now, until {end}",
+    bestOver: "Best hours were {hours}",
+    tomorrow: "Tomorrow’s best hours are {hours}.",
   },
   login: {
     pageTitle: "Sign in",

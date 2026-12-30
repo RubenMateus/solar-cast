@@ -26,6 +26,7 @@ export const es: Messages = {
     addSetup: "Añade tu instalación",
     signInAndAdd: "Inicia sesión y añade el tuyo",
     today: "Hoy",
+    todayShort: "Hoy",
     kwhExpected: "kWh previstos",
     nextDays: "Próximos {count} días",
     total: "{kwh} kWh en total",
@@ -43,6 +44,24 @@ export const es: Messages = {
     curveHint: "Señala o toca una hora para ver sus valores.",
     weatherBy: "Datos meteorológicos:",
     noShade: "Las sombras no están incluidas.",
+  },
+  advice: {
+    rating: {
+      great: "Día solar excelente",
+      good: "Buen día solar",
+      fair: "Día solar aceptable",
+      poor: "Día solar flojo",
+    },
+    capacity: {
+      several: "Hay sol para usar el lavavajillas y la lavadora a la vez.",
+      one: "Hay sol para un electrodoméstico grande cada vez, como el lavavajillas.",
+      part: "El sol cubre parte de un ciclo del lavavajillas o la lavadora. El resto viene de la batería o de la red.",
+      little: "Poco sol para electrodomésticos grandes. Si pueden esperar, elige un día más soleado.",
+    },
+    best: "Mejores horas: {hours}",
+    bestNow: "Las mejores horas son ahora, hasta las {end}",
+    bestOver: "Las mejores horas fueron {hours}",
+    tomorrow: "Las mejores horas de mañana son {hours}.",
   },
   login: {
     pageTitle: "Iniciar sesión",

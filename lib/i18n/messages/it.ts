@@ -26,6 +26,7 @@ export const it: Messages = {
     addSetup: "Aggiungi il tuo impianto",
     signInAndAdd: "Accedi e aggiungi il tuo",
     today: "Oggi",
+    todayShort: "Oggi",
     kwhExpected: "kWh previsti",
     nextDays: "Prossimi {count} giorni",
     total: "{kwh} kWh in totale",
@@ -43,6 +44,24 @@ export const it: Messages = {
     curveHint: "Indica o tocca un’ora per vederne i valori.",
     weatherBy: "Dati meteo:",
     noShade: "L’ombra non è inclusa.",
+  },
+  advice: {
+    rating: {
+      great: "Ottima giornata solare",
+      good: "Buona giornata solare",
+      fair: "Giornata solare discreta",
+      poor: "Giornata solare debole",
+    },
+    capacity: {
+      several: "C’è abbastanza sole per usare insieme lavastoviglie e lavatrice.",
+      one: "C’è abbastanza sole per un grande elettrodomestico alla volta, come la lavastoviglie.",
+      part: "Il sole copre parte di un ciclo della lavastoviglie o della lavatrice. Il resto viene dalla batteria o dalla rete.",
+      little: "Poco sole per i grandi elettrodomestici. Se possono aspettare, scegli una giornata più soleggiata.",
+    },
+    best: "Ore migliori: {hours}",
+    bestNow: "Le ore migliori sono adesso, fino alle {end}",
+    bestOver: "Le ore migliori sono state {hours}",
+    tomorrow: "Le ore migliori di domani sono {hours}.",
   },
   login: {
     pageTitle: "Accedi",

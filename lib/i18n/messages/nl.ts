@@ -26,6 +26,7 @@ export const nl: Messages = {
     addSetup: "Voeg je installatie toe",
     signInAndAdd: "Log in en voeg het jouwe toe",
     today: "Vandaag",
+    todayShort: "Vand.",
     kwhExpected: "kWh verwacht",
     nextDays: "Komende {count} dagen",
     total: "{kwh} kWh in totaal",
@@ -43,6 +44,24 @@ export const nl: Messages = {
     curveHint: "Wijs een uur aan of tik erop om de waarden te zien.",
     weatherBy: "Weergegevens:",
     noShade: "Schaduw is niet meegerekend.",
+  },
+  advice: {
+    rating: {
+      great: "Uitstekende zonnedag",
+      good: "Goede zonnedag",
+      fair: "Redelijke zonnedag",
+      poor: "Zwakke zonnedag",
+    },
+    capacity: {
+      several: "Genoeg zon om de vaatwasser en wasmachine tegelijk te laten draaien.",
+      one: "Genoeg zon voor één groot apparaat tegelijk, zoals de vaatwasser.",
+      part: "De zon dekt een deel van een was- of afwasbeurt. De rest komt uit je batterij of van het net.",
+      little: "Te weinig zon voor grote apparaten. Kunnen ze wachten, kies dan een zonnigere dag.",
+    },
+    best: "Beste uren: {hours}",
+    bestNow: "De beste uren zijn nu, tot {end}",
+    bestOver: "De beste uren waren {hours}",
+    tomorrow: "De beste uren van morgen zijn {hours}.",
   },
   login: {
     pageTitle: "Inloggen",

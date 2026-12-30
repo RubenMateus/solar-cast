@@ -15,7 +15,7 @@ export function HourlyList({ hours, currentHour, best }: Props) {
       <Table className="table-fixed text-[0.9375rem] tabular-nums">
         <TableHeader className="[&_tr]:border-0">
           <TableRow className="hover:bg-transparent">
-            <TableHead className="h-8 w-24 font-normal text-muted-foreground">{t.forecast.hour}</TableHead>
+            <TableHead className="h-8 w-28 font-normal text-muted-foreground">{t.forecast.hour}</TableHead>
             <TableHead className="h-8" aria-hidden />
             <TableHead className="h-8 w-14 text-right font-normal text-muted-foreground">kWh</TableHead>
             <TableHead className="h-8 w-10 text-right font-normal text-muted-foreground">°C</TableHead>

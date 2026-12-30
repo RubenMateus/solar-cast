@@ -27,6 +27,7 @@ export const nb: Messages = {
     addSetup: "Legg til anlegget ditt",
     signInAndAdd: "Logg inn og legg til ditt",
     today: "I dag",
+    todayShort: "I dag",
     kwhExpected: "kWh forventet",
     nextDays: "Neste {count} dager",
     total: "{kwh} kWh totalt",
@@ -44,6 +45,24 @@ export const nb: Messages = {
     curveHint: "Pek eller trykk på en time for å se tallene.",
     weatherBy: "Værdata:",
     noShade: "Skygge er ikke medregnet.",
+  },
+  advice: {
+    rating: {
+      great: "Strålende soldag",
+      good: "God soldag",
+      fair: "Grei soldag",
+      poor: "Svak soldag",
+    },
+    capacity: {
+      several: "Nok sol til å kjøre oppvaskmaskinen og vaskemaskinen samtidig.",
+      one: "Nok sol til én stor maskin om gangen, for eksempel oppvaskmaskinen.",
+      part: "Solen dekker en del av en oppvask eller klesvask. Resten kommer fra batteriet eller strømnettet.",
+      little: "For lite sol til store maskiner. Hvis de kan vente, velg en dag med mer sol.",
+    },
+    best: "Beste timer: {hours}",
+    bestNow: "De beste timene er nå, til {end}",
+    bestOver: "De beste timene var {hours}",
+    tomorrow: "De beste timene i morgen er {hours}.",
   },
   login: {
     pageTitle: "Logg inn",

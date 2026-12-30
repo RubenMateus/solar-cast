@@ -7,7 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { getLanguage } from "@/lib/i18n/server";
 import { createClient, getUserId } from "@/lib/supabase/server";
 import { signInWithGoogle } from "../auth/actions";
-import { LanguagePicker } from "../language-picker";
+import { LanguageMenu } from "../language-picker";
 import { GoogleLogo } from "./google-logo";
 import { DayBars, Sun } from "./sunrise";
 
@@ -24,9 +24,12 @@ export default async function Login({ searchParams }: PageProps<"/login">) {
   return (
     <main className="relative isolate flex min-h-dvh flex-col overflow-hidden px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))]">
       <DayBars />
-      <Link href="/" className="flex items-center gap-2.5 self-start text-[1.0625rem] font-semibold">
-        <img src="/icon.svg" alt="" className="size-10" /> Solar Cast
-      </Link>
+      <div className="flex items-center justify-between gap-4">
+        <Link href="/" className="flex items-center gap-2.5 text-[1.0625rem] font-semibold">
+          <img src="/icon.svg" alt="" className="size-10" /> Solar Cast
+        </Link>
+        <LanguageMenu />
+      </div>
       <div className="relative m-auto w-full max-w-sm py-8">
         <div className="relative pt-32">
           <Sun />
@@ -48,7 +51,6 @@ export default async function Login({ searchParams }: PageProps<"/login">) {
         <Link href="/" className={buttonVariants({ variant: "ghost", className: "mt-3 h-11 w-full" })}>
           {t.login.lookAround}
         </Link>
-        <LanguagePicker className="mt-6 justify-center" />
       </div>
     </main>
   );

@@ -47,7 +47,7 @@ export function WeekCard({ days, today, picked, onPick }: Props) {
                   />
                 </span>
                 <span className={cn("mt-1.5", active ? "font-bold" : "font-medium")}>
-                  {d.date === today ? t.forecast.today : shortWeekday(d.date)}
+                  {d.date === today ? t.forecast.todayShort : shortWeekday(d.date)}
                 </span>
                 <span className="text-muted-foreground">{Number(d.date.slice(-2))}</span>
               </button>

@@ -26,6 +26,7 @@ export const sv: Messages = {
     addSetup: "Lägg till din anläggning",
     signInAndAdd: "Logga in och lägg till ditt",
     today: "I dag",
+    todayShort: "I dag",
     kwhExpected: "kWh förväntas",
     nextDays: "Kommande {count} dagar",
     total: "{kwh} kWh totalt",
@@ -43,6 +44,24 @@ export const sv: Messages = {
     curveHint: "Peka på eller tryck på en timme för att se dess värden.",
     weatherBy: "Väderdata:",
     noShade: "Skugga är inte inräknad.",
+  },
+  advice: {
+    rating: {
+      great: "Utmärkt soldag",
+      good: "Bra soldag",
+      fair: "Hygglig soldag",
+      poor: "Svag soldag",
+    },
+    capacity: {
+      several: "Tillräckligt med sol för diskmaskinen och tvättmaskinen samtidigt.",
+      one: "Tillräckligt med sol för en stor maskin i taget, till exempel diskmaskinen.",
+      part: "Solen täcker en del av en disk eller tvätt. Resten kommer från batteriet eller elnätet.",
+      little: "För lite sol för stora maskiner. Om de kan vänta, välj en soligare dag.",
+    },
+    best: "Bästa timmarna: {hours}",
+    bestNow: "De bästa timmarna är nu, till {end}",
+    bestOver: "De bästa timmarna var {hours}",
+    tomorrow: "Morgondagens bästa timmar är {hours}.",
   },
   login: {
     pageTitle: "Logga in",

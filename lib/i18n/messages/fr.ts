@@ -27,6 +27,7 @@ export const fr: Messages = {
     addSetup: "Ajoutez votre installation",
     signInAndAdd: "Connectez-vous et ajoutez le vôtre",
     today: "Aujourd’hui",
+    todayShort: "Auj.",
     kwhExpected: "kWh prévus",
     nextDays: "{count} prochains jours",
     total: "{kwh} kWh au total",
@@ -36,7 +37,7 @@ export const fr: Messages = {
     curve: "Courbe",
     noProduction: "Aucune production prévue.",
     hour: "Heure",
-    now: "en cours",
+    now: "actuel",
     weakerSun: "Soleil plus faible",
     strongerSun: "Plus fort",
     curveSummary:
@@ -44,6 +45,24 @@ export const fr: Messages = {
     curveHint: "Pointez ou touchez une heure pour voir ses valeurs.",
     weatherBy: "Données météo :",
     noShade: "L’ombre n’est pas prise en compte.",
+  },
+  advice: {
+    rating: {
+      great: "Excellente journée solaire",
+      good: "Bonne journée solaire",
+      fair: "Journée solaire correcte",
+      poor: "Faible journée solaire",
+    },
+    capacity: {
+      several: "Assez de soleil pour le lave-vaisselle et le lave-linge en même temps.",
+      one: "Assez de soleil pour un gros appareil à la fois, comme le lave-vaisselle.",
+      part: "Le soleil couvre une partie d’un cycle de lave-vaisselle ou de lave-linge. Le reste vient de la batterie ou du réseau.",
+      little: "Trop peu de soleil pour les gros appareils. S’ils peuvent attendre, choisissez un jour plus ensoleillé.",
+    },
+    best: "Meilleures heures : {hours}",
+    bestNow: "Les meilleures heures, c’est maintenant, jusqu’à {end}",
+    bestOver: "Les meilleures heures étaient {hours}",
+    tomorrow: "Demain, les meilleures heures seront {hours}.",
   },
   login: {
     pageTitle: "Connexion",
