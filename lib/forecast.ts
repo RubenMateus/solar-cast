@@ -1,3 +1,4 @@
+import type { Settings } from "./settings";
 import { mainWeather, weatherFromCode, type Weather } from "./weather";
 
 export type SolarSystem = {
@@ -99,15 +100,37 @@ export function localNow(timezone: string, now = new Date()): { date: string; ho
   return { date: `${parts.year}-${parts.month}-${parts.day}`, hour: Number(parts.hour) };
 }
 
-export async function getForecast(system: SolarSystem) {
+/** Adds up panels facing different ways, hour by hour, within the inverter's limit. */
+export function combineSections(sections: DayForecast[][], inverterKw: number): DayForecast[] {
+  const [first, ...others] = sections;
+  return first.flatMap((day) => {
+    const rest = others.map((days) => days.find((d) => d.date === day.date));
+    if (rest.includes(undefined)) return [];
+    const hours = day.hours.map((h, i) => ({
+      ...h,
+      kwh: Math.min(rest.reduce((sum, d) => sum + d!.hours[i].kwh, h.kwh), inverterKw),
+    }));
+    return [{ ...day, hours, kwh: hours.reduce((sum, h) => sum + h.kwh, 0) }];
+  });
+}
+
+async function getWeather(system: SolarSystem): Promise<WeatherResponse> {
   const response = await fetch(forecastUrl(system), {
     next: { revalidate: 1800 },
     signal: AbortSignal.timeout(10_000),
   });
   if (!response.ok) throw new Error(`Open-Meteo answered ${response.status}`);
-  const weather = (await response.json()) as WeatherResponse;
-  const now = localNow(weather.timezone);
-  const days = buildForecast(system, weather).filter((day) => day.date >= now.date).slice(0, DAYS_SHOWN);
+  return response.json();
+}
+
+export async function getForecast({ sections, latitude, longitude, inverterKw }: Settings) {
+  // The inverter's limit applies to the total, so each section is worked out without it.
+  const systems = sections.map((section) => ({ ...section, latitude, longitude, inverterKw: Infinity }));
+  const weather = await Promise.all(systems.map(getWeather));
+  const now = localNow(weather[0].timezone);
+  const days = combineSections(systems.map((system, i) => buildForecast(system, weather[i])), inverterKw)
+    .filter((day) => day.date >= now.date)
+    .slice(0, DAYS_SHOWN);
   if (days.length === 0) throw new Error("Open-Meteo returned no usable days");
   return { days, now };
 }
