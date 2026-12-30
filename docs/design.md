@@ -25,6 +25,16 @@ Open-Meteo reports the average of the *preceding* hour, so its 13:00 value is sh
 
 Not modelled: shade, horizon, and snow or dirt beyond the efficiency factor.
 
+## Daily summary
+
+The first part of step 4. The top card rates the chosen day and says when to run appliances (`lib/advice.ts`).
+
+- **Rating:** expected kWh per kWp of panels. Great from 4, good from 2, fair from 1, weak below that. It is not adjusted for the season, so a clear winter day is usually "good" rather than "great".
+- **Best hours:** the hours around the day's peak that reach at least 75% of it, and at least two hours.
+- **What they can run:** average output in those hours. Two big appliances from 2.5 kW, one from 1.5 kW, part of one from 0.4 kW. The limits come from the roughly 2 kW a dishwasher or washing machine draws while heating water.
+
+What the rest of the house uses is not subtracted, because the app doesn't know it.
+
 ## Approaches considered
 
 - **Open-Meteo plus our own calculation (chosen):** no key, accepts tilt and direction, and the formula can later be tuned against real production.
