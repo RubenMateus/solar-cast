@@ -38,6 +38,16 @@ Not modelled: shade, horizon, and snow or dirt beyond the efficiency factor.
 
 **When Open-Meteo refuses.** The latest weather for each home is kept in the database. It is reused for 30 minutes, and shown with its time if a newer one can't be fetched. If refusals become common, the browser could fetch the weather instead, since the free limit counts per address.
 
+## Daily summary
+
+The first part of step 4. The top card rates the chosen day and says when to run appliances (`lib/advice.ts`).
+
+- **Rating:** expected kWh per kWp of panels. Great from 4, good from 2, fair from 1, weak below that. It is not adjusted for the season, so a clear winter day is usually "good" rather than "great".
+- **Best hours:** the hours around the day's peak that reach at least 75% of it, and at least two hours.
+- **What they can run:** average output in those hours. Two big appliances from 2.5 kW, one from 1.5 kW, part of one from 0.4 kW. The limits come from the roughly 2 kW a dishwasher or washing machine draws while heating water.
+
+What the rest of the house uses is not subtracted, because the app doesn't know it.
+
 ## Approaches considered
 
 - **Schedule in the database (chosen):** can retry through the night. Vercel's free plan only runs a job once a day.
