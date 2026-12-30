@@ -1,5 +1,7 @@
 # Solar Cast design
 
+The formulas, and why things work the way they do. To run or change the app, see the [developer guide](development.md). For the APIs and database fields, see [services and stored data](data-and-services.md).
+
 **Why:** plan appliance use and battery charging around expected solar production.
 
 ## Steps
