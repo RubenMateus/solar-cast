@@ -47,6 +47,19 @@ export const it: Messages = {
     noShade: "L’ombra non è inclusa.",
     lastForecast: "Il servizio meteo non risponde. Questa è l’ultima previsione ricevuta: {time}.",
   },
+  arrange: {
+    title: "Organizza questa pagina",
+    hint: "Trascina le schede nell’ordine che preferisci. Viene salvato su questo dispositivo.",
+    reset: "Ripristina",
+    done: "Fine",
+    summary: "Riepilogo del giorno",
+    left: "Colonna sinistra",
+    right: "Colonna destra",
+    wide: "Larghezza intera",
+    up: "Sposta su: {name}",
+    down: "Sposta giù: {name}",
+    position: "{position} di {count}",
+  },
   advice: {
     rating: {
       great: "Ottima giornata solare",

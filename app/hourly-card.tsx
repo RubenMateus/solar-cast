@@ -2,11 +2,10 @@
 
 import { ChartSpline, List } from "lucide-react";
 import dynamic from "next/dynamic";
-import { useState } from "react";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { parseView, VIEW_COOKIE, type HourlyView } from "@/lib/display";
+import { parseView, type HourlyView } from "@/lib/display";
 import type { DayForecast } from "@/lib/forecast";
 import { useLanguage } from "@/lib/i18n/client";
 import { HourlyList } from "./hourly-list";
@@ -23,22 +22,16 @@ type Props = {
   currentHour: number | null;
   /** The best hour of the whole week, so a cloudy day looks like one. */
   best: number;
-  initialView: HourlyView;
+  view: HourlyView;
+  onViewChange: (view: HourlyView) => void;
 };
 
-export function HourlyCard({ day, title, currentHour, best, initialView }: Props) {
+export function HourlyCard({ day, title, currentHour, best, view, onViewChange }: Props) {
   const { t } = useLanguage();
-  const [view, setView] = useState(initialView);
   const hours = day.hours.filter((h) => h.kwh >= 0.005);
 
-  function changeView(value: string) {
-    const next = parseView(value);
-    setView(next);
-    document.cookie = `${VIEW_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
-  }
-
   return (
-    <Tabs value={view} onValueChange={changeView}>
+    <Tabs value={view} onValueChange={(value) => onViewChange(parseView(value))}>
       <Card>
         <CardHeader>
           <CardTitle><h2>{t.forecast.hourByHour}</h2></CardTitle>

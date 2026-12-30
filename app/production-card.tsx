@@ -13,7 +13,7 @@ import { saveProduction } from "./history/actions";
 
 type Props = { day: string; today: string; forecast: number | null; actual: number | null };
 
-/** Asks for one day's real total, right under the forecast. */
+/** Asks for one day's real total, on the forecast page. */
 export function ProductionCard({ day, today, forecast, actual }: Props) {
   const { t: { history: t, settings: { saving: savingText } }, number, percent: percentText, longDate, typed } = useLanguage();
   const [result, action, saving] = useActionState(saveProduction, null);
@@ -31,7 +31,7 @@ export function ProductionCard({ day, today, forecast, actual }: Props) {
   }
 
   return (
-    <Card className="mt-3.5">
+    <Card>
       <CardHeader>
         <CardTitle><h2>{day === today ? t.askToday : t.askYesterday}</h2></CardTitle>
       </CardHeader>

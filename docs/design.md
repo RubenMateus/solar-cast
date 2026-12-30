@@ -48,6 +48,10 @@ The first part of step 4. The top card rates the chosen day and says when to run
 
 What the rest of the house uses is not subtracted, because the app doesn't know it.
 
+## Arranging the page
+
+Everyone has the same cards on the forecast page and can put them in their own order (`lib/layout.ts`). Wide screens have three zones: left column, right column and full width below. Phones show the zones after each other as one column. The order is kept in a cookie, like the hourly view and the language, so it also works without signing in but doesn't follow a person to another device.
+
 ## Approaches considered
 
 - **Schedule in the database (chosen):** can retry through the night. Vercel's free plan only runs a job once a day.

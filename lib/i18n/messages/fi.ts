@@ -47,6 +47,19 @@ export const fi: Messages = {
     noShade: "Varjostusta ei ole huomioitu.",
     lastForecast: "Sääpalvelu ei vastaa. Tämä on viimeisin saatu ennuste: {time}.",
   },
+  arrange: {
+    title: "Järjestä sivu",
+    hint: "Vedä kortit haluamaasi järjestykseen. Se tallennetaan tälle laitteelle.",
+    reset: "Palauta",
+    done: "Valmis",
+    summary: "Päivän yhteenveto",
+    left: "Vasen sarake",
+    right: "Oikea sarake",
+    wide: "Koko leveys",
+    up: "Siirrä ylös: {name}",
+    down: "Siirrä alas: {name}",
+    position: "{position}/{count}",
+  },
   advice: {
     rating: {
       great: "Erinomainen aurinkopäivä",

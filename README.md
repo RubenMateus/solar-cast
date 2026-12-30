@@ -10,6 +10,7 @@ Shows how much energy your solar panels should produce over the coming days.
 - How good a solar day it is, and the best hours to run appliances
 - Pick a day to see it hour by hour, as a list or a curve; the app remembers which you prefer
 - Bars change shade as the sun gets stronger
+- Arrange the cards on the page in the order you like
 - Type in what your panels really made and compare it with the forecast saved the evening before
 - In English, Portuguese, Spanish, French, German, Italian, Polish, Dutch, Finnish, Swedish, Danish and Norwegian, following your browser until you pick one
 - Light or dark, following your device

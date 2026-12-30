@@ -8,6 +8,7 @@ import { askAbout, loadHistory } from "@/lib/history";
 import { getLanguage } from "@/lib/i18n/server";
 import { fill } from "@/lib/i18n/translator";
 import { loadForecast } from "@/lib/last-weather";
+import { LAYOUT_COOKIE, parseLayout } from "@/lib/layout";
 import { loadSettings } from "@/lib/settings";
 import { createClient, getUserId } from "@/lib/supabase/server";
 import { exampleSettings } from "@/lib/system";
@@ -49,8 +50,14 @@ export default async function Home() {
           </AlertDescription>
         </Alert>
       )}
-      <ForecastView days={days} now={now} peakKw={peakKw} initialView={parseView(jar.get(VIEW_COOKIE)?.value)} />
-      {ask && <ProductionCard key={ask} day={ask} today={now.date} forecast={asked?.forecast ?? null} actual={asked?.actual ?? null} />}
+      <ForecastView
+        days={days}
+        now={now}
+        peakKw={peakKw}
+        initialView={parseView(jar.get(VIEW_COOKIE)?.value)}
+        initialLayout={parseLayout(jar.get(LAYOUT_COOKIE)?.value)}
+        production={ask && <ProductionCard key={ask} day={ask} today={now.date} forecast={asked?.forecast ?? null} actual={asked?.actual ?? null} />}
+      />
       <footer className="mt-6 text-[0.8125rem] text-muted-foreground">
         {t.forecast.weatherBy} <a className="underline underline-offset-2" href="https://open-meteo.com/">Open-Meteo</a>. {t.forecast.noShade}
       </footer>

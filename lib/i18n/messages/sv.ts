@@ -47,6 +47,19 @@ export const sv: Messages = {
     noShade: "Skugga är inte inräknad.",
     lastForecast: "Vädertjänsten svarar inte. Det här är den senaste prognosen vi fick: {time}.",
   },
+  arrange: {
+    title: "Ordna sidan",
+    hint: "Dra korten till den ordning du vill ha. Den sparas på den här enheten.",
+    reset: "Återställ",
+    done: "Klar",
+    summary: "Dagens översikt",
+    left: "Vänster kolumn",
+    right: "Höger kolumn",
+    wide: "Full bredd",
+    up: "Flytta upp: {name}",
+    down: "Flytta ner: {name}",
+    position: "{position} av {count}",
+  },
   advice: {
     rating: {
       great: "Utmärkt soldag",

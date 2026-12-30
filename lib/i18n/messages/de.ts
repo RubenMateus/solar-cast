@@ -47,6 +47,19 @@ export const de: Messages = {
     noShade: "Schatten ist nicht berücksichtigt.",
     lastForecast: "Der Wetterdienst antwortet nicht. Das ist die letzte Prognose, die wir bekommen haben: {time}.",
   },
+  arrange: {
+    title: "Seite anordnen",
+    hint: "Ziehe die Karten in die gewünschte Reihenfolge. Sie wird auf diesem Gerät gespeichert.",
+    reset: "Zurücksetzen",
+    done: "Fertig",
+    summary: "Tagesübersicht",
+    left: "Linke Spalte",
+    right: "Rechte Spalte",
+    wide: "Volle Breite",
+    up: "Nach oben: {name}",
+    down: "Nach unten: {name}",
+    position: "{position} von {count}",
+  },
   advice: {
     rating: {
       great: "Hervorragender Solartag",
