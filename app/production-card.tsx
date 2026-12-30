@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useActionState, useLayoutEffect, useRef, useState } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -18,6 +18,9 @@ export function ProductionCard({ day, today, forecast, actual }: Props) {
   const { t: { history: t, settings: { saving: savingText } }, number, percent: percentText, longDate, typed } = useLanguage();
   const [result, action, saving] = useActionState(saveProduction, null);
   const [kwh, setKwh] = useState(actual == null ? "" : typed(actual));
+  const input = useRef<HTMLInputElement>(null);
+  // The field can be used before the page's scripts load, and React doesn't hear about that.
+  useLayoutEffect(() => setKwh(input.current!.value), []);
   const mistake = result && "errors" in result ? result.errors.kwh ?? result.errors.day : undefined;
   const error = mistake ? fill(t.errors[mistake], { days: HISTORY_DAYS }) : result && "notSaved" in result ? t.notSaved : null;
   const percent = forecast != null && actual != null ? difference(forecast, actual) : null;
@@ -39,7 +42,7 @@ export function ProductionCard({ day, today, forecast, actual }: Props) {
         <form onSubmit={submit} noValidate className="grid gap-1.5">
           <Label htmlFor="kwh">{fill(t.totalFor, { day: longDate(day) })}</Label>
           <div className="flex gap-2">
-            <Input id="kwh" value={kwh} onChange={(event) => setKwh(event.target.value)} inputMode="decimal" autoComplete="off"
+            <Input id="kwh" ref={input} value={kwh} onChange={(event) => setKwh(event.target.value)} inputMode="decimal" autoComplete="off"
               className="h-11 max-w-60" aria-invalid={error ? true : undefined} aria-describedby="kwh-note" />
             <Button type="submit" disabled={saving} className="h-11 px-5 text-base">{saving ? savingText : t.save}</Button>
           </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { LocateFixed, Plus, Trash2 } from "lucide-react";
-import { startTransition, useActionState, useEffect, useRef, useState } from "react";
+import { startTransition, useActionState, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -47,6 +47,15 @@ export function SettingsForm({ saved }: { saved: Settings | null }) {
     (saved?.sections ?? [undefined]).map((section, id) => ({ id, values: sectionInput(typed, section) })));
   const form = useRef<HTMLFormElement>(null);
   const errors = result && "errors" in result ? result.errors : {};
+
+  // The fields can be used before the page's scripts load, and React doesn't hear about that.
+  useLayoutEffect(() => {
+    const shown = new FormData(form.current!);
+    const read = <T extends object>(values: T, prefix = "") =>
+      Object.fromEntries(Object.keys(values).map((name) => [name, shown.get(prefix + name)])) as T;
+    setHome((home) => read(home));
+    setSections((all) => all.map(({ id, values }) => ({ id, values: read(values, `sections.${id}.`) })));
+  }, []);
 
   useEffect(() => {
     if (result && "errors" in result) form.current?.querySelector<HTMLElement>("[aria-invalid=true]")?.focus();
