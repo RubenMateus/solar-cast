@@ -8,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { parseView, VIEW_COOKIE, type HourlyView } from "@/lib/display";
 import type { DayForecast } from "@/lib/forecast";
+import { useLanguage } from "@/lib/i18n/client";
 import { HourlyList } from "./hourly-list";
 
 // The chart library is only downloaded by people who use the curve.
@@ -26,6 +27,7 @@ type Props = {
 };
 
 export function HourlyCard({ day, title, currentHour, best, initialView }: Props) {
+  const { t } = useLanguage();
   const [view, setView] = useState(initialView);
   const hours = day.hours.filter((h) => h.kwh >= 0.005);
 
@@ -39,17 +41,17 @@ export function HourlyCard({ day, title, currentHour, best, initialView }: Props
     <Tabs value={view} onValueChange={changeView}>
       <Card>
         <CardHeader>
-          <CardTitle><h2>Hour by hour</h2></CardTitle>
+          <CardTitle><h2>{t.forecast.hourByHour}</h2></CardTitle>
           <CardDescription>{title}</CardDescription>
           <CardAction>
-            <TabsList aria-label="Hourly view">
-              <TabsTrigger value="list"><List aria-hidden /> List</TabsTrigger>
-              <TabsTrigger value="curve"><ChartSpline aria-hidden /> Curve</TabsTrigger>
+            <TabsList aria-label={t.forecast.hourlyView}>
+              <TabsTrigger value="list"><List aria-hidden /> {t.forecast.list}</TabsTrigger>
+              <TabsTrigger value="curve"><ChartSpline aria-hidden /> {t.forecast.curve}</TabsTrigger>
             </TabsList>
           </CardAction>
         </CardHeader>
         <CardContent>
-          {hours.length === 0 ? <p>No production expected.</p> : (
+          {hours.length === 0 ? <p>{t.forecast.noProduction}</p> : (
             <>
               <TabsContent value="list"><HourlyList hours={hours} currentHour={currentHour} best={best} /></TabsContent>
               <TabsContent value="curve">

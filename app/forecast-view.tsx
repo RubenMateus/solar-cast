@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { longDate } from "@/lib/dates";
 import type { HourlyView } from "@/lib/display";
 import type { DayForecast } from "@/lib/forecast";
+import { useLanguage } from "@/lib/i18n/client";
 import { DaySummary } from "./day-summary";
 import { HourlyCard } from "./hourly-card";
 import { WeekCard } from "./week-card";
@@ -11,10 +11,11 @@ import { WeekCard } from "./week-card";
 type Props = { days: DayForecast[]; now: { date: string; hour: number }; initialView: HourlyView };
 
 export function ForecastView({ days, now, initialView }: Props) {
+  const { t, longDate } = useLanguage();
   const [picked, setPicked] = useState(days[0].date);
   const day = days.find((d) => d.date === picked) ?? days[0];
   const isToday = day.date === now.date;
-  const title = isToday ? "Today" : longDate(day.date);
+  const title = isToday ? t.forecast.today : longDate(day.date);
   const best = Math.max(...days.flatMap((d) => d.hours.map((h) => h.kwh)));
 
   return (
