@@ -19,7 +19,7 @@
 
 ## Review Focus
 
-- Weather codes missing from a response: the page still shows kWh, with a neutral icon (Task 1).
+- Weather codes missing from a response: the page still shows kWh, and leaves the icon out rather than guessing (Tasks 1, 3).
 - A day or week with no production: no division by zero; the hourly card says "No production expected." (Tasks 1, 3).
 - An unknown value in the view cookie: falls back to List (Task 1).
 - Switching days while an hour is selected on the curve: the readout moves to the new day (Task 3).
@@ -37,18 +37,18 @@
 - `type HourlyView = "list" | "curve"`, `VIEW_COOKIE = "hourly-view"`, `parseView(value: string | undefined): HourlyView`
 - `DayForecast` gains `weather: Weather | null`; `WeatherResponse.hourly` gains optional `weather_code`
 
-- [ ] Write failing tests for each function, including the Review Focus cases
-- [ ] Run `npm test`; expect the new tests to fail
-- [ ] Implement, and request `weather_code` in `forecastUrl`
-- [ ] Run `npm test`; expect all to pass, then commit
+- [x] Write failing tests for each function, including the Review Focus cases
+- [x] Run `npm test`; expect the new tests to fail
+- [x] Implement, and request `weather_code` in `forecastUrl`
+- [x] Run `npm test`; expect all to pass, then commit
 
 ### Task 2: shadcn and theme
 
 **Files:** Create `components.json`, `postcss.config.mjs`, `lib/utils.ts`, `components/ui/{button,card,chart,skeleton,table,tabs}.tsx`. Modify `app/globals.css`, `app/layout.tsx`, `package.json`.
 
-- [ ] Install Tailwind 4 and add the components with the shadcn CLI
-- [ ] Set the warm colours as theme variables, with `--strength-1` to `--strength-4`, and make `dark:` follow the device setting
-- [ ] Run `npm run typecheck` and `npm run build`; expect both to pass, then commit
+- [x] Install Tailwind 4 and add the components with the shadcn CLI
+- [x] Set the warm colours as theme variables, with `--strength-1` to `--strength-4`, and make `dark:` follow the device setting
+- [x] Run `npm run typecheck` and `npm run build`; expect both to pass, then commit
 
 ### Task 3: The page
 
@@ -56,7 +56,7 @@
 
 **Consumes:** everything Task 1 produces, and Task 2's components.
 
-- [ ] Build the cards to match the mockups, and load the curve only when it is chosen
-- [ ] In a browser with sample weather, check: day picking, the switch, the view after a reload, the curve readout, a day without production, 320 px, 390 px and 1280 px widths, light and dark
-- [ ] Run `npm test`, `npm run typecheck` and `npm run build`; expect all to pass, then commit
-- [ ] Update `README.md` and `docs/design.md`, and open a pull request
+- [x] Build the cards to match the mockups, and load the curve only when it is chosen
+- [x] In a browser with sample weather, check: day picking, the switch, the view after a reload, the curve readout, a day without production, 320 px, 390 px and 1280 px widths, light and dark
+- [x] Run `npm test`, `npm run typecheck` and `npm run build`; expect all to pass, then commit
+- [x] Update `README.md` and `docs/design.md`, and open a pull request

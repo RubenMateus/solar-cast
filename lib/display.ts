@@ -15,3 +15,13 @@ export const VIEW_COOKIE = "hourly-view";
 export function parseView(value: string | undefined): HourlyView {
   return value === "curve" ? "curve" : "list";
 }
+
+/** Two to five round values from 0 up to `max`. */
+export function axisTicks(max: number): number[] {
+  if (max <= 0) return [0];
+  const power = 10 ** Math.floor(Math.log10(max));
+  const step = [0.2, 0.5, 1, 2].map((s) => s * power).find((s) => max / s < 5) ?? 2 * power;
+  const ticks = [];
+  for (let i = 0; i * step <= max; i++) ticks.push(Number((i * step).toPrecision(3)));
+  return ticks;
+}
