@@ -9,6 +9,7 @@ Shows how much energy your solar panels should produce over the coming days.
 - Expected kWh and weather for today and the next 6 days
 - Pick a day to see it hour by hour, as a list or a curve; the app remembers which you prefer
 - Bars change shade as the sun gets stronger
+- Type in what your panels really made and compare it with the forecast saved the evening before
 - Light or dark, following your device
 - Can be added to your phone's home screen
 
@@ -42,5 +43,7 @@ The Supabase tables and access rules are in `supabase/migrations`. To test them 
 
 ```sh
 createdb solarcast_test
-psql -d solarcast_test -v ON_ERROR_STOP=1 -q -f supabase/tests/stub.sql $(printf -- "-f %s " supabase/migrations/*.sql) -f supabase/tests/access.sql -f supabase/tests/save_settings.sql
+psql -d solarcast_test -v ON_ERROR_STOP=1 -q -f supabase/tests/stub.sql $(ls supabase/migrations/*.sql | grep -v schedule | sed 's/^/-f /') -f supabase/tests/access.sql -f supabase/tests/save_settings.sql -f supabase/tests/evening_forecast.sql
 ```
+
+The migration ending in `evening_schedule` needs Supabase's scheduler, so the tests skip it. If the app moves to another address, change the address in that schedule.

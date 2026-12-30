@@ -25,7 +25,22 @@ Open-Meteo reports the average of the *preceding* hour, so its 13:00 value is sh
 
 Not modelled: shade, horizon, and snow or dirt beyond the efficiency factor.
 
+## Step 3
+
+**Saving the forecast.** Every 15 minutes the database checks for homes without a forecast for the coming day. If there are any, it calls `/api/save-forecasts`, which works the forecasts out and saves them.
+
+- A home is due from 20:00 its own time for the next day. Failures are retried until 05:00, before the panels start.
+- The first saved forecast for a day is never replaced, and users can't change it.
+- The job identifies itself with a random token made inside the database, so the app needs no secret key.
+- The schedule calls the live address, written in `supabase/migrations/20261230023054_evening_schedule.sql`.
+
+**Entering production.** The forecast page asks for yesterday's total, or today's from 17:00. The history page compares the last 90 days and lets the user change them.
+
+**When Open-Meteo refuses.** The latest weather for each home is kept in the database. It is reused for 30 minutes, and shown with its time if a newer one can't be fetched. If refusals become common, the browser could fetch the weather instead, since the free limit counts per address.
+
 ## Approaches considered
+
+- **Schedule in the database (chosen):** can retry through the night. Vercel's free plan only runs a job once a day.
 
 - **Open-Meteo plus our own calculation (chosen):** no key, accepts tilt and direction, and the formula can later be tuned against real production.
 - **Solcast:** returns PV output directly, but needs an account and has tighter free limits.

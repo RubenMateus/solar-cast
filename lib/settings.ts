@@ -106,17 +106,21 @@ export async function loadSettings(supabase: SupabaseClient, userId: string): Pr
     .order("position", { referencedTable: "panel_sections" })
     .maybeSingle();
   if (error) throw new Error(`Could not load settings: ${error.message}`);
-  if (!data) return null;
+  return data && toSettings(data);
+}
+
+/** Reads a row of the homes table together with its panel_sections. */
+export function toSettings(home: any): Settings {
   return {
-    place: data.place,
-    latitude: data.latitude,
-    longitude: data.longitude,
-    timezone: data.timezone,
-    inverterKw: data.inverter_kw,
-    batteryKwh: data.battery_kwh,
-    importPrice: data.import_price,
-    exportPrice: data.export_price,
-    sections: data.panel_sections.map((s: Record<string, never>) => ({
+    place: home.place,
+    latitude: home.latitude,
+    longitude: home.longitude,
+    timezone: home.timezone,
+    inverterKw: home.inverter_kw,
+    batteryKwh: home.battery_kwh,
+    importPrice: home.import_price,
+    exportPrice: home.export_price,
+    sections: home.panel_sections.map((s: Record<string, never>) => ({
       name: s.name, peakKw: s.peak_kw, azimuth: s.azimuth, tilt: s.tilt, efficiency: s.efficiency,
     })),
   };

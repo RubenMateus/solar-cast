@@ -1,4 +1,4 @@
-import { Settings } from "lucide-react";
+import { ChartNoAxesColumn, Settings } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -11,9 +11,14 @@ export function AppShell({ subtitle, children }: { subtitle?: string; children: 
           <h1 className="text-[1.0625rem] font-semibold"><Link href="/">Solar Cast</Link></h1>
           {subtitle && <p className="text-[0.8125rem] text-muted-foreground">{subtitle}</p>}
         </div>
-        <Link href="/settings" className={buttonVariants({ variant: "ghost", className: "ml-auto h-11" })}>
-          <Settings aria-hidden /> Settings
-        </Link>
+        <nav className="-mr-2.5 ml-auto flex">
+          <Link href="/history" className={buttonVariants({ variant: "ghost", className: "h-11" })}>
+            <ChartNoAxesColumn aria-hidden className="max-[22rem]:hidden" /> History
+          </Link>
+          <Link href="/settings" className={buttonVariants({ variant: "ghost", className: "h-11" })}>
+            <Settings aria-hidden className="max-[22rem]:hidden" /> Settings
+          </Link>
+        </nav>
       </header>
       {children}
     </main>
