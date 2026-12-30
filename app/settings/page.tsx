@@ -32,7 +32,7 @@ export default async function SettingsPage() {
           <CardContent><LanguagePicker /></CardContent>
         </Card>
         <form action={signOut} className="mt-8">
-          <Button type="submit" variant="outline" className="h-11 w-full text-base">
+          <Button type="submit" variant="destructive" className="h-11 w-full text-base">
             <LogOut aria-hidden /> {t.settings.signOut}
           </Button>
         </form>
