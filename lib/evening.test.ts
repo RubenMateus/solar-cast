@@ -38,7 +38,7 @@ const due = (...homes: object[]) =>
 it("saves the forecast for the day each home is due", async () => {
   due(home("ana", 38));
   expect(await saveDueForecasts(supabase, "token")).toEqual({ saved: 1, failed: 0 });
-  expect(saves()).toEqual([{ token: "token", home: "ana", day: DAY, kwh: 1 }]);
+  expect(saves()).toEqual([{ token: "token", home: "ana", day: DAY, kwh: 1, best_from: 12, best_to: 14 }]);
 });
 
 it("carries on with the other homes when one fails", async () => {

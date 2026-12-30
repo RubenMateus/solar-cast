@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { localNow } from "@/lib/forecast";
 import { addDays, askAbout, HISTORY_DAYS, loadHistory } from "@/lib/history";
 import { getLanguage } from "@/lib/i18n/server";
+import { hasUnread } from "@/lib/notifications";
 import { loadSettings } from "@/lib/settings";
 import { createClient, getUserId } from "@/lib/supabase/server";
 import { AppShell } from "../app-shell";
@@ -38,7 +39,7 @@ export default async function HistoryPage() {
   const now = localNow(settings.timezone);
   const first = addDays(now.date, -HISTORY_DAYS);
   return (
-    <AppShell>
+    <AppShell unread={await hasUnread(supabase, userId)}>
       <HistoryView history={await loadHistory(supabase, userId, first, now.date)} first={first} today={now.date} initialDay={askAbout(now)}
         prices={{ importPrice: settings.importPrice, exportPrice: settings.exportPrice }} />
     </AppShell>

@@ -38,6 +38,15 @@ Not modelled: shade, horizon, and snow or dirt beyond the efficiency factor.
 
 **When Open-Meteo refuses.** The latest weather for each home is kept in the database. It is reused for 30 minutes, and shown with its time if a newer one can't be fetched. If refusals become common, the browser could fetch the weather instead, since the free limit counts per address.
 
+## Notifications
+
+The bell opens a list with one message per evening: the next day's expected kWh, how good a solar day it is, and the best hours for appliances.
+
+- A message is that day's row in `daily_forecasts`, so it arrives with the 20:00 save and always matches the forecast on the history page. There is no separate message to send or keep in step.
+- The rating uses the panels now in settings. The best hours are saved with the forecast, because they need its hourly values.
+- `homes.notifications_read_at` says up to when messages have been read, on every device. Opening the list moves it.
+- The list only exists inside the app. Reaching a phone while the app is closed needs web push on top: permission from the user, a stored subscription per device, and a sender in the evening job.
+
 ## Savings
 
 The history page values the real totals of the last 90 days with the prices in settings (`estimateSavings` in `lib/history.ts`).

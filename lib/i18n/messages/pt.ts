@@ -129,6 +129,13 @@ export const pt: Messages = {
     addPrices: "Adicionar preços",
     empty: "Introduza o que os seus painéis produziram realmente e a sua poupança estimada aparece aqui.",
   },
+  notifications: {
+    title: "Notificações",
+    bellNew: "Notificações, há novidades",
+    new: "Nova",
+    tomorrow: "Amanhã",
+    empty: "Todas as noites, às 20:00, a previsão para o dia seguinte aparece aqui.",
+  },
   login: {
     pageTitle: "Iniciar sessão",
     title: "Veja quanto vão produzir os seus painéis",

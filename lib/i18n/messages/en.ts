@@ -137,6 +137,14 @@ export const en = {
     addPrices: "Add prices",
     empty: "Type in what your panels really made, and your estimated savings will show up here.",
   },
+  notifications: {
+    title: "Notifications",
+    /** What screen readers call the bell when it has a dot. */
+    bellNew: "Notifications, something new",
+    new: "New",
+    tomorrow: "Tomorrow",
+    empty: "Each evening at 20:00, the forecast for the next day shows up here.",
+  },
   login: {
     pageTitle: "Sign in",
     title: "See what your own panels will make",

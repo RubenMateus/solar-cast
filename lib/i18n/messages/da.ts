@@ -128,6 +128,13 @@ export const da: Messages = {
     addPrices: "Tilføj priser",
     empty: "Skriv, hvad dine paneler faktisk producerede, så vises din anslåede besparelse her.",
   },
+  notifications: {
+    title: "Notifikationer",
+    bellNew: "Notifikationer, der er nyt",
+    new: "Ny",
+    tomorrow: "I morgen",
+    empty: "Hver aften kl. 20.00 vises prognosen for næste dag her.",
+  },
   login: {
     pageTitle: "Log ind",
     title: "Se, hvad dine egne solpaneler vil producere",

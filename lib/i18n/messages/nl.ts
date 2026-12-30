@@ -128,6 +128,13 @@ export const nl: Messages = {
     addPrices: "Prijzen toevoegen",
     empty: "Vul in wat je panelen echt hebben opgewekt, dan verschijnt je geschatte besparing hier.",
   },
+  notifications: {
+    title: "Meldingen",
+    bellNew: "Meldingen, er is iets nieuws",
+    new: "Nieuw",
+    tomorrow: "Morgen",
+    empty: "Elke avond om 20:00 uur verschijnt hier de voorspelling voor de volgende dag.",
+  },
   login: {
     pageTitle: "Inloggen",
     title: "Zie wat jouw panelen gaan opwekken",

@@ -9,6 +9,7 @@ import { getLanguage } from "@/lib/i18n/server";
 import { fill } from "@/lib/i18n/translator";
 import { loadForecast } from "@/lib/last-weather";
 import { LAYOUT_COOKIE, parseLayout } from "@/lib/layout";
+import { hasUnread } from "@/lib/notifications";
 import { loadSettings } from "@/lib/settings";
 import { createClient, getUserId } from "@/lib/supabase/server";
 import { exampleSettings } from "@/lib/system";
@@ -23,17 +24,18 @@ export default async function Home() {
   const userId = await getUserId(supabase);
   const saved = userId ? await loadSettings(supabase, userId) : null;
   const settings = saved ?? exampleSettings;
-  const [{ days, now, savedAt }, jar, { t, locale }] = await Promise.all([
+  const [{ days, now, savedAt }, jar, { t, locale }, unread] = await Promise.all([
     userId && saved ? loadForecast(supabase, userId, saved) : exampleForecast(),
     cookies(),
     getLanguage(),
+    userId ? hasUnread(supabase, userId) : false,
   ]);
   const ask = saved && askAbout(now);
   const asked = ask && userId ? (await loadHistory(supabase, userId, ask, ask))[0] : undefined;
   const peakKw = settings.sections.reduce((sum, section) => sum + section.peakKw, 0);
 
   return (
-    <AppShell subtitle={`${saved?.place ?? t.forecast.exampleCity} · ${peakKw.toLocaleString(locale, { maximumFractionDigits: 2 })} ${t.kwp}`}>
+    <AppShell unread={unread} subtitle={`${saved?.place ?? t.forecast.exampleCity} · ${peakKw.toLocaleString(locale, { maximumFractionDigits: 2 })} ${t.kwp}`}>
       {!saved && (
         <Alert className="mb-3.5">
           <AlertDescription>

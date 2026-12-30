@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getLanguage } from "@/lib/i18n/server";
+import { hasUnread } from "@/lib/notifications";
 import { loadSettings } from "@/lib/settings";
 import { createClient, getUserId } from "@/lib/supabase/server";
 import { AppShell } from "../app-shell";
@@ -24,7 +25,7 @@ export default async function SettingsPage() {
   const { t } = await getLanguage();
 
   return (
-    <AppShell>
+    <AppShell unread={await hasUnread(supabase, userId)}>
       <div className="mx-auto max-w-xl">
         <SettingsForm saved={await loadSettings(supabase, userId)} />
         <Card className="mt-3.5">

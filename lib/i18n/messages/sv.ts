@@ -128,6 +128,13 @@ export const sv: Messages = {
     addPrices: "Lägg till priser",
     empty: "Skriv in vad dina paneler verkligen producerade, så visas din uppskattade besparing här.",
   },
+  notifications: {
+    title: "Aviseringar",
+    bellNew: "Aviseringar, det finns något nytt",
+    new: "Ny",
+    tomorrow: "I morgon",
+    empty: "Varje kväll kl. 20.00 visas prognosen för nästa dag här.",
+  },
   login: {
     pageTitle: "Logga in",
     title: "Se vad dina egna paneler kommer att ge",

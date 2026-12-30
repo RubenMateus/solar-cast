@@ -39,13 +39,22 @@ select pg_temp.must_fail('select * from private.job_token', '42501');
 reset role;
 select token as job_token from private.job_token \gset
 set role anon;
-select save_daily_forecast(:'job_token', '00000000-0000-0000-0000-00000000000d', '2026-12-31', 5.5);
+select save_daily_forecast(:'job_token', '00000000-0000-0000-0000-00000000000d', '2026-12-31', 5.5, 11::smallint, 14::smallint);
 select save_daily_forecast(:'job_token', '00000000-0000-0000-0000-00000000000d', '2026-12-31', 9);
 select count(*) from homes_due_forecast(:'job_token');
 reset role;
 do $$ begin
   assert (select kwh from daily_forecasts where user_id::text like '%d') = 5.5;
+  assert (select (best_from, best_to) = (11, 14) from daily_forecasts where user_id::text like '%d');
   assert pg_temp.due('2026-12-30 20:00Z', 'd') is null;
+end $$;
+
+-- The best hours can be left out.
+set role anon;
+select save_daily_forecast(:'job_token', '00000000-0000-0000-0000-00000000000d', '2027-01-01', 4);
+reset role;
+do $$ begin
+  assert (select best_from is null and best_to is null from daily_forecasts where day = '2027-01-01');
 end $$;
 
 -- At any moment some time zone is in its evening, so test the full answer there.
