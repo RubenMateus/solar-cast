@@ -107,6 +107,18 @@ export const da: Messages = {
       tooMuch: "Det er mere, end dine paneler kan producere på en dag. Er det i kWh?",
     },
   },
+  savings: {
+    title: "Anslået besparelse",
+    usedAtHome: "hvis du brugte det hele hjemme",
+    sold: "hvis du solgte det hele",
+    inBetween: "Appen ved ikke, hvor meget du selv brugte, og hvor meget du solgte, så din faktiske besparelse ligger et sted imellem.",
+    basis: "Produceret: {kwh} kWh. Dage: {days}. Beregnet med de priser, der står i dine indstillinger nu.",
+    addBoth: "Tilføj, hvad du betaler og får pr. kWh, så vises din anslåede besparelse her.",
+    addImport: "Tilføj, hvad du betaler pr. kWh, for at se, hvad det er værd at bruge strømmen hjemme.",
+    addExport: "Tilføj, hvad du får pr. kWh, for at se, hvad det er værd at sælge strømmen.",
+    addPrices: "Tilføj priser",
+    empty: "Skriv, hvad dine paneler faktisk producerede, så vises din anslåede besparelse her.",
+  },
   login: {
     pageTitle: "Log ind",
     title: "Se, hvad dine egne solpaneler vil producere",

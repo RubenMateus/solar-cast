@@ -107,6 +107,18 @@ export const sv: Messages = {
       tooMuch: "Det är mer än dina paneler kan producera på en dag. Är det i kWh?",
     },
   },
+  savings: {
+    title: "Uppskattad besparing",
+    usedAtHome: "om du använde allt hemma",
+    sold: "om du sålde allt",
+    inBetween: "Appen vet inte hur mycket du använde själv och hur mycket du sålde, så din verkliga besparing ligger någonstans däremellan.",
+    basis: "Producerat: {kwh} kWh. Dagar: {days}. Räknat med priserna som finns i dina inställningar nu.",
+    addBoth: "Lägg till vad du betalar och får per kWh, så visas din uppskattade besparing här.",
+    addImport: "Lägg till vad du betalar per kWh för att se vad det är värt att använda elen hemma.",
+    addExport: "Lägg till vad du får per kWh för att se vad det är värt att sälja elen.",
+    addPrices: "Lägg till priser",
+    empty: "Skriv in vad dina paneler verkligen producerade, så visas din uppskattade besparing här.",
+  },
   login: {
     pageTitle: "Logga in",
     title: "Se vad dina egna paneler kommer att ge",

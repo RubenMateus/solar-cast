@@ -107,6 +107,18 @@ export const nl: Messages = {
       tooMuch: "Dat is meer dan je panelen op een dag kunnen opwekken. Is het in kWh?",
     },
   },
+  savings: {
+    title: "Geschatte besparing",
+    usedAtHome: "als je alles zelf hebt verbruikt",
+    sold: "als je alles hebt verkocht",
+    inBetween: "De app weet niet hoeveel je zelf hebt verbruikt en hoeveel je hebt verkocht. Je echte besparing ligt er ergens tussenin.",
+    basis: "Opgewekt: {kwh} kWh. Dagen: {days}. Berekend met de prijzen die nu in je instellingen staan.",
+    addBoth: "Vul in wat je per kWh betaalt en krijgt, dan verschijnt je geschatte besparing hier.",
+    addImport: "Vul in wat je per kWh betaalt om te zien wat zelf verbruiken waard is.",
+    addExport: "Vul in wat je per kWh krijgt om te zien wat verkopen waard is.",
+    addPrices: "Prijzen toevoegen",
+    empty: "Vul in wat je panelen echt hebben opgewekt, dan verschijnt je geschatte besparing hier.",
+  },
   login: {
     pageTitle: "Inloggen",
     title: "Zie wat jouw panelen gaan opwekken",

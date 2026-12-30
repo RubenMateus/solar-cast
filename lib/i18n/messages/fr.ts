@@ -108,6 +108,18 @@ export const fr: Messages = {
       tooMuch: "C’est plus que ce que vos panneaux peuvent produire en un jour. Est-ce bien en kWh ?",
     },
   },
+  savings: {
+    title: "Économies estimées",
+    usedAtHome: "si vous avez tout consommé chez vous",
+    sold: "si vous avez tout vendu",
+    inBetween: "L’application ne sait pas combien vous avez consommé ni combien vous avez vendu : vos économies réelles se situent entre les deux.",
+    basis: "Produit : {kwh} kWh. Jours : {days}. Calculé avec les prix actuels de vos paramètres.",
+    addBoth: "Ajoutez ce que vous payez et ce que vous recevez par kWh, et vos économies estimées s’afficheront ici.",
+    addImport: "Ajoutez ce que vous payez par kWh pour voir ce que rapporte l’énergie consommée chez vous.",
+    addExport: "Ajoutez ce que vous recevez par kWh pour voir ce que rapporte l’énergie vendue.",
+    addPrices: "Ajouter les prix",
+    empty: "Saisissez ce que vos panneaux ont vraiment produit et vos économies estimées s’afficheront ici.",
+  },
   login: {
     pageTitle: "Connexion",
     title: "Découvrez ce que vos panneaux vont produire",

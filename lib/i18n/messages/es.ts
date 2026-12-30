@@ -107,6 +107,18 @@ export const es: Messages = {
       tooMuch: "Es más de lo que tus paneles pueden producir en un día. ¿Está en kWh?",
     },
   },
+  savings: {
+    title: "Ahorro estimado",
+    usedAtHome: "si lo consumiste todo en casa",
+    sold: "si lo vendiste todo",
+    inBetween: "La aplicación no sabe cuánto has consumido y cuánto has vendido, así que tu ahorro real está entre los dos valores.",
+    basis: "Producido: {kwh} kWh. Días: {days}. Usa los precios que hay ahora en tus ajustes.",
+    addBoth: "Añade cuánto pagas y cuánto te pagan por kWh, y tu ahorro estimado aparecerá aquí.",
+    addImport: "Añade cuánto pagas por kWh para ver cuánto vale consumir la energía en casa.",
+    addExport: "Añade cuánto te pagan por kWh para ver cuánto vale venderla.",
+    addPrices: "Añadir precios",
+    empty: "Introduce lo que han producido realmente tus paneles y tu ahorro estimado aparecerá aquí.",
+  },
   login: {
     pageTitle: "Iniciar sesión",
     title: "Descubre cuánto producirán tus paneles",

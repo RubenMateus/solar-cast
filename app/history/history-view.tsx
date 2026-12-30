@@ -1,19 +1,20 @@
 "use client";
 
+import Link from "next/link";
 import { startTransition, useActionState, useLayoutEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { difference, HISTORY_DAYS, summarise, type HistoryDay } from "@/lib/history";
+import { difference, estimateSavings, HISTORY_DAYS, summarise, type HistoryDay, type Prices } from "@/lib/history";
 import { useLanguage } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/translator";
 import { cn } from "@/lib/utils";
 import { saveProduction } from "./actions";
 
-type Props = { history: HistoryDay[]; first: string; today: string; initialDay: string };
+type Props = { history: HistoryDay[]; first: string; today: string; initialDay: string; prices: Prices };
 
-export function HistoryView({ history, first, today, initialDay }: Props) {
+export function HistoryView({ history, first, today, initialDay, prices }: Props) {
   const { t: { history: t, settings: { saving: savingText } }, longDate, typed } = useLanguage();
   const [result, action, saving] = useActionState(saveProduction, null);
   const actualFor = (day: string) => {
@@ -60,6 +61,7 @@ export function HistoryView({ history, first, today, initialDay }: Props) {
     <div className="grid items-start gap-3.5 lg:grid-cols-2">
       <div className="grid gap-3.5">
         <Summary history={history} />
+        <Savings history={history} prices={prices} />
         <Card>
           <CardHeader><CardTitle><h2>{t.formTitle}</h2></CardTitle></CardHeader>
           <CardContent>
@@ -118,6 +120,45 @@ function Summary({ history }: { history: HistoryDay[] }) {
         )}
       </CardContent>
     </Card>
+  );
+}
+
+function Savings({ history, prices }: { history: HistoryDay[]; prices: Prices }) {
+  const { t: { savings: t }, number, money } = useLanguage();
+  const { days, kwh, allUsed, allSold } = estimateSavings(history, prices);
+  const missing = allUsed === null ? (allSold === null ? t.addBoth : t.addImport) : allSold === null ? t.addExport : null;
+  const known = allUsed !== null || allSold !== null;
+  return (
+    <Card>
+      <CardHeader><CardTitle><h2>{t.title}</h2></CardTitle></CardHeader>
+      <CardContent className="grid gap-3">
+        {known && days === 0 && <p>{t.empty}</p>}
+        {known && days > 0 && (
+          <>
+            <div className="grid gap-1">
+              {allUsed !== null && <Amount euros={money(allUsed)} when={t.usedAtHome} />}
+              {allSold !== null && <Amount euros={money(allSold)} when={t.sold} />}
+            </div>
+            {allUsed !== null && allSold !== null && <p>{t.inBetween}</p>}
+            <p className="text-muted-foreground">{fill(t.basis, { kwh: number(kwh, 1), days })}</p>
+          </>
+        )}
+        {missing && (
+          <>
+            <p>{missing}</p>
+            <Link href="/settings#prices" className={buttonVariants({ variant: "outline", className: "h-11 justify-self-start" })}>{t.addPrices}</Link>
+          </>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function Amount({ euros, when }: { euros: string; when: string }) {
+  return (
+    <p className="flex flex-wrap items-baseline gap-x-2">
+      <span className="text-3xl font-bold tracking-tight tabular-nums">{euros}</span> {when}
+    </p>
   );
 }
 

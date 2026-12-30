@@ -134,7 +134,8 @@ export function SettingsForm({ saved }: { saved: Settings | null }) {
         </CardContent>
       </Card>
 
-      <Card>
+      {/* The history page links here. */}
+      <Card id="prices" className="scroll-mt-4">
         <CardHeader>
           <CardTitle><h3>{t.prices}</h3></CardTitle>
           <CardDescription>{t.pricesIntro}</CardDescription>

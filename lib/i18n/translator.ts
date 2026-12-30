@@ -16,6 +16,8 @@ export function translator(language: Language, t: Messages) {
     /** Always shows `digits` decimals: 4.7 with 2 is "4.70", or "4,70" in Portuguese. */
     number: (value: number, digits: number) =>
       new Intl.NumberFormat(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value),
+    /** Euros and cents: "€1.28", or "1,28 €" where the sign goes last. */
+    money: (euros: number) => new Intl.NumberFormat(locale, { style: "currency", currency: "EUR" }).format(euros),
     /** Whole percent: "8%", or "8 %" where a space is usual. */
     percent: (value: number) => new Intl.NumberFormat(locale, { style: "percent" }).format(value / 100),
     /** "Wednesday 30 December", with a capital in every language because it's used as a title. */

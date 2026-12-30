@@ -108,6 +108,18 @@ export const pt: Messages = {
       tooMuch: "É mais do que os seus painéis conseguem produzir num dia. O valor está em kWh?",
     },
   },
+  savings: {
+    title: "Poupança estimada",
+    usedAtHome: "se consumiu tudo em casa",
+    sold: "se vendeu tudo",
+    inBetween: "A aplicação não sabe quanto consumiu e quanto vendeu, por isso a poupança real fica algures entre os dois valores.",
+    basis: "Produzido: {kwh} kWh. Dias: {days}. Usa os preços que estão agora nas suas definições.",
+    addBoth: "Adicione quanto paga e quanto recebe por kWh e a sua poupança estimada aparece aqui.",
+    addImport: "Adicione quanto paga por kWh para ver quanto vale consumir a energia em casa.",
+    addExport: "Adicione quanto recebe por kWh para ver quanto vale vendê-la.",
+    addPrices: "Adicionar preços",
+    empty: "Introduza o que os seus painéis produziram realmente e a sua poupança estimada aparece aqui.",
+  },
   login: {
     pageTitle: "Iniciar sessão",
     title: "Veja quanto vão produzir os seus painéis",

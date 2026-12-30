@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { askAbout, difference, joinHistory, parseProduction, summarise } from "./history";
+import { askAbout, difference, estimateSavings, joinHistory, parseProduction, summarise } from "./history";
 
 describe("askAbout", () => {
   it("asks for today only once the day's total is nearly known", () => {
@@ -28,6 +28,20 @@ describe("history", () => {
   it("has nothing to compare without a forecast", () => {
     expect(difference(0, 1)).toBeNull();
     expect(Object.is(difference(1000, 999), 0)).toBe(true);
+  });
+});
+
+describe("estimateSavings", () => {
+  const history = joinHistory(
+    [{ day: "2026-12-29", kwh: 5 }, { day: "2026-12-30", kwh: 4 }],
+    [{ day: "2026-12-28", kwh: 6 }, { day: "2026-12-29", kwh: 4 }],
+  );
+
+  it("values every day with a real total, with or without a forecast", () => {
+    expect(estimateSavings(history, { importPrice: 0.25, exportPrice: 0.05 })).toEqual({ days: 2, kwh: 10, allUsed: 2.5, allSold: 0.5 });
+  });
+  it("tells a price of zero from a missing one", () => {
+    expect(estimateSavings(history, { importPrice: null, exportPrice: 0 })).toMatchObject({ allUsed: null, allSold: 0 });
   });
 });
 

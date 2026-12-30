@@ -112,6 +112,19 @@ export const en = {
       tooMuch: "That’s more than your panels can make in a day. Is it in kWh?",
     },
   },
+  savings: {
+    title: "Estimated savings",
+    /** Follow an amount: "€7.90 if you sold it all". */
+    usedAtHome: "if you used it all at home",
+    sold: "if you sold it all",
+    inBetween: "The app doesn’t know how much you used and how much you sold, so your real savings are somewhere in between.",
+    basis: "Made: {kwh} kWh. Days: {days}. Uses the prices now in your settings.",
+    addBoth: "Add what you pay and what you’re paid per kWh, and your estimated savings will show up here.",
+    addImport: "Add what you pay per kWh to see what using it at home is worth.",
+    addExport: "Add what you’re paid per kWh to see what selling it is worth.",
+    addPrices: "Add prices",
+    empty: "Type in what your panels really made, and your estimated savings will show up here.",
+  },
   login: {
     pageTitle: "Sign in",
     title: "See what your own panels will make",
