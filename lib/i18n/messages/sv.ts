@@ -48,16 +48,12 @@ export const sv: Messages = {
     lastForecast: "Vädertjänsten svarar inte. Det här är den senaste prognosen vi fick: {time}.",
   },
   arrange: {
-    title: "Ordna sidan",
-    hint: "Dra korten till den ordning du vill ha. Den sparas på den här enheten.",
-    reset: "Återställ",
-    done: "Klar",
+    move: "Flytta: {name}",
+    keys: "Dra eller använd upp- och nedpilarna.",
     summary: "Dagens översikt",
     left: "Vänster kolumn",
     right: "Höger kolumn",
     wide: "Full bredd",
-    up: "Flytta upp: {name}",
-    down: "Flytta ner: {name}",
     position: "{position} av {count}",
   },
   advice: {

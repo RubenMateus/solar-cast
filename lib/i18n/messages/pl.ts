@@ -48,16 +48,12 @@ export const pl: Messages = {
     lastForecast: "Serwis pogodowy nie odpowiada. To ostatnia otrzymana prognoza: {time}.",
   },
   arrange: {
-    title: "Ułóż tę stronę",
-    hint: "Przeciągnij karty w wybranej kolejności. Zostanie zapisana na tym urządzeniu.",
-    reset: "Resetuj",
-    done: "Gotowe",
+    move: "Przenieś: {name}",
+    keys: "Przeciągnij lub użyj strzałek w górę i w dół.",
     summary: "Podsumowanie dnia",
     left: "Lewa kolumna",
     right: "Prawa kolumna",
     wide: "Pełna szerokość",
-    up: "Przenieś w górę: {name}",
-    down: "Przenieś w dół: {name}",
     position: "{position} z {count}",
   },
   advice: {

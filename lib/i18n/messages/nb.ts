@@ -49,16 +49,12 @@ export const nb: Messages = {
     lastForecast: "Værtjenesten svarer ikke. Dette er den siste prognosen vi fikk: {time}.",
   },
   arrange: {
-    title: "Tilpass siden",
-    hint: "Dra kortene i den rekkefølgen du vil ha. Den lagres på denne enheten.",
-    reset: "Tilbakestill",
-    done: "Ferdig",
+    move: "Flytt: {name}",
+    keys: "Dra, eller bruk pil opp og pil ned.",
     summary: "Dagens oversikt",
     left: "Venstre kolonne",
     right: "Høyre kolonne",
     wide: "Full bredde",
-    up: "Flytt opp: {name}",
-    down: "Flytt ned: {name}",
     position: "{position} av {count}",
   },
   advice: {

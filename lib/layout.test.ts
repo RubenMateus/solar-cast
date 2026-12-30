@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_LAYOUT, formatLayout, type Layout, only, parseLayout, place, placeInColumn, step } from "./layout";
+import { DEFAULT_LAYOUT, drop, formatLayout, type Layout, only, parseLayout, place, placeInColumn, step } from "./layout";
 
 describe("parseLayout", () => {
   it("reads back what was saved", () => {
@@ -24,6 +24,20 @@ it("places a card in another zone", () => {
 
 it("places a card in the single column", () => {
   expect(placeInColumn(DEFAULT_LAYOUT, "production", 0)).toEqual([["production", "summary"], ["week"], ["hours"]]);
+});
+
+describe("drop", () => {
+  it.each([[0, ["summary", "week"]], [1, ["summary", "week"]], [2, ["week", "summary"]]])("puts the first card in gap %i of its own column", (gap, expected) => {
+    expect(drop(DEFAULT_LAYOUT, "summary", 0, gap, true)[0]).toEqual(expected);
+  });
+  it("puts a card in a gap of another zone", () => {
+    expect(drop(DEFAULT_LAYOUT, "summary", 1, 1, true)).toEqual([["week"], ["hours", "summary"], ["production"]]);
+  });
+  it("counts the gaps of a phone's single column", () => {
+    expect(drop(DEFAULT_LAYOUT, "summary", 1, 1, false).flat()).toEqual(["week", "hours", "summary", "production"]);
+    expect(drop(DEFAULT_LAYOUT, "production", 1, 0, false).flat()).toEqual(["summary", "week", "production", "hours"]);
+    expect(drop(DEFAULT_LAYOUT, "week", 1, 0, false)).toEqual(DEFAULT_LAYOUT);
+  });
 });
 
 describe("step", () => {

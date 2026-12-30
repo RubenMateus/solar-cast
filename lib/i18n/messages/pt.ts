@@ -49,16 +49,12 @@ export const pt: Messages = {
     lastForecast: "O serviço de meteorologia não está a responder. Esta é a última previsão recebida: {time}.",
   },
   arrange: {
-    title: "Organizar esta página",
-    hint: "Arraste os cartões para a ordem que preferir. Fica guardada neste dispositivo.",
-    reset: "Repor",
-    done: "Concluído",
+    move: "Mover: {name}",
+    keys: "Arraste ou use as teclas de seta para cima e para baixo.",
     summary: "Resumo do dia",
     left: "Coluna esquerda",
     right: "Coluna direita",
     wide: "Largura total",
-    up: "Mover para cima: {name}",
-    down: "Mover para baixo: {name}",
     position: "{position} de {count}",
   },
   advice: {

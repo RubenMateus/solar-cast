@@ -44,6 +44,16 @@ export function placeInColumn(layout: Layout, id: PanelId, index: number): Layou
   return layout.map((zone) => ids.splice(0, zone.length)) as Layout;
 }
 
+/** Puts a card in the gap before the card at `index` of a zone, with the dragged card itself still counted. */
+export function drop(layout: Layout, id: PanelId, zone: number, index: number, columns: boolean): Layout {
+  if (columns) {
+    const own = layout[zone].indexOf(id);
+    return place(layout, id, zone, own !== -1 && own < index ? index - 1 : index);
+  }
+  const at = layout.slice(0, zone).flat().length + index;
+  return placeInColumn(layout, id, layout.flat().indexOf(id) < at ? at - 1 : at);
+}
+
 /**
  * Moves a card one place up (-1) or down (1). Past the end of a zone it enters the next one,
  * so these two moves can reach every place. Returns null when there is nowhere to go.

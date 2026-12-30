@@ -50,7 +50,7 @@ What the rest of the house uses is not subtracted, because the app doesn't know 
 
 ## Arranging the page
 
-Everyone has the same cards on the forecast page and can put them in their own order (`lib/layout.ts`). Wide screens have three zones: left column, right column and full width below. Phones show the zones after each other as one column. The order is kept in a cookie, like the hourly view and the language, so it also works without signing in but doesn't follow a person to another device.
+Everyone has the same cards on the forecast page and can drag them into their own order, right on the page (`app/movable-cards.tsx`, `lib/layout.ts`). A mouse can grab a card anywhere except on its controls; fingers and the keyboard use the handle at the top. Wide screens have three zones: left column, right column and full width below. Phones show the zones after each other as one column. The order is kept in a cookie, like the hourly view and the language, so it also works without signing in but doesn't follow a person to another device.
 
 ## Approaches considered
 

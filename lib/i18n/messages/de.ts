@@ -48,16 +48,12 @@ export const de: Messages = {
     lastForecast: "Der Wetterdienst antwortet nicht. Das ist die letzte Prognose, die wir bekommen haben: {time}.",
   },
   arrange: {
-    title: "Seite anordnen",
-    hint: "Ziehe die Karten in die gewünschte Reihenfolge. Sie wird auf diesem Gerät gespeichert.",
-    reset: "Zurücksetzen",
-    done: "Fertig",
+    move: "Verschieben: {name}",
+    keys: "Ziehen oder die Pfeiltasten nach oben und unten verwenden.",
     summary: "Tagesübersicht",
     left: "Linke Spalte",
     right: "Rechte Spalte",
     wide: "Volle Breite",
-    up: "Nach oben: {name}",
-    down: "Nach unten: {name}",
     position: "{position} von {count}",
   },
   advice: {

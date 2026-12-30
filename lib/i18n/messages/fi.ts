@@ -48,16 +48,12 @@ export const fi: Messages = {
     lastForecast: "Sääpalvelu ei vastaa. Tämä on viimeisin saatu ennuste: {time}.",
   },
   arrange: {
-    title: "Järjestä sivu",
-    hint: "Vedä kortit haluamaasi järjestykseen. Se tallennetaan tälle laitteelle.",
-    reset: "Palauta",
-    done: "Valmis",
+    move: "Siirrä: {name}",
+    keys: "Vedä tai käytä ylä- ja alanuolinäppäimiä.",
     summary: "Päivän yhteenveto",
     left: "Vasen sarake",
     right: "Oikea sarake",
     wide: "Koko leveys",
-    up: "Siirrä ylös: {name}",
-    down: "Siirrä alas: {name}",
     position: "{position}/{count}",
   },
   advice: {
