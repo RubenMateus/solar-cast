@@ -105,9 +105,12 @@ async function answer(request: IncomingMessage, url: URL): Promise<unknown> {
       const { home } = signedIn(request)[1];
       return home ? [home] : [];
     }
+    case "PATCH /rest/v1/homes":
+      Object.assign(signedIn(request)[1].home!, body);
+      return null;
     case "POST /rest/v1/rpc/save_settings":
       if (body.home.place === UNSAVABLE_PLACE) throw new Refusal(503, "The database is down");
-      signedIn(request)[1].home = { ...body.home, panel_sections: body.sections };
+      signedIn(request)[1].home = { ...signedIn(request)[1].home, ...body.home, panel_sections: body.sections };
       return null;
     case "POST /rest/v1/rpc/homes_due_forecast":
       if (body.token !== JOB_TOKEN) throw new Refusal(403, "Wrong token", "42501");
@@ -120,8 +123,13 @@ async function answer(request: IncomingMessage, url: URL): Promise<unknown> {
       signedIn(request)[1].weather = body;
       return null;
     case "GET /rest/v1/daily_forecasts":
-      return [lisbonDay(-1), lisbonDay(), lisbonDay(1)].filter(inRange)
-        .filter((day) => !signedIn(request)[1].deletedForecasts.has(day)).map((day) => ({ day, kwh: FORECAST_KWH }));
+      return [1, 0, -1]
+        .map((offset) => ({
+          day: lisbonDay(offset), kwh: FORECAST_KWH, best_from: 11, best_to: 15,
+          saved_at: `${lisbonDay(offset - 1)}T20:00:01.5+00:00`,
+        }))
+        .filter(({ day }) => inRange(day) && !signedIn(request)[1].deletedForecasts.has(day))
+        .slice(0, Number(url.searchParams.get("limit") ?? 3));
     case "DELETE /rest/v1/daily_forecasts": {
       const { home, deletedForecasts } = signedIn(request)[1];
       if (home?.place === UNDELETABLE_PLACE) throw new Refusal(503, "The database is down");

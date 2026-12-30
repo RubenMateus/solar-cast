@@ -137,6 +137,13 @@ export const fi: Messages = {
     addPrices: "Lisää hinnat",
     empty: "Kirjaa, paljonko paneelisi todella tuottivat, niin arvioitu säästösi näkyy tässä.",
   },
+  notifications: {
+    title: "Ilmoitukset",
+    bellNew: "Ilmoitukset, uutta nähtävää",
+    new: "Uusi",
+    tomorrow: "Huomenna",
+    empty: "Seuraavan päivän ennuste ilmestyy tähän joka ilta klo 20.00.",
+  },
   login: {
     pageTitle: "Kirjaudu sisään",
     title: "Katso, paljonko omat paneelisi tuottavat",

@@ -138,6 +138,13 @@ export const fr: Messages = {
     addPrices: "Ajouter les prix",
     empty: "Saisissez ce que vos panneaux ont vraiment produit et vos économies estimées s’afficheront ici.",
   },
+  notifications: {
+    title: "Notifications",
+    bellNew: "Notifications, il y a du nouveau",
+    new: "Nouveau",
+    tomorrow: "Demain",
+    empty: "Chaque soir à 20:00, la prévision du lendemain s’affichera ici.",
+  },
   login: {
     pageTitle: "Connexion",
     title: "Découvrez ce que vos panneaux vont produire",

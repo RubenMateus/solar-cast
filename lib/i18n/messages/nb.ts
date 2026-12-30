@@ -138,6 +138,13 @@ export const nb: Messages = {
     addPrices: "Legg til priser",
     empty: "Skriv inn hva panelene dine faktisk produserte, så vises den anslåtte besparelsen din her.",
   },
+  notifications: {
+    title: "Varsler",
+    bellNew: "Varsler, det er noe nytt",
+    new: "Ny",
+    tomorrow: "I morgen",
+    empty: "Hver kveld kl. 20.00 vises prognosen for neste dag her.",
+  },
   login: {
     pageTitle: "Logg inn",
     title: "Se hva dine egne solcellepaneler vil produsere",

@@ -137,6 +137,13 @@ export const es: Messages = {
     addPrices: "Añadir precios",
     empty: "Introduce lo que han producido realmente tus paneles y tu ahorro estimado aparecerá aquí.",
   },
+  notifications: {
+    title: "Notificaciones",
+    bellNew: "Notificaciones, hay novedades",
+    new: "Nueva",
+    tomorrow: "Mañana",
+    empty: "Cada noche a las 20:00, la previsión del día siguiente aparecerá aquí.",
+  },
   login: {
     pageTitle: "Iniciar sesión",
     title: "Descubre cuánto producirán tus paneles",

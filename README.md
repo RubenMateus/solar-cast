@@ -12,6 +12,7 @@ Shows how much energy your solar panels should produce over the coming days.
 - Bars change shade as the sun gets stronger
 - Drag the cards into the order you like
 - Type in what your panels really made and compare it with the forecast saved the evening before
+- Every evening at 20:00, a notification in the app says what tomorrow should bring
 - With your electricity prices, estimate what that energy saved you
 - In English, Portuguese, Spanish, French, German, Italian, Polish, Dutch, Finnish, Swedish, Danish and Norwegian, following your browser until you pick one
 - Light or dark, following your device

@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { dayAdvice } from "./advice";
 import { fetchWeather, forecastFrom } from "./forecast";
 import { toSettings } from "./settings";
 
@@ -16,8 +17,10 @@ export async function saveDueForecasts(supabase: SupabaseClient, token: string) 
       const { days } = forecastFrom(settings, await fetchWeather(settings, { cache: "no-store" }));
       const day = days.find((d) => d.date === home.day);
       if (!day) throw new Error(`No forecast for ${home.day}`);
+      const best = dayAdvice(day, null);
       const { error } = await supabase.rpc("save_daily_forecast", {
         token, home: home.user_id, day: home.day, kwh: Number(day.kwh.toFixed(3)),
+        best_from: best?.from ?? null, best_to: best?.to ?? null,
       });
       if (error) throw error;
       result.saved++;

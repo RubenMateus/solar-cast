@@ -137,6 +137,13 @@ export const de: Messages = {
     addPrices: "Preise hinzufügen",
     empty: "Gib ein, was deine Module wirklich erzeugt haben, dann erscheint hier deine geschätzte Ersparnis.",
   },
+  notifications: {
+    title: "Mitteilungen",
+    bellNew: "Mitteilungen, es gibt Neues",
+    new: "Neu",
+    tomorrow: "Morgen",
+    empty: "Jeden Abend um 20:00 Uhr erscheint hier die Prognose für den nächsten Tag.",
+  },
   login: {
     pageTitle: "Anmelden",
     title: "Sieh, was deine Module erzeugen werden",

@@ -1,13 +1,10 @@
 import { WashingMachine } from "lucide-react";
-import { type Advice, dayAdvice } from "@/lib/advice";
-import { hourLabel } from "@/lib/dates";
+import { dayAdvice } from "@/lib/advice";
+import { hourLabel, hourRange } from "@/lib/dates";
 import type { DayForecast } from "@/lib/forecast";
 import { useLanguage } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/translator";
 import { cn } from "@/lib/utils";
-
-// The word joiner (U+2060) keeps a range on one line.
-const range = ({ from, to }: Advice) => `${hourLabel(from)}–\u2060${hourLabel(to)}`;
 
 type Props = {
   day: DayForecast;
@@ -51,10 +48,10 @@ export function DayAdvice({ day, currentHour, tomorrow }: Props) {
       <div className="flex gap-3" aria-live="polite">
         <WashingMachine className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
         <div>
-          <h3 className="font-semibold">{fill(heading, { hours: range(advice), end: hourLabel(advice.to) })}</h3>
+          <h3 className="font-semibold">{fill(heading, { hours: hourRange(advice), end: hourLabel(advice.to) })}</h3>
           <p className="text-sm">
             {advice.timing !== "over" && t.capacity[advice.capacity]}
-            {next && `${fill(t.tomorrow, { hours: range(next) })} ${t.capacity[next.capacity]}`}
+            {next && `${fill(t.tomorrow, { hours: hourRange(next) })} ${t.capacity[next.capacity]}`}
           </p>
         </div>
       </div>

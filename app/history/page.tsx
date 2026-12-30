@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { localNow } from "@/lib/forecast";
 import { addDays, askAbout, HISTORY_DAYS, loadHistory } from "@/lib/history";
 import { getLanguage } from "@/lib/i18n/server";
+import { hasUnread } from "@/lib/notifications";
 import { loadSettings } from "@/lib/settings";
 import { createClient, getUserId } from "@/lib/supabase/server";
 import { AppShell } from "../app-shell";
@@ -40,7 +41,7 @@ export default async function HistoryPage() {
   // Tomorrow's forecast is saved this evening.
   const history = await loadHistory(supabase, userId, first, addDays(now.date, 1));
   return (
-    <AppShell>
+    <AppShell unread={await hasUnread(supabase, userId)}>
       <HistoryView history={history} first={first} today={now.date} initialDay={askAbout(now)}
         prices={{ importPrice: settings.importPrice, exportPrice: settings.exportPrice }} />
     </AppShell>
