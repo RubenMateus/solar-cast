@@ -64,7 +64,8 @@ jobs:
       postgres:
         image: postgres:17
         env:
-          POSTGRES_PASSWORD: postgres
+          # An empty database that only lives for this job, so it needs no password.
+          POSTGRES_HOST_AUTH_METHOD: trust
         ports:
           - 5432:5432
         options: >-
@@ -75,7 +76,6 @@ jobs:
     env:
       PGHOST: localhost
       PGUSER: postgres
-      PGPASSWORD: postgres
       PGDATABASE: postgres
     steps:
       - uses: actions/checkout@v7
