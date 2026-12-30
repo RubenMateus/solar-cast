@@ -31,6 +31,8 @@ export const da: Messages = {
     kwhExpected: "kWh forventet",
     nextDays: "Næste {count} dage",
     total: "{kwh} kWh i alt",
+    previousDay: "Forrige dag",
+    nextDay: "Næste dag",
     hourByHour: "Time for time",
     hourlyView: "Timevisning",
     list: "Liste",

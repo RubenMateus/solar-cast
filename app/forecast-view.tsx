@@ -7,6 +7,7 @@ import { useLanguage } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/translator";
 import { DEFAULT_LAYOUT, formatLayout, type Layout, LAYOUT_COOKIE, only, type PanelId, parseLayout } from "@/lib/layout";
 import { DaySummary } from "./day-summary";
+import { DaySwitch } from "./day-switch";
 import { HourlyCard } from "./hourly-card";
 import { MovableCards } from "./movable-cards";
 import { WeekCard } from "./week-card";
@@ -37,10 +38,12 @@ export function ForecastView({ days, now, peakKw, initialView, initialLayout, pr
   const title = isToday ? t.forecast.today : longDate(day.date);
   const best = Math.max(...days.flatMap((d) => d.hours.map((h) => h.kwh)));
 
+  const daySwitch = days.length > 1 && <DaySwitch onStep={stepDay} />;
+
   const cards: Record<PanelId, React.ReactNode> = {
-    summary: <DaySummary day={day} title={title} peakKw={peakKw} currentHour={currentHour} tomorrow={isToday ? days[1] : undefined} />,
+    summary: <DaySummary day={day} title={title} daySwitch={daySwitch} peakKw={peakKw} currentHour={currentHour} tomorrow={isToday ? days[1] : undefined} />,
     week: <WeekCard days={days} today={now.date} picked={day.date} onPick={setPicked} />,
-    hours: <HourlyCard day={day} title={title} currentHour={currentHour} best={best} view={view} onViewChange={changeView} />,
+    hours: <HourlyCard day={day} title={title} daySwitch={daySwitch} currentHour={currentHour} best={best} view={view} onViewChange={changeView} />,
     production,
   };
   const names: Record<PanelId, string> = {
@@ -50,6 +53,11 @@ export function ForecastView({ days, now, peakKw, initialView, initialLayout, pr
     production: t.history.formTitle,
   };
   const shown = only(layout, DEFAULT_LAYOUT.flat().filter((id) => cards[id]));
+
+  /** Goes round: after the last day comes the first. */
+  function stepDay(by: -1 | 1) {
+    setPicked(days[(days.indexOf(day) + by + days.length) % days.length].date);
+  }
 
   function changeView(next: HourlyView) {
     setView(next);

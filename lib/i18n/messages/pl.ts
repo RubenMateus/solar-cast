@@ -31,6 +31,8 @@ export const pl: Messages = {
     kwhExpected: "kWh w prognozie",
     nextDays: "Najbliższe {count} dni",
     total: "Razem {kwh} kWh",
+    previousDay: "Poprzedni dzień",
+    nextDay: "Następny dzień",
     hourByHour: "Co godzinę",
     hourlyView: "Widok godzinowy",
     list: "Lista",

@@ -34,6 +34,8 @@ export const en = {
     kwhExpected: "kWh expected",
     nextDays: "Next {count} days",
     total: "{kwh} kWh in total",
+    previousDay: "Previous day",
+    nextDay: "Next day",
     hourByHour: "Hour by hour",
     hourlyView: "Hourly view",
     list: "List",

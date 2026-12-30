@@ -8,7 +8,7 @@ Shows how much energy your solar panels should produce over the coming days.
 
 - Expected kWh and weather for today and the next 6 days
 - How good a solar day it is, and the best hours to run appliances
-- Pick a day to see it hour by hour, as a list or a curve; the app remembers which you prefer
+- Pick a day, or step through the week with the arrows, to see it hour by hour, as a list or a curve; the app remembers which you prefer
 - Bars change shade as the sun gets stronger
 - Drag the cards into the order you like
 - Type in what your panels really made and compare it with the forecast saved the evening before
