@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Login({ searchParams }: PageProps<"/login">) {
   if (await getUserId(await createClient())) redirect("/settings");
   const { t } = await getLanguage();
-  const failed = "failed" in (await searchParams);
+  const { failed, deleted } = await searchParams;
 
   return (
     <main className="relative isolate flex min-h-dvh flex-col overflow-hidden px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))]">
@@ -39,7 +39,8 @@ export default async function Login({ searchParams }: PageProps<"/login">) {
                 <h1 className="text-2xl font-semibold tracking-tight text-balance">{t.login.title}</h1>
                 <p className="text-base text-pretty text-muted-foreground">{t.login.intro}</p>
               </div>
-              {failed && <Alert variant="destructive"><AlertDescription>{t.login.failed}</AlertDescription></Alert>}
+              {failed !== undefined && <Alert variant="destructive"><AlertDescription>{t.login.failed}</AlertDescription></Alert>}
+              {deleted !== undefined && <Alert><AlertDescription>{t.login.deleted}</AlertDescription></Alert>}
               <form action={signInWithGoogle}>
                 <Button type="submit" className="h-12 w-full gap-3 rounded-xl border-[#747775] bg-white text-base text-[#1f1f1f] hover:bg-[#f4f1ec]">
                   <GoogleLogo /> {t.login.google}

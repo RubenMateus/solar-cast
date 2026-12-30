@@ -82,3 +82,10 @@ Everyone has the same cards on the forecast page and can drag them into their ow
 Built with Next.js, as a web app that can be added to a phone's home screen.
 
 The look and the shadcn setup are described in `docs/superpowers/specs/2026-12-29-shadcn-redesign-design.md`.
+
+## Deleting an account
+
+A button at the bottom of Settings deletes the account and all its data, after typing DELETE. The word is the same in every language.
+
+- The database function `delete_account` takes no user id: it only ever deletes the caller. This way the app needs no secret key.
+- It deletes the row in Supabase's `auth.users`, and everything else follows through `on delete cascade`. A new table with personal data must point to `homes` or `auth.users` the same way.

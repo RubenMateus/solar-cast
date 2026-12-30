@@ -19,3 +19,17 @@ export async function save(_previous: SaveResult, input: SettingsInput): Promise
   }
   redirect("/");
 }
+
+/** Deletes the account and everything saved with it. Returns true when that failed. */
+export async function deleteAccount(): Promise<boolean> {
+  const supabase = await createClient();
+  if (!(await getUserId(supabase))) redirect("/login");
+  const { error } = await supabase.rpc("delete_account");
+  if (error) {
+    console.error("Could not delete an account:", error);
+    return true;
+  }
+  // The session is already gone from the database. This clears its cookies.
+  await supabase.auth.signOut({ scope: "local" });
+  redirect("/login?deleted");
+}
