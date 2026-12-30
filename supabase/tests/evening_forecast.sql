@@ -28,6 +28,9 @@ select pg_temp.must_fail($$select homes_due_forecast(null)$$, '42501');
 select pg_temp.must_fail($$select save_daily_forecast('wrong', '00000000-0000-0000-0000-00000000000d', '2026-12-31', 5)$$, '42501');
 select pg_temp.must_fail('select * from private.job_token', '42501');
 select pg_temp.must_fail('select * from last_weather', '42501');
+select pg_temp.must_fail('select private.homes_due(now())', '42501');
+select pg_temp.must_fail($$select private.check_job_token('guess')$$, '42501');
+select pg_temp.must_fail($$select private.homes_due_forecast('wrong')$$, '42501');
 set role authenticated;
 select pg_temp.must_fail($$select homes_due_forecast('wrong')$$, '42501');
 select pg_temp.must_fail('select * from private.job_token', '42501');
@@ -64,4 +67,9 @@ set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000e';
 do $$ begin assert (select count(*) from last_weather) = 0; end $$;
 select pg_temp.must_fail($$insert into last_weather values ('00000000-0000-0000-0000-00000000000d', '{}', now())$$, '42501');
 reset role;
+-- Nothing in the public API runs with more rights than its caller.
+do $$ begin
+  assert not exists (select from pg_proc where pronamespace = 'public'::regnamespace and prosecdef);
+  assert not has_function_privilege('anon', 'private.check_job_token(text)', 'execute');
+end $$;
 \echo 'Evening forecast OK'
