@@ -30,11 +30,11 @@ Not modelled: shade, horizon, and snow or dirt beyond the efficiency factor.
 **Saving the forecast.** Every 15 minutes the database checks for homes without a forecast for the coming day. If there are any, it calls `/api/save-forecasts`, which works the forecasts out and saves them.
 
 - A home is due from 20:00 its own time for the next day. Failures are retried until 05:00, before the panels start.
-- The first saved forecast for a day is never replaced, and users can't change it.
+- The first saved forecast for a day is never replaced, and users can't change it. They can only delete it, together with that day's real total.
 - The job identifies itself with a random token made inside the database, so the app needs no secret key.
 - The schedule calls the live address, written in `supabase/migrations/20261230023054_evening_schedule.sql`.
 
-**Entering production.** The forecast page asks for yesterday's total, or today's from 17:00. The history page compares the last 90 days and lets the user change them.
+**Entering production.** The forecast page asks for yesterday's total, or today's from 17:00. The history page compares the last 90 days and lets the user change or delete them. It lists a week at first, and older days on request.
 
 **When Open-Meteo refuses.** The latest weather for each home is kept in the database. It is reused for 30 minutes, and shown with its time if a newer one can't be fetched. If refusals become common, the browser could fetch the weather instead, since the free limit counts per address.
 
@@ -42,7 +42,7 @@ Not modelled: shade, horizon, and snow or dirt beyond the efficiency factor.
 
 The bell opens a list with one message per evening: the next day's expected kWh, how good a solar day it is, and the best hours for appliances.
 
-- A message is that day's row in `daily_forecasts`, so it arrives with the 20:00 save and always matches the forecast on the history page. There is no separate message to send or keep in step.
+- A message is that day's row in `daily_forecasts`, so it arrives with the 20:00 save and always matches the forecast on the history page. Deleting a day from the history deletes its message too. There is no separate message to send or keep in step.
 - The rating uses the panels now in settings. The best hours are saved with the forecast, because they need its hourly values.
 - `homes.notifications_read_at` says up to when messages have been read, on every device. Opening the list moves it.
 - The list only exists inside the app. Reaching a phone while the app is closed needs web push on top: permission from the user, a stored subscription per device, and a sender in the evening job.

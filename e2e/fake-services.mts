@@ -8,11 +8,11 @@ import { createServer, type IncomingMessage } from "node:http";
 
 const PORT = 3101;
 const DAY_MS = 86_400_000;
-/** What the evening job "saved" for tomorrow, today and yesterday, for every user. */
+/** What the evening job "saved" for yesterday, today and tomorrow, for every user. */
 const FORECAST_KWH = 10;
 
 type Row = Record<string, unknown>;
-type User = { home: Row | null; weather: Row | null; production: Map<string, number> };
+type User = { home: Row | null; weather: Row | null; production: Map<string, number>; deletedForecasts: Set<string> };
 const users = new Map<string, User>();
 
 const lisbonDay = (offset = 0) =>
@@ -23,6 +23,8 @@ const STORMY_LATITUDE = "1";
 const refused = new Set<string>();
 /** Saving a home with this name fails. */
 const UNSAVABLE_PLACE = "Broken";
+/** Deleting days fails for a home with this name. */
+const UNDELETABLE_PLACE = "Stuck";
 /** The only token the evening job accepts. */
 const JOB_TOKEN = "evening-token";
 
@@ -63,7 +65,7 @@ const authUser = (id: string) => ({ id, aud: "authenticated", role: "authenticat
 
 function session() {
   const id = randomUUID();
-  users.set(id, { home: null, weather: null, production: new Map() });
+  users.set(id, { home: null, weather: null, production: new Map(), deletedForecasts: new Set() });
   const expires_at = Math.floor(Date.now() / 1000) + 3600;
   // With HS256 the Supabase client asks the server who the user is, so the signature isn't checked.
   const access_token = `${base64({ alg: "HS256", typ: "JWT" })}.${base64({ sub: id, exp: expires_at })}.${base64({})}`;
@@ -126,8 +128,14 @@ async function answer(request: IncomingMessage, url: URL): Promise<unknown> {
           day: lisbonDay(offset), kwh: FORECAST_KWH, best_from: 11, best_to: 15,
           saved_at: `${lisbonDay(offset - 1)}T20:00:01.5+00:00`,
         }))
-        .filter(({ day }) => inRange(day))
+        .filter(({ day }) => inRange(day) && !signedIn(request)[1].deletedForecasts.has(day))
         .slice(0, Number(url.searchParams.get("limit") ?? 3));
+    case "DELETE /rest/v1/daily_forecasts": {
+      const { home, deletedForecasts } = signedIn(request)[1];
+      if (home?.place === UNDELETABLE_PLACE) throw new Refusal(503, "The database is down");
+      [lisbonDay(-1), lisbonDay(), lisbonDay(1)].filter(inRange).forEach((day) => deletedForecasts.add(day));
+      return null;
+    }
     case "GET /rest/v1/daily_production":
       return [...signedIn(request)[1].production].filter(([day]) => inRange(day)).map(([day, kwh]) => ({ day, kwh }));
     case "POST /rest/v1/daily_production":

@@ -21,7 +21,7 @@ set role service_role;
 insert into daily_forecasts (user_id, day, kwh)
   values ('00000000-0000-0000-0000-00000000000a', '2026-12-29', 9.0);
 
--- Ana sees everything, but can't touch the saved forecast.
+-- Ana sees everything, but can't change the saved forecast.
 set role authenticated;
 do $$ begin
   assert (select count(*) from homes) = 1;
@@ -30,7 +30,6 @@ do $$ begin
   assert (select kwh from daily_forecasts) = 9.0;
 end $$;
 select pg_temp.must_fail('update daily_forecasts set kwh = 8.4', '42501');
-select pg_temp.must_fail('delete from daily_forecasts', '42501');
 -- She can mark her notifications as read.
 update homes set notifications_read_at = now();
 do $$ begin assert (select notifications_read_at from homes) is not null; end $$;
@@ -45,9 +44,16 @@ do $$ declare changed int; begin
   assert (select count(*) from daily_forecasts) = 0;
   update homes set place = 'x', notifications_read_at = now(); get diagnostics changed = row_count; assert changed = 0;
   delete from daily_production; get diagnostics changed = row_count; assert changed = 0;
+  delete from daily_forecasts; get diagnostics changed = row_count; assert changed = 0;
 end $$;
 select pg_temp.must_fail($$insert into daily_production (user_id, day, kwh)
   values ('00000000-0000-0000-0000-00000000000a', '2026-12-30', 1)$$, '42501');
+
+-- Ana can delete her own forecast.
+set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000a';
+do $$ declare changed int; begin
+  delete from daily_forecasts; get diagnostics changed = row_count; assert changed = 1;
+end $$;
 
 -- Signed-out visitors can't read any table.
 set role anon;

@@ -18,6 +18,7 @@ const HourlyCurve = dynamic(() => import("./hourly-curve").then((m) => m.HourlyC
 type Props = {
   day: DayForecast;
   title: string;
+  daySwitch: React.ReactNode;
   /** The current hour, when the day shown is today. */
   currentHour: number | null;
   /** The best hour of the whole week, so a cloudy day looks like one. */
@@ -26,7 +27,7 @@ type Props = {
   onViewChange: (view: HourlyView) => void;
 };
 
-export function HourlyCard({ day, title, currentHour, best, view, onViewChange }: Props) {
+export function HourlyCard({ day, title, daySwitch, currentHour, best, view, onViewChange }: Props) {
   const { t } = useLanguage();
   const hours = day.hours.filter((h) => h.kwh >= 0.005);
 
@@ -34,9 +35,12 @@ export function HourlyCard({ day, title, currentHour, best, view, onViewChange }
     <Tabs value={view} onValueChange={(value) => onViewChange(parseView(value))}>
       <Card>
         <CardHeader>
-          <CardTitle><h2>{t.forecast.hourByHour}</h2></CardTitle>
-          <CardDescription>{title}</CardDescription>
-          <CardAction>
+          <CardTitle className="self-center"><h2>{t.forecast.hourByHour}</h2></CardTitle>
+          <CardDescription className="col-span-full mt-1 flex items-center gap-2.5">
+            {daySwitch}
+            {title}
+          </CardDescription>
+          <CardAction className="row-span-1">
             <TabsList aria-label={t.forecast.hourlyView}>
               <TabsTrigger value="list"><List aria-hidden /> {t.forecast.list}</TabsTrigger>
               <TabsTrigger value="curve"><ChartSpline aria-hidden /> {t.forecast.curve}</TabsTrigger>
