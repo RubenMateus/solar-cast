@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Messages } from "./i18n/messages/en";
 
 /** How far back the history goes. */
 export const HISTORY_DAYS = 90;
@@ -33,9 +34,6 @@ export function difference(forecast: number, actual: number): number | null {
   return forecast > 0 ? Math.round((actual / forecast - 1) * 100) + 0 : null;
 }
 
-export const differenceLabel = (percent: number) =>
-  percent === 0 ? "same as forecast" : `${Math.abs(percent)}% ${percent > 0 ? "more" : "less"}`;
-
 /** Totals over the days that have both numbers. */
 export function summarise(history: HistoryDay[]) {
   const both = history.filter((d) => d.forecast != null && d.actual != null);
@@ -44,7 +42,8 @@ export function summarise(history: HistoryDay[]) {
   return { days: both.length, forecast, actual, percent: difference(forecast, actual) };
 }
 
-export type ProductionErrors = { day?: string; kwh?: string };
+type ProductionError = keyof Messages["history"]["errors"];
+export type ProductionErrors = { day?: ProductionError; kwh?: ProductionError };
 
 export function parseProduction(
   input: { day: unknown; kwh: unknown }, today: string, peakKw: number,
@@ -52,15 +51,15 @@ export function parseProduction(
   const errors: ProductionErrors = {};
   const day = typeof input.day === "string" ? input.day : "";
   const real = /^\d{4}-\d{2}-\d{2}$/.test(day) && !Number.isNaN(Date.parse(`${day}T00:00Z`)) && addDays(day, 0) === day;
-  if (!real) errors.day = "Pick a day.";
-  else if (day > today) errors.day = "Pick today or an earlier day.";
-  else if (day < addDays(today, -HISTORY_DAYS)) errors.day = `Pick a day in the last ${HISTORY_DAYS} days.`;
+  if (!real) errors.day = "day";
+  else if (day > today) errors.day = "future";
+  else if (day < addDays(today, -HISTORY_DAYS)) errors.day = "tooOld";
 
   // Accepts "4,7" as well as "4.7".
   const raw = typeof input.kwh === "string" ? input.kwh.trim().replace(",", ".") : "";
   const kwh = raw === "" ? NaN : Number(raw);
-  if (!(kwh >= 0)) errors.kwh = "Enter the day’s total in kWh, such as 4.7.";
-  else if (kwh > peakKw * 24) errors.kwh = "That’s more than your panels can make in a day. Is it in kWh?";
+  if (!(kwh >= 0)) errors.kwh = "kwh";
+  else if (kwh > peakKw * 24) errors.kwh = "tooMuch";
   return Object.keys(errors).length > 0 ? { errors } : { day, kwh };
 }
 

@@ -7,14 +7,17 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { MAX_SECTIONS, type PanelSection, type Settings, type SettingsInput } from "@/lib/settings";
+import { useLanguage } from "@/lib/i18n/client";
+import { fill } from "@/lib/i18n/translator";
+import { MAX_SECTIONS, type PanelSection, type Settings, type SettingsError, type SettingsInput } from "@/lib/settings";
 import { save } from "./actions";
 
 type SectionInput = SettingsInput["sections"][number];
 
-const show = (value: number | null | undefined) => (value == null ? "" : String(value));
+type Typed = (value: number | string) => string;
 
-function sectionInput(section?: PanelSection): SectionInput {
+function sectionInput(typed: Typed, section?: PanelSection): SectionInput {
+  const show = (value: number | undefined) => (value === undefined ? "" : typed(value));
   return {
     name: section?.name ?? "",
     peakKw: show(section?.peakKw),
@@ -26,9 +29,12 @@ function sectionInput(section?: PanelSection): SectionInput {
 }
 
 export function SettingsForm({ saved }: { saved: Settings | null }) {
+  const { t: { settings: t }, typed } = useLanguage();
+  const show = (value: number | null | undefined) => (value == null ? "" : typed(value));
+  const message = (error?: SettingsError) => error && fill(t.errors[error], { max: MAX_SECTIONS });
   const [result, action, saving] = useActionState(save, null);
   const [home, setHome] = useState({
-    place: saved?.place ?? "Home",
+    place: saved?.place ?? t.home,
     latitude: show(saved?.latitude),
     longitude: show(saved?.longitude),
     inverterKw: show(saved?.inverterKw),
@@ -38,7 +44,7 @@ export function SettingsForm({ saved }: { saved: Settings | null }) {
   });
   const nextId = useRef(saved?.sections.length ?? 1);
   const [sections, setSections] = useState(() =>
-    (saved?.sections ?? [undefined]).map((section, id) => ({ id, values: sectionInput(section) })));
+    (saved?.sections ?? [undefined]).map((section, id) => ({ id, values: sectionInput(typed, section) })));
   const form = useRef<HTMLFormElement>(null);
   const errors = result && "errors" in result ? result.errors : {};
 
@@ -47,7 +53,7 @@ export function SettingsForm({ saved }: { saved: Settings | null }) {
   }, [result]);
 
   const homeField = (name: keyof typeof home) => ({
-    name, value: home[name], error: errors[name],
+    name, value: home[name], error: message(errors[name]),
     onChange: (value: string) => setHome((h) => ({ ...h, [name]: value })),
   });
   const changeSection = (id: number, name: keyof SectionInput, value: string) =>
@@ -61,81 +67,81 @@ export function SettingsForm({ saved }: { saved: Settings | null }) {
 
   return (
     <form ref={form} onSubmit={submit} noValidate className="grid gap-3.5">
-      <h2 className="text-xl font-semibold">Your setup</h2>
+      <h2 className="text-xl font-semibold">{t.title}</h2>
 
       <Card>
         <CardHeader>
-          <CardTitle><h3>Panels</h3></CardTitle>
-          <CardDescription>Add one group for each direction your panels face.</CardDescription>
+          <CardTitle><h3>{t.panels}</h3></CardTitle>
+          <CardDescription>{t.panelsIntro}</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-6">
           {sections.map(({ id, values }, i) => {
             const field = (name: keyof SectionInput) => ({
-              name: `sections.${id}.${name}`, value: values[name], error: errors[`sections.${i}.${name}`],
+              name: `sections.${id}.${name}`, value: values[name], error: message(errors[`sections.${i}.${name}`]),
               onChange: (value: string) => changeSection(id, name, value),
             });
             return (
               <fieldset key={id} className="grid gap-4 not-first:border-t not-first:pt-6 sm:grid-cols-2">
-                <legend className="sr-only">Panel group {i + 1}</legend>
-                <Field {...field("name")} label="Name" placeholder="South roof" />
-                <Field {...field("peakKw")} label="Power (kWp)" numeric hint="Number of panels × watts each ÷ 1000" />
-                <Field {...field("azimuth")} label="Direction (°)" numeric hint="North 0, east 90, south 180, west 270" />
-                <Field {...field("tilt")} label="Tilt (°)" numeric hint="Flat 0, vertical 90" />
-                <Field {...field("efficiency")} label="Efficiency (%)" numeric hint="85 suits most homes" />
+                <legend className="sr-only">{fill(t.group, { number: i + 1 })}</legend>
+                <Field {...field("name")} label={t.name} placeholder={t.sectionExample} />
+                <Field {...field("peakKw")} label={t.power} numeric hint={t.powerHint} />
+                <Field {...field("azimuth")} label={t.direction} numeric hint={t.directionHint} />
+                <Field {...field("tilt")} label={t.tilt} numeric hint={t.tiltHint} />
+                <Field {...field("efficiency")} label={t.efficiency} numeric hint={t.efficiencyHint} />
                 {sections.length > 1 && (
                   <Button type="button" variant="ghost" className="h-11 justify-self-start sm:self-center"
                     onClick={() => setSections((all) => all.filter((s) => s.id !== id))}>
-                    <Trash2 aria-hidden /> Remove {values.name || `group ${i + 1}`}
+                    <Trash2 aria-hidden /> {fill(t.remove, { name: values.name || fill(t.group, { number: i + 1 }) })}
                   </Button>
                 )}
               </fieldset>
             );
           })}
-          {errors.sections && <p className="text-destructive">{errors.sections}</p>}
+          {errors.sections && <p className="text-destructive">{message(errors.sections)}</p>}
           {sections.length < MAX_SECTIONS && (
             <Button type="button" variant="outline" className="h-11 justify-self-start"
-              onClick={() => setSections((all) => [...all, { id: nextId.current++, values: sectionInput() }])}>
-              <Plus aria-hidden /> Add another direction
+              onClick={() => setSections((all) => [...all, { id: nextId.current++, values: sectionInput(typed) }])}>
+              <Plus aria-hidden /> {t.addGroup}
             </Button>
           )}
         </CardContent>
       </Card>
 
       <Card>
-        <CardHeader><CardTitle><h3>Inverter and battery</h3></CardTitle></CardHeader>
+        <CardHeader><CardTitle><h3>{t.inverterAndBattery}</h3></CardTitle></CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2">
-          <Field {...homeField("inverterKw")} label="Inverter power (kW)" numeric hint="The most it can deliver at once" />
-          <Field {...homeField("batteryKwh")} label="Battery size (kWh)" numeric hint="Leave empty if you have none" />
+          <Field {...homeField("inverterKw")} label={t.inverter} numeric hint={t.inverterHint} />
+          <Field {...homeField("batteryKwh")} label={t.battery} numeric hint={t.batteryHint} />
         </CardContent>
       </Card>
 
       <Card>
-        <CardHeader><CardTitle><h3>Location</h3></CardTitle></CardHeader>
+        <CardHeader><CardTitle><h3>{t.location}</h3></CardTitle></CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2">
-          <Field {...homeField("place")} label="Name" />
-          <Locate onFound={(latitude, longitude) => setHome((h) => ({ ...h, latitude, longitude }))} />
-          <Field {...homeField("latitude")} label="Latitude" numeric />
-          <Field {...homeField("longitude")} label="Longitude" numeric hint="Negative is west" />
+          <Field {...homeField("place")} label={t.name} />
+          <Locate onFound={(latitude, longitude) => setHome((h) => ({ ...h, latitude: typed(latitude), longitude: typed(longitude) }))} />
+          <Field {...homeField("latitude")} label={t.latitude} numeric />
+          <Field {...homeField("longitude")} label={t.longitude} numeric hint={t.longitudeHint} />
         </CardContent>
       </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle><h3>Electricity prices</h3></CardTitle>
-          <CardDescription>Optional. They’ll be used to work out your savings.</CardDescription>
+          <CardTitle><h3>{t.prices}</h3></CardTitle>
+          <CardDescription>{t.pricesIntro}</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2">
-          <Field {...homeField("importPrice")} label="You pay (€ per kWh)" numeric />
-          <Field {...homeField("exportPrice")} label="You’re paid (€ per kWh)" numeric />
+          <Field {...homeField("importPrice")} label={t.importPrice} numeric />
+          <Field {...homeField("exportPrice")} label={t.exportPrice} numeric />
         </CardContent>
       </Card>
 
       {result && (
         <Alert variant="destructive">
-          <AlertDescription>{"problem" in result ? result.problem : "Some fields need another look."}</AlertDescription>
+          <AlertDescription>{"notSaved" in result ? t.notSaved : t.checkFields}</AlertDescription>
         </Alert>
       )}
-      <Button type="submit" disabled={saving} className="h-11 text-base">{saving ? "Saving…" : "Save setup"}</Button>
+      <Button type="submit" disabled={saving} className="h-11 text-base">{saving ? t.saving : t.save}</Button>
     </form>
   );
 }
@@ -159,6 +165,7 @@ function Field({ label, name, value, onChange, error, hint, numeric, placeholder
 }
 
 function Locate({ onFound }: { onFound: (latitude: string, longitude: string) => void }) {
+  const { t: { settings: t } } = useLanguage();
   const [status, setStatus] = useState<"idle" | "looking" | "failed">("idle");
   function locate() {
     if (!navigator.geolocation) return setStatus("failed");
@@ -176,9 +183,9 @@ function Locate({ onFound }: { onFound: (latitude: string, longitude: string) =>
   return (
     <div className="grid content-start gap-1.5 sm:pt-5">
       <Button type="button" variant="outline" className="h-11" disabled={status === "looking"} onClick={locate}>
-        <LocateFixed aria-hidden /> {status === "looking" ? "Finding you…" : "Use where I am now"}
+        <LocateFixed aria-hidden /> {status === "looking" ? t.locating : t.locate}
       </Button>
-      {status === "failed" && <p role="status" className="text-destructive">Your location isn’t available. Type it in below.</p>}
+      {status === "failed" && <p role="status" className="text-destructive">{t.locateFailed}</p>}
     </div>
   );
 }

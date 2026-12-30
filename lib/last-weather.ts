@@ -29,9 +29,6 @@ export async function loadForecast(supabase: SupabaseClient, userId: string, set
   } catch (problem) {
     if (!usable || !fetchedAt) throw problem;
     console.error("Using the last weather:", problem);
-    const savedAt = new Intl.DateTimeFormat("en-GB", {
-      timeZone: settings.timezone, weekday: "long", hour: "2-digit", minute: "2-digit",
-    }).format(fetchedAt);
-    return { ...forecastFrom(settings, usable.responses, at), savedAt };
+    return { ...forecastFrom(settings, usable.responses, at), savedAt: fetchedAt };
   }
 }

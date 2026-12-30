@@ -38,10 +38,10 @@ describe("parseProduction", () => {
     expect(parse("2026-12-30", " 4,7 ")).toEqual({ day: "2026-12-30", kwh: 4.7 });
     expect(parse("2026-10-01", "0")).toEqual({ day: "2026-10-01", kwh: 0 });
   });
-  it.each([["2026-12-31"], ["2026-09-30"], ["2026-02-30"], [""], [null]])("refuses the day %s", (day) => {
-    expect(parse(day, "4")).toEqual({ errors: { day: expect.any(String) } });
+  it.each([["2026-12-31", "future"], ["2026-09-30", "tooOld"], ["2026-02-30", "day"], ["", "day"], [null, "day"]])("refuses the day %s", (day, problem) => {
+    expect(parse(day, "4")).toEqual({ errors: { day: problem } });
   });
-  it.each([[""], ["-1"], ["abc"], ["4700"], ["Infinity"], [null]])("refuses the total %s", (kwh) => {
-    expect(parse("2026-12-29", kwh)).toEqual({ errors: { kwh: expect.any(String) } });
+  it.each([["", "kwh"], ["-1", "kwh"], ["abc", "kwh"], ["4700", "tooMuch"], ["Infinity", "tooMuch"], [null, "kwh"]])("refuses the total %s", (kwh, problem) => {
+    expect(parse("2026-12-29", kwh)).toEqual({ errors: { kwh: problem } });
   });
 });

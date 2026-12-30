@@ -44,7 +44,7 @@ it("shows the last good forecast when refused, without days that have passed", a
   service.mockImplementation(async () => new Response("", { status: 429 }));
   const later = await load("2026-12-31T10:00Z");
   expect(first.savedAt).toBeNull();
-  expect(later.savedAt).toBe("Wednesday 10:00");
+  expect(later.savedAt).toEqual(new Date("2026-12-30T10:00Z"));
   expect(later.days[0]).toEqual(first.days[1]);
   expect(row!.fetched_at).toBe("2026-12-30T10:00:00.000Z");
 });

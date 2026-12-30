@@ -5,6 +5,8 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { parseView, VIEW_COOKIE } from "@/lib/display";
 import { fetchWeather, forecastFrom } from "@/lib/forecast";
 import { askAbout, loadHistory } from "@/lib/history";
+import { getLanguage } from "@/lib/i18n/server";
+import { fill } from "@/lib/i18n/translator";
 import { loadForecast } from "@/lib/last-weather";
 import { loadSettings } from "@/lib/settings";
 import { createClient, getUserId } from "@/lib/supabase/server";
@@ -20,34 +22,37 @@ export default async function Home() {
   const userId = await getUserId(supabase);
   const saved = userId ? await loadSettings(supabase, userId) : null;
   const settings = saved ?? exampleSettings;
-  const [{ days, now, savedAt }, jar] = await Promise.all([
+  const [{ days, now, savedAt }, jar, { t, locale }] = await Promise.all([
     userId && saved ? loadForecast(supabase, userId, saved) : exampleForecast(),
     cookies(),
+    getLanguage(),
   ]);
   const ask = saved && askAbout(now);
   const asked = ask && userId ? (await loadHistory(supabase, userId, ask, ask))[0] : undefined;
   const peakKw = settings.sections.reduce((sum, section) => sum + section.peakKw, 0);
 
   return (
-    <AppShell subtitle={`${settings.place} · ${Number(peakKw.toFixed(2))} kWp`}>
+    <AppShell subtitle={`${saved?.place ?? t.forecast.exampleCity} · ${peakKw.toLocaleString(locale, { maximumFractionDigits: 2 })} ${t.kwp}`}>
       {!saved && (
         <Alert className="mb-3.5">
           <AlertDescription>
-            This is an example roof. <Link href="/settings">{userId ? "Add your setup" : "Sign in and add yours"}</Link>
+            {t.forecast.exampleRoof} <Link href="/settings">{userId ? t.forecast.addSetup : t.forecast.signInAndAdd}</Link>
           </AlertDescription>
         </Alert>
       )}
       {savedAt && (
         <Alert className="mb-3.5">
           <AlertDescription>
-            The weather service isn’t answering, so this is the forecast from {savedAt}.
+            {fill(t.forecast.lastForecast, {
+              time: savedAt.toLocaleString(locale, { timeZone: settings.timezone, weekday: "long", hour: "2-digit", minute: "2-digit" }),
+            })}
           </AlertDescription>
         </Alert>
       )}
       <ForecastView days={days} now={now} peakKw={peakKw} initialView={parseView(jar.get(VIEW_COOKIE)?.value)} />
       {ask && <ProductionCard key={ask} day={ask} today={now.date} forecast={asked?.forecast ?? null} actual={asked?.actual ?? null} />}
       <footer className="mt-6 text-[0.8125rem] text-muted-foreground">
-        Weather data by <a className="underline underline-offset-2" href="https://open-meteo.com/">Open-Meteo</a>. Shade is not included.
+        {t.forecast.weatherBy} <a className="underline underline-offset-2" href="https://open-meteo.com/">Open-Meteo</a>. {t.forecast.noShade}
       </footer>
     </AppShell>
   );

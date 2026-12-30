@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Messages } from "./i18n/messages/en";
 
 export type PanelSection = {
   name: string;
@@ -29,8 +30,10 @@ export type SettingsInput = Record<Exclude<keyof Settings, "sections">, string> 
   sections: Record<keyof PanelSection, string>[];
 };
 
-/** Messages by field, such as "latitude" or "sections.0.tilt". */
-export type SettingsErrors = Record<string, string>;
+export type SettingsError = keyof Messages["settings"]["errors"];
+
+/** What's wrong by field, such as "latitude" or "sections.0.tilt". */
+export type SettingsErrors = Record<string, SettingsError>;
 
 export const MAX_SECTIONS = 10;
 
@@ -38,46 +41,45 @@ export function parseSettings(input: unknown): { settings: Settings } | { errors
   const errors: SettingsErrors = {};
   const form = asRecord(input);
 
-  const text = (source: Record<string, unknown>, key: string, path: string, message: string) => {
+  const text = (source: Record<string, unknown>, key: string, path: string, problem: SettingsError) => {
     const value = typeof source[key] === "string" ? source[key].trim() : "";
-    if (!value || value.length > 100) errors[path] = message;
+    if (!value || value.length > 100) errors[path] = problem;
     return value;
   };
-  const number = (source: Record<string, unknown>, key: string, path: string, min: number, max: number, message: string) => {
+  const number = (source: Record<string, unknown>, key: string, path: string, min: number, max: number, problem: SettingsError) => {
     // Accepts "3,21" as well as "3.21".
     const raw = typeof source[key] === "string" ? source[key].trim().replace(",", ".") : "";
     const value = raw === "" ? NaN : Number(raw);
-    if (!(value >= min && value <= max)) errors[path] = message;
+    if (!(value >= min && value <= max)) errors[path] = problem;
     return value;
   };
-  const optional = (key: string, min: number, max: number, message: string) => {
+  const optional = (key: string, min: number, max: number, problem: SettingsError) => {
     const raw = form[key];
-    return typeof raw === "string" && raw.trim() !== "" ? number(form, key, key, min, max, message) : null;
+    return typeof raw === "string" && raw.trim() !== "" ? number(form, key, key, min, max, problem) : null;
   };
 
   const sections = Array.isArray(form.sections) ? form.sections : [];
-  if (sections.length < 1) errors.sections = "Add at least one group of panels.";
-  if (sections.length > MAX_SECTIONS) errors.sections = `Use at most ${MAX_SECTIONS} groups of panels.`;
+  if (sections.length < 1) errors.sections = "noSections";
+  if (sections.length > MAX_SECTIONS) errors.sections = "tooManySections";
 
-  const price = "Enter euros per kWh, such as 0.16.";
   const settings: Settings = {
-    place: text(form, "place", "place", "Enter a name, such as Home."),
-    latitude: number(form, "latitude", "latitude", -90, 90, "Enter a number from -90 to 90."),
-    longitude: number(form, "longitude", "longitude", -180, 180, "Enter a number from -180 to 180."),
+    place: text(form, "place", "place", "place"),
+    latitude: number(form, "latitude", "latitude", -90, 90, "latitude"),
+    longitude: number(form, "longitude", "longitude", -180, 180, "longitude"),
     timezone: validTimezone(form.timezone),
-    inverterKw: number(form, "inverterKw", "inverterKw", 0.1, 1000, "Enter the power in kW, such as 5."),
-    batteryKwh: optional("batteryKwh", 0.1, 1000, "Enter the size in kWh, or leave it empty."),
-    importPrice: optional("importPrice", 0, 2, price),
-    exportPrice: optional("exportPrice", 0, 2, price),
+    inverterKw: number(form, "inverterKw", "inverterKw", 0.1, 1000, "inverterKw"),
+    batteryKwh: optional("batteryKwh", 0.1, 1000, "batteryKwh"),
+    importPrice: optional("importPrice", 0, 2, "price"),
+    exportPrice: optional("exportPrice", 0, 2, "price"),
     sections: sections.map((item, i) => {
       const section = asRecord(item);
       const at = `sections.${i}.`;
       return {
-        name: text(section, "name", `${at}name`, "Enter a name, such as South roof."),
-        peakKw: number(section, "peakKw", `${at}peakKw`, 0.01, 1000, "Enter the power in kWp, such as 3.2."),
-        azimuth: number(section, "azimuth", `${at}azimuth`, 0, 360, "Enter degrees from 0 to 360.") % 360,
-        tilt: number(section, "tilt", `${at}tilt`, 0, 90, "Enter degrees from 0 to 90."),
-        efficiency: number(section, "efficiency", `${at}efficiency`, 30, 100, "Enter a percentage from 30 to 100.") / 100,
+        name: text(section, "name", `${at}name`, "name"),
+        peakKw: number(section, "peakKw", `${at}peakKw`, 0.01, 1000, "peakKw"),
+        azimuth: number(section, "azimuth", `${at}azimuth`, 0, 360, "azimuth") % 360,
+        tilt: number(section, "tilt", `${at}tilt`, 0, 90, "tilt"),
+        efficiency: number(section, "efficiency", `${at}efficiency`, 30, 100, "efficiency") / 100,
       };
     }),
   };

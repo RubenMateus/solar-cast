@@ -11,6 +11,7 @@ Shows how much energy your solar panels should produce over the coming days.
 - Pick a day to see it hour by hour, as a list or a curve; the app remembers which you prefer
 - Bars change shade as the sun gets stronger
 - Type in what your panels really made and compare it with the forecast saved the evening before
+- In English, Portuguese, Spanish, French, German, Italian, Polish, Dutch, Finnish, Swedish, Danish and Norwegian, following your browser until you pick one
 - Light or dark, following your device
 - Can be added to your phone's home screen
 
@@ -31,6 +32,8 @@ Before `npm run dev`, fill in `.env.local` with your Supabase project's URL and 
 Sign in with Google and open Settings to add your panels, battery, location and prices. Without that, the app shows an example roof.
 
 The interface uses [shadcn/ui](https://ui.shadcn.com/): add components with `npx shadcn@latest add <name>`. Colours are at the top of `app/globals.css`.
+
+The app's texts are in `lib/i18n/messages`, one file per language. Add new text to `en.ts` and to every other file under the same name; the type check fails while one is missing. Client components read them with `useLanguage()`, server components with `await getLanguage()`. Write numbers and dates with the helpers that come with them, so they get decimal commas where needed. To add a language, add it to `lib/i18n/languages.ts` and `lib/i18n/messages/index.ts`.
 
 The logo is drawn in `app/icon.svg`. If you change it, export `app/favicon.ico`, `app/apple-icon.png` and `public/icon-*.png` again.
 

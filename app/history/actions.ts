@@ -9,7 +9,7 @@ import { createClient, getUserId } from "@/lib/supabase/server";
 
 export type ProductionResult =
   | { errors: ProductionErrors }
-  | { problem: string }
+  | { notSaved: true }
   | { saved: { day: string; kwh: number | null } }
   | null;
 
@@ -37,6 +37,6 @@ export async function saveProduction(_previous: ProductionResult, input: { day: 
   } catch (error) {
     unstable_rethrow(error);
     console.error("Could not save production:", error);
-    return { problem: "That wasn’t saved. Try again in a minute." };
+    return { notSaved: true };
   }
 }

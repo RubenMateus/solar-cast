@@ -1,7 +1,8 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { dayRating } from "@/lib/advice";
 import type { DayForecast } from "@/lib/forecast";
-import { DayAdvice, RATING_TEXT } from "./day-advice";
+import { useLanguage } from "@/lib/i18n/client";
+import { DayAdvice } from "./day-advice";
 import { WeatherIcon } from "./weather-icon";
 
 type Props = {
@@ -13,6 +14,7 @@ type Props = {
 };
 
 export function DaySummary({ day, title, peakKw, currentHour, tomorrow }: Props) {
+  const { t, number } = useLanguage();
   return (
     <Card className="bg-linear-135 from-glow-from to-glow-to">
       <CardContent className="grid gap-4">
@@ -20,9 +22,9 @@ export function DaySummary({ day, title, peakKw, currentHour, tomorrow }: Props)
           <div aria-live="polite">
             <h2 className="font-medium">{title}</h2>
             <p className="flex flex-wrap items-baseline gap-x-2">
-              <span className="text-6xl font-bold tracking-tighter">{day.kwh.toFixed(1)}</span> kWh expected
+              <span className="text-6xl font-bold tracking-tighter">{number(day.kwh, 1)}</span> {t.forecast.kwhExpected}
             </p>
-            <p className="mt-1 font-semibold text-primary">{RATING_TEXT[dayRating(day.kwh, peakKw)]}</p>
+            <p className="mt-1 font-semibold text-primary">{t.advice.rating[dayRating(day.kwh, peakKw)]}</p>
           </div>
           {day.weather && <WeatherIcon weather={day.weather} className="size-16 shrink-0 text-sun" />}
         </div>
