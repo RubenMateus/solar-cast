@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { parseSettings, saveSettings, type SettingsErrors, type SettingsInput } from "@/lib/settings";
 import { createClient, getUserId } from "@/lib/supabase/server";
 
-export type SaveResult = { errors: SettingsErrors } | { problem: string } | null;
+export type SaveResult = { errors: SettingsErrors } | { notSaved: true } | null;
 
 export async function save(_previous: SaveResult, input: SettingsInput): Promise<SaveResult> {
   const supabase = await createClient();
@@ -15,7 +15,7 @@ export async function save(_previous: SaveResult, input: SettingsInput): Promise
     await saveSettings(supabase, result.settings);
   } catch (error) {
     console.error(error);
-    return { problem: "Your settings weren’t saved. Try again in a minute." };
+    return { notSaved: true };
   }
   redirect("/");
 }

@@ -1,30 +1,13 @@
 import { WashingMachine } from "lucide-react";
-import { type Advice, type Capacity, dayAdvice, type Rating } from "@/lib/advice";
+import { type Advice, dayAdvice } from "@/lib/advice";
 import { hourLabel } from "@/lib/dates";
 import type { DayForecast } from "@/lib/forecast";
+import { useLanguage } from "@/lib/i18n/client";
+import { fill } from "@/lib/i18n/translator";
 import { cn } from "@/lib/utils";
 
-export const RATING_TEXT: Record<Rating, string> = {
-  great: "Great solar day",
-  good: "Good solar day",
-  fair: "Fair solar day",
-  poor: "Weak solar day",
-};
-
-const CAPACITY_TEXT: Record<Capacity, string> = {
-  several: "Enough sun to run the dishwasher and washing machine together.",
-  one: "Enough sun for one big appliance at a time, such as the dishwasher.",
-  part: "The sun covers part of a dishwasher or washing machine cycle. The rest comes from your battery or the grid.",
-  little: "Too little sun for big appliances. If they can wait, pick a sunnier day.",
-};
-
-const range = ({ from, to }: Advice) => `${hourLabel(from)}–${hourLabel(to)}`;
-
-function heading(advice: Advice): string {
-  if (advice.timing === "now") return `Best hours are now, until ${hourLabel(advice.to)}`;
-  if (advice.timing === "over") return `Best hours were ${range(advice)}`;
-  return `Best hours ${range(advice)}`;
-}
+// The word joiner (U+2060) keeps a range on one line.
+const range = ({ from, to }: Advice) => `${hourLabel(from)}–\u2060${hourLabel(to)}`;
 
 type Props = {
   day: DayForecast;
@@ -35,9 +18,11 @@ type Props = {
 };
 
 export function DayAdvice({ day, currentHour, tomorrow }: Props) {
+  const { t: { advice: t } } = useLanguage();
   const advice = dayAdvice(day, currentHour);
   if (!advice) return null;
   const next = advice.timing === "over" && tomorrow ? dayAdvice(tomorrow, null) : null;
+  const heading = { ahead: t.best, now: t.bestNow, over: t.bestOver }[advice.timing];
   const sunny = day.hours.filter((h) => h.kwh >= 0.005);
 
   return (
@@ -66,10 +51,10 @@ export function DayAdvice({ day, currentHour, tomorrow }: Props) {
       <div className="flex gap-3" aria-live="polite">
         <WashingMachine className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
         <div>
-          <h3 className="font-semibold">{heading(advice)}</h3>
+          <h3 className="font-semibold">{fill(heading, { hours: range(advice), end: hourLabel(advice.to) })}</h3>
           <p className="text-sm">
-            {advice.timing !== "over" && CAPACITY_TEXT[advice.capacity]}
-            {next && `Tomorrow's best hours are ${range(next)}. ${CAPACITY_TEXT[next.capacity]}`}
+            {advice.timing !== "over" && t.capacity[advice.capacity]}
+            {next && `${fill(t.tomorrow, { hours: range(next) })} ${t.capacity[next.capacity]}`}
           </p>
         </div>
       </div>

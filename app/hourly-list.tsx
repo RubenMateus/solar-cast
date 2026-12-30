@@ -2,18 +2,20 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { hourLabel } from "@/lib/dates";
 import { strength } from "@/lib/display";
 import type { HourForecast } from "@/lib/forecast";
+import { useLanguage } from "@/lib/i18n/client";
 import { cn } from "@/lib/utils";
 import { STRENGTH_COLOURS, StrengthLegend } from "./strength-legend";
 
 type Props = { hours: HourForecast[]; currentHour: number | null; best: number };
 
 export function HourlyList({ hours, currentHour, best }: Props) {
+  const { t, number } = useLanguage();
   return (
     <>
       <Table className="table-fixed text-[0.9375rem] tabular-nums">
         <TableHeader className="[&_tr]:border-0">
           <TableRow className="hover:bg-transparent">
-            <TableHead className="h-8 w-24 font-normal text-muted-foreground">From</TableHead>
+            <TableHead className="h-8 w-28 font-normal text-muted-foreground">{t.forecast.hour}</TableHead>
             <TableHead className="h-8" aria-hidden />
             <TableHead className="h-8 w-14 text-right font-normal text-muted-foreground">kWh</TableHead>
             <TableHead className="h-8 w-10 text-right font-normal text-muted-foreground">°C</TableHead>
@@ -30,7 +32,7 @@ export function HourlyList({ hours, currentHour, best }: Props) {
               >
                 <th scope="row" className={cn("rounded-l-lg px-2 text-left", current ? "font-semibold" : "font-normal")}>
                   {hourLabel(h.hour)}
-                  {current && <span className="ml-1.5 text-xs font-medium text-muted-foreground">now</span>}
+                  {current && <span className="ml-1.5 text-xs font-medium text-muted-foreground">{t.forecast.now}</span>}
                 </th>
                 <TableCell className="p-0" aria-hidden>
                   <div
@@ -38,7 +40,7 @@ export function HourlyList({ hours, currentHour, best }: Props) {
                     style={{ width: `${(h.kwh / best) * 100}%` }}
                   />
                 </TableCell>
-                <TableCell className="px-1 py-0 text-right">{h.kwh.toFixed(2)}</TableCell>
+                <TableCell className="px-1 py-0 text-right">{number(h.kwh, 2)}</TableCell>
                 <TableCell className="rounded-r-lg py-0 pr-2 pl-0 text-right text-muted-foreground">
                   {h.temperature === null ? "–" : Math.round(h.temperature)}
                 </TableCell>

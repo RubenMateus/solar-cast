@@ -6,12 +6,15 @@ import { ChartContainer, ChartTooltip } from "@/components/ui/chart";
 import { hourLabel } from "@/lib/dates";
 import { axisTicks } from "@/lib/display";
 import type { HourForecast } from "@/lib/forecast";
+import { useLanguage } from "@/lib/i18n/client";
+import { fill } from "@/lib/i18n/translator";
 
 const TICK = { fill: "var(--muted-foreground)" };
 
 type Props = { hours: HourForecast[]; title: string; currentHour: number | null; best: number };
 
 export function HourlyCurve({ hours, title, currentHour, best }: Props) {
+  const { t, number, locale } = useLanguage();
   const [picked, setPicked] = useState<number | null>(null);
   const peak = hours.reduce((a, b) => (b.kwh > a.kwh ? b : a));
   const shown = hours.find((h) => h.hour === picked) ?? hours.find((h) => h.hour === currentHour) ?? peak;
@@ -25,16 +28,16 @@ export function HourlyCurve({ hours, title, currentHour, best }: Props) {
       <p className="mb-3 flex items-baseline gap-5 rounded-lg bg-accent px-3 py-2 tabular-nums">
         <span>
           <b className="font-semibold">{hourLabel(shown.hour)}</b>
-          {shown.hour === currentHour && <span className="ml-1.5 text-[0.8125rem] text-muted-foreground">now</span>}
+          {shown.hour === currentHour && <span className="ml-1.5 text-[0.8125rem] text-muted-foreground">{t.forecast.now}</span>}
         </span>
-        <span><b className="font-semibold">{shown.kwh.toFixed(2)}</b> kWh</span>
+        <span><b className="font-semibold">{number(shown.kwh, 2)}</b> kWh</span>
         {shown.temperature !== null && <span><b className="font-semibold">{Math.round(shown.temperature)}</b> °C</span>}
       </p>
       <ChartContainer
         config={{ kwh: { label: "kWh", color: "var(--chart-1)" } }}
         className="aspect-auto h-56 w-full"
         role="img"
-        aria-label={`Expected production for ${title}, highest at ${hourLabel(peak.hour)} with ${peak.kwh.toFixed(2)} kWh. The list view has every hour.`}
+        aria-label={fill(t.forecast.curveSummary, { day: title, hour: hourLabel(peak.hour), kwh: number(peak.kwh, 2) })}
       >
         <AreaChart data={hours} accessibilityLayer={false} margin={{ top: 8, right: 20, bottom: 0, left: 0 }}
           onMouseMove={pick} onClick={pick} onTouchStart={pick} onTouchMove={pick} onMouseLeave={() => setPicked(null)}>
@@ -46,7 +49,7 @@ export function HourlyCurve({ hours, title, currentHour, best }: Props) {
           </defs>
           <CartesianGrid vertical={false} syncWithTicks />
           <XAxis dataKey="hour" tickFormatter={hourLabel} tickLine={false} axisLine={false} tickMargin={8} minTickGap={24} tick={TICK} />
-          <YAxis domain={[0, best]} ticks={axisTicks(best)} width={32} tickLine={false} axisLine={false} tick={TICK} />
+          <YAxis domain={[0, best]} ticks={axisTicks(best)} tickFormatter={(kwh: number) => kwh.toLocaleString(locale)} width={32} tickLine={false} axisLine={false} tick={TICK} />
           {/* Draws nothing, but the chart only reports the hour under the pointer when it has a tooltip. */}
           <ChartTooltip content={() => null} cursor={false} />
           <Area dataKey="kwh" type="monotone" stroke="var(--color-kwh)" strokeWidth={2} fill="url(#kwh-fill)" isAnimationActive={false} activeDot={false} />
@@ -54,7 +57,7 @@ export function HourlyCurve({ hours, title, currentHour, best }: Props) {
           <ReferenceDot x={shown.hour} y={shown.kwh} r={6} fill="var(--color-kwh)" stroke="var(--card)" strokeWidth={2} />
         </AreaChart>
       </ChartContainer>
-      <p className="mt-3 text-center text-[0.8125rem] text-muted-foreground">Point at or tap an hour to see its numbers.</p>
+      <p className="mt-3 text-center text-[0.8125rem] text-muted-foreground">{t.forecast.curveHint}</p>
     </>
   );
 }
