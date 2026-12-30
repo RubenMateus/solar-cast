@@ -37,9 +37,11 @@ export default async function HistoryPage() {
 
   const now = localNow(settings.timezone);
   const first = addDays(now.date, -HISTORY_DAYS);
+  // Tomorrow's forecast is saved this evening.
+  const history = await loadHistory(supabase, userId, first, addDays(now.date, 1));
   return (
     <AppShell>
-      <HistoryView history={await loadHistory(supabase, userId, first, now.date)} first={first} today={now.date} initialDay={askAbout(now)}
+      <HistoryView history={history} first={first} today={now.date} initialDay={askAbout(now)}
         prices={{ importPrice: settings.importPrice, exportPrice: settings.exportPrice }} />
     </AppShell>
   );
