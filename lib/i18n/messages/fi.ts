@@ -31,6 +31,8 @@ export const fi: Messages = {
     kwhExpected: "kWh ennustettu",
     nextDays: "Seuraavat {count} päivää",
     total: "Yhteensä {kwh} kWh",
+    previousDay: "Edellinen päivä",
+    nextDay: "Seuraava päivä",
     hourByHour: "Tunti tunnilta",
     hourlyView: "Tuntinäkymä",
     list: "Lista",

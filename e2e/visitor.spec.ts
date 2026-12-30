@@ -19,6 +19,25 @@ test("shows the day you pick", async ({ page }) => {
   await expect(page.getByText(/^Too little sun for big appliances/)).toBeVisible();
 });
 
+for (const card of ["summary", "hours"]) {
+  test(`steps through the week from the ${card} card`, async ({ page }) => {
+    await page.goto("/");
+    const days = page.getByRole("button", { name: /kWh/ });
+    const arrows = page.locator(`[data-card=${card}]`);
+    // One full round: every day in turn, then today again.
+    for (const day of [1, 2, 3, 4, 5, 6, 0]) {
+      await arrows.getByRole("button", { name: "Next day" }).click();
+      await expect(days.nth(day)).toHaveAttribute("aria-pressed", "true");
+      const name = (await days.nth(day).getAttribute("aria-label"))!.split(/, \d/)[0];
+      for (const shown of ["summary", "hours"]) {
+        await expect(page.locator(`[data-card=${shown}]`).getByText(day === 0 ? "Today" : name, { exact: true })).toBeVisible();
+      }
+    }
+    await arrows.getByRole("button", { name: "Previous day" }).click();
+    await expect(days.nth(6)).toHaveAttribute("aria-pressed", "true");
+  });
+}
+
 test("remembers the curve view", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("rowheader", { name: "12:00" })).toBeVisible();

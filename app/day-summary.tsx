@@ -8,19 +8,23 @@ import { WeatherIcon } from "./weather-icon";
 type Props = {
   day: DayForecast;
   title: string;
+  daySwitch: React.ReactNode;
   peakKw: number;
   currentHour: number | null;
   tomorrow: DayForecast | undefined;
 };
 
-export function DaySummary({ day, title, peakKw, currentHour, tomorrow }: Props) {
+export function DaySummary({ day, title, daySwitch, peakKw, currentHour, tomorrow }: Props) {
   const { t, number } = useLanguage();
   return (
     <Card className="bg-linear-135 from-glow-from to-glow-to">
       <CardContent className="grid gap-4">
         <div className="flex items-center justify-between gap-4">
           <div aria-live="polite">
-            <h2 className="font-medium">{title}</h2>
+            <div className="mb-1 flex items-center gap-2.5">
+              {daySwitch}
+              <h2 className="font-medium">{title}</h2>
+            </div>
             <p className="flex flex-wrap items-baseline gap-x-2">
               <span className="text-6xl font-bold tracking-tighter">{number(day.kwh, 1)}</span> {t.forecast.kwhExpected}
             </p>

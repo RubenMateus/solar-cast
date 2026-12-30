@@ -31,6 +31,8 @@ export const nl: Messages = {
     kwhExpected: "kWh verwacht",
     nextDays: "Komende {count} dagen",
     total: "{kwh} kWh in totaal",
+    previousDay: "Vorige dag",
+    nextDay: "Volgende dag",
     hourByHour: "Uur per uur",
     hourlyView: "Weergave per uur",
     list: "Lijst",

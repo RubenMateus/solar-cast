@@ -31,6 +31,8 @@ export const sv: Messages = {
     kwhExpected: "kWh förväntas",
     nextDays: "Kommande {count} dagar",
     total: "{kwh} kWh totalt",
+    previousDay: "Föregående dag",
+    nextDay: "Nästa dag",
     hourByHour: "Timme för timme",
     hourlyView: "Timvy",
     list: "Lista",
