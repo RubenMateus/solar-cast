@@ -107,6 +107,18 @@ export const pl: Messages = {
       tooMuch: "To więcej, niż Twoje panele mogą wyprodukować w ciągu dnia. Czy to wartość w kWh?",
     },
   },
+  savings: {
+    title: "Szacowane oszczędności",
+    usedAtHome: "przy zużyciu całej energii w domu",
+    sold: "przy sprzedaży całej energii",
+    inBetween: "Aplikacja nie wie, ile energii zużyto w domu, a ile sprzedano, więc rzeczywiste oszczędności są gdzieś pomiędzy.",
+    basis: "Produkcja: {kwh} kWh. Dni: {days}. Według cen zapisanych teraz w ustawieniach.",
+    addBoth: "Dodaj, ile płacisz i ile otrzymujesz za kWh, a szacowane oszczędności pojawią się tutaj.",
+    addImport: "Dodaj, ile płacisz za kWh, aby zobaczyć, ile warte jest zużycie energii w domu.",
+    addExport: "Dodaj, ile otrzymujesz za kWh, aby zobaczyć, ile warta jest jej sprzedaż.",
+    addPrices: "Dodaj ceny",
+    empty: "Wpisz, ile naprawdę wyprodukowały Twoje panele, a szacowane oszczędności pojawią się tutaj.",
+  },
   login: {
     pageTitle: "Logowanie",
     title: "Zobacz, ile wyprodukują Twoje panele",

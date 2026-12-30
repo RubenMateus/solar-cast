@@ -11,6 +11,7 @@ Shows how much energy your solar panels should produce over the coming days.
 - Pick a day to see it hour by hour, as a list or a curve; the app remembers which you prefer
 - Bars change shade as the sun gets stronger
 - Type in what your panels really made and compare it with the forecast saved the evening before
+- With your electricity prices, estimate what that energy saved you
 - In English, Portuguese, Spanish, French, German, Italian, Polish, Dutch, Finnish, Swedish, Danish and Norwegian, following your browser until you pick one
 - Light or dark, following your device
 - Can be added to your phone's home screen

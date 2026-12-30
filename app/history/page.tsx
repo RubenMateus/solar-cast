@@ -39,7 +39,8 @@ export default async function HistoryPage() {
   const first = addDays(now.date, -HISTORY_DAYS);
   return (
     <AppShell>
-      <HistoryView history={await loadHistory(supabase, userId, first, now.date)} first={first} today={now.date} initialDay={askAbout(now)} />
+      <HistoryView history={await loadHistory(supabase, userId, first, now.date)} first={first} today={now.date} initialDay={askAbout(now)}
+        prices={{ importPrice: settings.importPrice, exportPrice: settings.exportPrice }} />
     </AppShell>
   );
 }

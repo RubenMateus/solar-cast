@@ -107,6 +107,18 @@ export const it: Messages = {
       tooMuch: "È più di quanto i tuoi pannelli possano produrre in un giorno. Il valore è in kWh?",
     },
   },
+  savings: {
+    title: "Risparmio stimato",
+    usedAtHome: "se l’hai consumata tutta in casa",
+    sold: "se l’hai venduta tutta",
+    inBetween: "L’app non sa quanta energia hai consumato e quanta ne hai venduta, quindi il risparmio reale è compreso tra i due valori.",
+    basis: "Prodotto: {kwh} kWh. Giorni: {days}. Usa i prezzi che ci sono ora nelle tue impostazioni.",
+    addBoth: "Aggiungi quanto paghi e quanto ricevi per kWh e il tuo risparmio stimato apparirà qui.",
+    addImport: "Aggiungi quanto paghi per kWh per vedere quanto vale consumare l’energia in casa.",
+    addExport: "Aggiungi quanto ricevi per kWh per vedere quanto vale venderla.",
+    addPrices: "Aggiungi i prezzi",
+    empty: "Inserisci quanto hanno prodotto davvero i tuoi pannelli e il tuo risparmio stimato apparirà qui.",
+  },
   login: {
     pageTitle: "Accedi",
     title: "Scopri quanto produrranno i tuoi pannelli",

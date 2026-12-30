@@ -107,6 +107,18 @@ export const de: Messages = {
       tooMuch: "Das ist mehr, als deine Module an einem Tag erzeugen können. Ist der Wert in kWh?",
     },
   },
+  savings: {
+    title: "Geschätzte Ersparnis",
+    usedAtHome: "wenn du alles selbst verbraucht hast",
+    sold: "wenn du alles verkauft hast",
+    inBetween: "Die App weiß nicht, wie viel du selbst verbraucht und wie viel du verkauft hast. Deine echte Ersparnis liegt irgendwo dazwischen.",
+    basis: "Erzeugt: {kwh} kWh. Tage: {days}. Gerechnet mit den Preisen, die jetzt in deinen Einstellungen stehen.",
+    addBoth: "Gib ein, was du pro kWh zahlst und bekommst, dann erscheint hier deine geschätzte Ersparnis.",
+    addImport: "Gib ein, was du pro kWh zahlst, um zu sehen, was der Eigenverbrauch wert ist.",
+    addExport: "Gib ein, was du pro kWh bekommst, um zu sehen, was der Verkauf wert ist.",
+    addPrices: "Preise hinzufügen",
+    empty: "Gib ein, was deine Module wirklich erzeugt haben, dann erscheint hier deine geschätzte Ersparnis.",
+  },
   login: {
     pageTitle: "Anmelden",
     title: "Sieh, was deine Module erzeugen werden",

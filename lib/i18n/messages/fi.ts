@@ -107,6 +107,18 @@ export const fi: Messages = {
       tooMuch: "Se on enemmän kuin paneelisi voivat tuottaa päivässä. Onko luku kilowattitunteina?",
     },
   },
+  savings: {
+    title: "Arvioitu säästö",
+    usedAtHome: "jos käytit kaiken kotona",
+    sold: "jos myit kaiken",
+    inBetween: "Sovellus ei tiedä, paljonko käytit itse ja paljonko myit, joten todellinen säästösi on jossain näiden välillä.",
+    basis: "Tuotto: {kwh} kWh. Päiviä: {days}. Laskettu asetuksissa nyt olevilla hinnoilla.",
+    addBoth: "Lisää, paljonko maksat ja saat kilowattitunnista, niin arvioitu säästösi näkyy tässä.",
+    addImport: "Lisää, paljonko maksat kilowattitunnista, niin näet, minkä arvoista oma käyttö on.",
+    addExport: "Lisää, paljonko saat kilowattitunnista, niin näet, minkä arvoista myynti on.",
+    addPrices: "Lisää hinnat",
+    empty: "Kirjaa, paljonko paneelisi todella tuottivat, niin arvioitu säästösi näkyy tässä.",
+  },
   login: {
     pageTitle: "Kirjaudu sisään",
     title: "Katso, paljonko omat paneelisi tuottavat",

@@ -42,6 +42,25 @@ export function summarise(history: HistoryDay[]) {
   return { days: both.length, forecast, actual, percent: difference(forecast, actual) };
 }
 
+/** Euros per kWh. Null when the user hasn't entered it. */
+export type Prices = { importPrice: number | null; exportPrice: number | null };
+
+/**
+ * What the energy made was worth in euros, over every day with a real total.
+ * How much was used at home isn't known, so this gives both extremes: all of it used
+ * (saving the import price) and all of it sold (earning the export price).
+ */
+export function estimateSavings(history: HistoryDay[], { importPrice, exportPrice }: Prices) {
+  const made = history.filter((d) => d.actual != null);
+  const kwh = made.reduce((sum, d) => sum + d.actual!, 0);
+  return {
+    days: made.length,
+    kwh,
+    allUsed: importPrice === null ? null : kwh * importPrice,
+    allSold: exportPrice === null ? null : kwh * exportPrice,
+  };
+}
+
 type ProductionError = keyof Messages["history"]["errors"];
 export type ProductionErrors = { day?: ProductionError; kwh?: ProductionError };
 

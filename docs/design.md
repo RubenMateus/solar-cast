@@ -38,6 +38,15 @@ Not modelled: shade, horizon, and snow or dirt beyond the efficiency factor.
 
 **When Open-Meteo refuses.** The latest weather for each home is kept in the database. It is reused for 30 minutes, and shown with its time if a newer one can't be fetched. If refusals become common, the browser could fetch the weather instead, since the free limit counts per address.
 
+## Savings
+
+The history page values the real totals of the last 90 days with the prices in settings (`estimateSavings` in `lib/history.ts`).
+
+- The app doesn't know how much was used at home and how much was sold, so it shows both extremes: everything used (the price paid) and everything sold (the price received). The truth is in between.
+- With one price it shows that side only, and asks for the other. With none it only asks for them.
+- Past days use today's prices, because older prices aren't kept.
+- Battery losses are ignored.
+
 ## Daily summary
 
 The first part of step 4. The top card rates the chosen day and says when to run appliances (`lib/advice.ts`).
