@@ -55,6 +55,8 @@ If Open-Meteo doesn't answer, the forecast page shows the last weather it receiv
 
 Google is the only way to sign in, and it goes through Supabase. Google shares your name, email address, profile picture link and Google account id. The app never sees your password, and it doesn't ask for access to Gmail, Drive, Calendar or anything else in your account.
 
+The header shows your profile picture so you can see which account you are using. Your browser loads it straight from Google, so Google gets your IP address, but not which site asked for it.
+
 ### Supabase: accounts and database
 
 [Supabase](https://supabase.com/) handles sign-in and holds the Postgres database, in Ireland (`eu-west-1`). It also runs the evening schedule.
@@ -80,7 +82,7 @@ Supabase creates this when you sign in, in its own `auth` tables:
 - your sign-in sessions. The app's server signs you in, so these record the server's software and address rather than your device's.
 - short records of each sign-in, which can hold the access token Google gave for your basic profile
 
-The app itself only uses the account id, to find your data.
+The app itself uses the account id, to find your data, and shows your picture in the header. Your email address appears when you hover over it, and the first letter of your name stands in when there is no picture.
 
 ### Your home (`homes`)
 
