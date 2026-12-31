@@ -149,6 +149,7 @@ export const de: Messages = {
     title: "Sieh, was deine Module erzeugen werden",
     intro: "Melde dich an, um Module, Batterie, Standort und Preise zu speichern. Nur du kannst sie sehen.",
     failed: "Die Anmeldung wurde nicht abgeschlossen. Bitte versuche es noch einmal.",
+    deleted: "Dein Konto und deine Daten wurden gelöscht.",
     google: "Weiter mit Google",
     lookAround: "Mit einem Beispieldach umsehen",
   },
@@ -165,6 +166,14 @@ export const de: Messages = {
   settings: {
     title: "Deine Anlage",
     signOut: "Abmelden",
+    deleteAccount: {
+      button: "Konto und Daten löschen",
+      title: "Dein Konto und deine Daten löschen?",
+      warning: "Damit werden dein Konto und alles, was darin gespeichert ist, gelöscht: Module, Batterie, Standort, Preise, Prognosen und die eingetragenen Tageswerte. Das lässt sich nicht rückgängig machen.",
+      confirm: "Gib zur Bestätigung {word} ein",
+      deleting: "Wird gelöscht…",
+      failed: "Dein Konto wurde nicht gelöscht. Versuche es in einer Minute noch einmal.",
+    },
     panels: "Module",
     panelsIntro: "Füge für jede Ausrichtung deiner Module eine Gruppe hinzu.",
     group: "Modulgruppe {number}",

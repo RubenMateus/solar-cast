@@ -149,6 +149,7 @@ export const nl: Messages = {
     title: "Zie wat jouw panelen gaan opwekken",
     intro: "Log in om je panelen, batterij, locatie en prijzen op te slaan. Alleen jij kunt ze zien.",
     failed: "Het inloggen is niet voltooid. Probeer het opnieuw.",
+    deleted: "Je account en gegevens zijn verwijderd.",
     google: "Doorgaan met Google",
     lookAround: "Rondkijken met een voorbeelddak",
   },
@@ -165,6 +166,14 @@ export const nl: Messages = {
   settings: {
     title: "Jouw installatie",
     signOut: "Uitloggen",
+    deleteAccount: {
+      button: "Account en gegevens verwijderen",
+      title: "Je account en gegevens verwijderen?",
+      warning: "Hiermee verwijder je je account en alles wat erin is opgeslagen: panelen, batterij, locatie, prijzen, voorspellingen en de totalen die je hebt ingevuld. Dit kan niet ongedaan worden gemaakt.",
+      confirm: "Typ {word} om te bevestigen",
+      deleting: "Verwijderen…",
+      failed: "Je account is niet verwijderd. Probeer het over een minuut opnieuw.",
+    },
     panels: "Panelen",
     panelsIntro: "Voeg een groep toe voor elke richting waarin je panelen liggen.",
     group: "Paneelgroep {number}",

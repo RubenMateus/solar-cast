@@ -149,6 +149,7 @@ export const fi: Messages = {
     title: "Katso, paljonko omat paneelisi tuottavat",
     intro: "Kirjaudu sisään tallentaaksesi paneelit, akun, sijainnin ja hinnat. Vain sinä näet ne.",
     failed: "Kirjautuminen jäi kesken. Yritä uudelleen.",
+    deleted: "Tilisi ja tietosi on poistettu.",
     google: "Jatka Google-tilillä",
     lookAround: "Tutustu esimerkkikaton avulla",
   },
@@ -165,6 +166,14 @@ export const fi: Messages = {
   settings: {
     title: "Järjestelmäsi",
     signOut: "Kirjaudu ulos",
+    deleteAccount: {
+      button: "Poista tili ja tiedot",
+      title: "Poistetaanko tilisi ja tietosi?",
+      warning: "Tämä poistaa tilisi ja kaiken siihen tallennetun: paneelit, akun, sijainnin, hinnat, ennusteet ja syöttämäsi tuotot. Tätä ei voi perua.",
+      confirm: "Vahvista kirjoittamalla {word}",
+      deleting: "Poistetaan…",
+      failed: "Tiliäsi ei poistettu. Yritä uudelleen minuutin kuluttua.",
+    },
     panels: "Paneelit",
     panelsIntro: "Lisää yksi ryhmä jokaista paneelien suuntaa kohti.",
     group: "Paneeliryhmä {number}",

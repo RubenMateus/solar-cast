@@ -159,6 +159,7 @@ export const en = {
     title: "See what your own panels will make",
     intro: "Sign in to save your panels, battery, location and prices. Only you can see them.",
     failed: "Sign-in didn’t finish. Please try again.",
+    deleted: "Your account and data have been deleted.",
     google: "Continue with Google",
     lookAround: "Look around with an example roof",
   },
@@ -175,6 +176,14 @@ export const en = {
   settings: {
     title: "Your setup",
     signOut: "Sign out",
+    deleteAccount: {
+      button: "Delete account and data",
+      title: "Delete your account and data?",
+      warning: "This deletes your account and everything saved with it: your panels, battery, location, prices, forecasts and the totals you typed in. This can’t be undone.",
+      confirm: "Type {word} to confirm",
+      deleting: "Deleting…",
+      failed: "Your account wasn’t deleted. Try again in a minute.",
+    },
     panels: "Panels",
     panelsIntro: "Add one group for each direction your panels face.",
     group: "Panel group {number}",

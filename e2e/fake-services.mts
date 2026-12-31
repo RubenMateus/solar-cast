@@ -23,7 +23,7 @@ const STORMY_LATITUDE = "1";
 const refused = new Set<string>();
 /** Saving a home with this name fails. */
 const UNSAVABLE_PLACE = "Broken";
-/** Deleting days fails for a home with this name. */
+/** Deleting days, or the account, fails for a home with this name. */
 const UNDELETABLE_PLACE = "Stuck";
 /** The only token the evening job accepts. */
 const JOB_TOKEN = "evening-token";
@@ -76,7 +76,7 @@ function signedIn(request: IncomingMessage): [string, User] {
   const claims = request.headers.authorization?.split(".")[1] ?? "";
   const { sub } = JSON.parse(Buffer.from(claims, "base64url").toString());
   const user = users.get(sub);
-  if (!user) throw new Error("Unknown user");
+  if (!user) throw new Refusal(403, "User not found", "user_not_found");
   return [sub, user];
 }
 
@@ -112,6 +112,12 @@ async function answer(request: IncomingMessage, url: URL): Promise<unknown> {
       if (body.home.place === UNSAVABLE_PLACE) throw new Refusal(503, "The database is down");
       signedIn(request)[1].home = { ...signedIn(request)[1].home, ...body.home, panel_sections: body.sections };
       return null;
+    case "POST /rest/v1/rpc/delete_account": {
+      const [id, { home }] = signedIn(request);
+      if (home?.place === UNDELETABLE_PLACE) throw new Refusal(503, "The database is down");
+      users.delete(id);
+      return null;
+    }
     case "POST /rest/v1/rpc/homes_due_forecast":
       if (body.token !== JOB_TOKEN) throw new Refusal(403, "Wrong token", "42501");
       return [];

@@ -149,6 +149,7 @@ export const it: Messages = {
     title: "Scopri quanto produrranno i tuoi pannelli",
     intro: "Accedi per salvare pannelli, batteria, posizione e prezzi. Solo tu puoi vederli.",
     failed: "L’accesso non è stato completato. Riprova.",
+    deleted: "Il tuo account e i tuoi dati sono stati eliminati.",
     google: "Continua con Google",
     lookAround: "Esplora con un tetto di esempio",
   },
@@ -165,6 +166,14 @@ export const it: Messages = {
   settings: {
     title: "Il tuo impianto",
     signOut: "Esci",
+    deleteAccount: {
+      button: "Elimina account e dati",
+      title: "Eliminare il tuo account e i tuoi dati?",
+      warning: "Verranno eliminati il tuo account e tutto ciò che vi è salvato: pannelli, batteria, posizione, prezzi, previsioni e i totali che hai inserito. Non si può annullare.",
+      confirm: "Scrivi {word} per confermare",
+      deleting: "Eliminazione…",
+      failed: "Il tuo account non è stato eliminato. Riprova tra un minuto.",
+    },
     panels: "Pannelli",
     panelsIntro: "Aggiungi un gruppo per ogni direzione dei tuoi pannelli.",
     group: "Gruppo di pannelli {number}",

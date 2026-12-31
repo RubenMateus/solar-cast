@@ -150,6 +150,7 @@ export const fr: Messages = {
     title: "Découvrez ce que vos panneaux vont produire",
     intro: "Connectez-vous pour enregistrer vos panneaux, votre batterie, votre lieu et vos prix. Vous seul pouvez les voir.",
     failed: "La connexion n’a pas abouti. Veuillez réessayer.",
+    deleted: "Votre compte et vos données ont été supprimés.",
     google: "Continuer avec Google",
     lookAround: "Explorer avec un toit d’exemple",
   },
@@ -166,6 +167,14 @@ export const fr: Messages = {
   settings: {
     title: "Votre installation",
     signOut: "Se déconnecter",
+    deleteAccount: {
+      button: "Supprimer le compte et les données",
+      title: "Supprimer votre compte et vos données ?",
+      warning: "Votre compte et tout ce qui y est enregistré seront supprimés : panneaux, batterie, lieu, prix, prévisions et totaux saisis. Cette action est irréversible.",
+      confirm: "Saisissez {word} pour confirmer",
+      deleting: "Suppression…",
+      failed: "Votre compte n’a pas été supprimé. Réessayez dans une minute.",
+    },
     panels: "Panneaux",
     panelsIntro: "Ajoutez un groupe pour chaque direction de vos panneaux.",
     group: "Groupe de panneaux {number}",

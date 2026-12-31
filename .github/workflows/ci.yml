@@ -87,3 +87,4 @@ jobs:
           -f supabase/tests/access.sql
           -f supabase/tests/save_settings.sql
           -f supabase/tests/evening_forecast.sql
+          -f supabase/tests/delete_account.sql

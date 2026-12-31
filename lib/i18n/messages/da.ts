@@ -149,6 +149,7 @@ export const da: Messages = {
     title: "Se, hvad dine egne solpaneler vil producere",
     intro: "Log ind for at gemme dine paneler, batteri, placering og priser. Kun du kan se dem.",
     failed: "Login blev ikke gennemført. Prøv igen.",
+    deleted: "Din konto og dine data er slettet.",
     google: "Fortsæt med Google",
     lookAround: "Se dig omkring med et eksempeltag",
   },
@@ -165,6 +166,14 @@ export const da: Messages = {
   settings: {
     title: "Dit anlæg",
     signOut: "Log ud",
+    deleteAccount: {
+      button: "Slet konto og data",
+      title: "Vil du slette din konto og dine data?",
+      warning: "Dette sletter din konto og alt, der er gemt i den: paneler, batteri, placering, priser, prognoser og de tal, du har indtastet. Det kan ikke fortrydes.",
+      confirm: "Skriv {word} for at bekræfte",
+      deleting: "Sletter…",
+      failed: "Din konto blev ikke slettet. Prøv igen om et minut.",
+    },
     panels: "Paneler",
     panelsIntro: "Tilføj en gruppe for hver retning, dine paneler vender.",
     group: "Panelgruppe {number}",

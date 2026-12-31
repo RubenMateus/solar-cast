@@ -9,6 +9,7 @@ import { createClient, getUserId } from "@/lib/supabase/server";
 import { AppShell } from "../app-shell";
 import { signOut } from "../auth/actions";
 import { AppSettings } from "./app-settings";
+import { DeleteAccount } from "./delete-account";
 import { SettingsForm } from "./settings-form";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -33,6 +34,7 @@ export default async function SettingsPage() {
             <LogOut aria-hidden /> {t.settings.signOut}
           </Button>
         </form>
+        <DeleteAccount />
       </div>
     </AppShell>
   );

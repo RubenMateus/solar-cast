@@ -179,7 +179,7 @@ The rules are in [`supabase/migrations`](../supabase/migrations), and automatic 
 
 ## How long it is kept, and deleting it
 
-Nothing is deleted automatically. The history page shows the last 90 days. Older days stay in the database, and can only be deleted by whoever runs the app.
+Nothing is deleted automatically. The history page shows the last 90 days. Older days stay in the database until you delete your account, or whoever runs the app deletes them.
 
 | To remove | Do this |
 | --- | --- |
@@ -187,6 +187,14 @@ Nothing is deleted automatically. The history page shows the last 90 days. Older
 | One day's total, forecast and notification | On the history page, press the bin next to that day |
 | Battery size or prices | Empty the field in Settings and save |
 | Your exact location | Save a less exact one in Settings. The old one also disappears from the latest weather the next time that is fetched. |
-| Your whole account | The app has no button for this yet. Whoever runs the app can delete the user in the Supabase dashboard, which also deletes everything in the tables above. |
+| Your whole account | At the bottom of Settings, press **Delete account and data** and type `DELETE`. This removes your account, your sign-ins and everything about you in the tables above, for good. |
+
+Deleting your account doesn't reach:
+
+- the `language`, `theme`, `temperature`, `hourly-view` and `panel-layout` cookies, which stay in your browser and don't say who you are
+- the link to Solar Cast in your Google account, which you can remove in [Google's settings](https://myaccount.google.com/connections)
+- request logs that Vercel, Supabase and Open-Meteo keep for a while
+
+Another device where you were signed in can look signed in for up to an hour, but there is nothing left for it to show.
 
 Signing out deletes nothing from the database.
