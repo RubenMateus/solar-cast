@@ -76,7 +76,7 @@ export function SettingsForm({ saved }: { saved: Settings | null }) {
 
   return (
     <form ref={form} onSubmit={submit} noValidate className="grid gap-3.5">
-      <h2 className="text-xl font-semibold">{t.title}</h2>
+      <h2 className="px-4 text-xl font-semibold">{t.title}</h2>
 
       <Card>
         <CardHeader>

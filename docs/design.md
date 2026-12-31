@@ -72,6 +72,15 @@ What the rest of the house uses is not subtracted, because the app doesn't know 
 
 Everyone has the same cards on the forecast page and can drag them into their own order, right on the page (`app/movable-cards.tsx`, `lib/layout.ts`). A mouse can grab a card anywhere except on its controls; fingers and the keyboard use the handle at the top. Wide screens have three zones: left column, right column and full width below. Phones show the zones after each other as one column. The order is kept in a cookie, like the hourly view and the language, so it also works without signing in but doesn't follow a person to another device.
 
+## App settings
+
+Below the setup on the settings page are the choices about the app itself: colour theme, temperature unit and language. Each is a button that takes effect right away.
+
+- They are cookies, like the hourly view, so the server sends the page in the right colours from the start. They don't follow a person to another device.
+- A theme changes the hue and keeps about the same lightness as Sunny, the original look, so text stays as readable and stronger sun still stands out in the same way. The logo, the weather icons and the red of destructive buttons are the same in every theme.
+- Light or dark still follows the device, in every theme.
+- Weather is fetched and calculated with in Celsius. Fahrenheit is only worked out when a temperature is shown.
+
 ## Approaches considered
 
 - **Schedule in the database (chosen):** can retry through the night. Vercel's free plan only runs a job once a day.

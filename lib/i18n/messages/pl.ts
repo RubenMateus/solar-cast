@@ -153,6 +153,16 @@ export const pl: Messages = {
     google: "Kontynuuj z Google",
     lookAround: "Rozejrzyj się z przykładowym dachem",
   },
+  preferences: {
+    title: "Ustawienia aplikacji",
+    intro: "Zapisywane od razu, tylko w tej przeglądarce.",
+    theme: "Motyw kolorystyczny",
+    themeHint: "Tryb jasny lub ciemny zależy od urządzenia.",
+    themes: { sunny: "Słońce", ocean: "Ocean", forest: "Las", rose: "Róża", lavender: "Lawenda" },
+    temperature: "Temperatura",
+    celsius: "Celsjusz",
+    fahrenheit: "Fahrenheit",
+  },
   settings: {
     title: "Twoja instalacja",
     signOut: "Wyloguj się",

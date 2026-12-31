@@ -8,12 +8,13 @@ import { axisTicks } from "@/lib/display";
 import type { HourForecast } from "@/lib/forecast";
 import { useLanguage } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/translator";
+import { degrees, TEMPERATURE_UNITS, type TemperatureUnit } from "@/lib/preferences";
 
 const TICK = { fill: "var(--muted-foreground)" };
 
-type Props = { hours: HourForecast[]; title: string; currentHour: number | null; best: number };
+type Props = { hours: HourForecast[]; title: string; currentHour: number | null; best: number; temperatureUnit: TemperatureUnit };
 
-export function HourlyCurve({ hours, title, currentHour, best }: Props) {
+export function HourlyCurve({ hours, title, currentHour, best, temperatureUnit }: Props) {
   const { t, number, locale } = useLanguage();
   const [picked, setPicked] = useState<number | null>(null);
   const peak = hours.reduce((a, b) => (b.kwh > a.kwh ? b : a));
@@ -31,7 +32,7 @@ export function HourlyCurve({ hours, title, currentHour, best }: Props) {
           {shown.hour === currentHour && <span className="ml-1.5 text-[0.8125rem] text-muted-foreground">{t.forecast.now}</span>}
         </span>
         <span><b className="font-semibold">{number(shown.kwh, 2)}</b> kWh</span>
-        {shown.temperature !== null && <span><b className="font-semibold">{Math.round(shown.temperature)}</b> °C</span>}
+        {shown.temperature !== null && <span><b className="font-semibold">{degrees(shown.temperature, temperatureUnit)}</b> {TEMPERATURE_UNITS[temperatureUnit]}</span>}
       </p>
       <ChartContainer
         config={{ kwh: { label: "kWh", color: "var(--chart-1)" } }}

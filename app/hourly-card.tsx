@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { parseView, type HourlyView } from "@/lib/display";
 import type { DayForecast } from "@/lib/forecast";
 import { useLanguage } from "@/lib/i18n/client";
+import { type TemperatureUnit } from "@/lib/preferences";
 import { HourlyList } from "./hourly-list";
 
 // The chart library is only downloaded by people who use the curve.
@@ -23,11 +24,12 @@ type Props = {
   currentHour: number | null;
   /** The best hour of the whole week, so a cloudy day looks like one. */
   best: number;
+  temperatureUnit: TemperatureUnit;
   view: HourlyView;
   onViewChange: (view: HourlyView) => void;
 };
 
-export function HourlyCard({ day, title, daySwitch, currentHour, best, view, onViewChange }: Props) {
+export function HourlyCard({ day, title, daySwitch, currentHour, best, temperatureUnit, view, onViewChange }: Props) {
   const { t } = useLanguage();
   const hours = day.hours.filter((h) => h.kwh >= 0.005);
 
@@ -50,9 +52,9 @@ export function HourlyCard({ day, title, daySwitch, currentHour, best, view, onV
         <CardContent>
           {hours.length === 0 ? <p>{t.forecast.noProduction}</p> : (
             <>
-              <TabsContent value="list"><HourlyList hours={hours} currentHour={currentHour} best={best} /></TabsContent>
+              <TabsContent value="list"><HourlyList hours={hours} currentHour={currentHour} best={best} temperatureUnit={temperatureUnit} /></TabsContent>
               <TabsContent value="curve">
-                <HourlyCurve key={day.date} hours={hours} title={title} currentHour={currentHour} best={best} />
+                <HourlyCurve key={day.date} hours={hours} title={title} currentHour={currentHour} best={best} temperatureUnit={temperatureUnit} />
               </TabsContent>
             </>
           )}

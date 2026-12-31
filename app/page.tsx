@@ -10,6 +10,7 @@ import { fill } from "@/lib/i18n/translator";
 import { loadForecast } from "@/lib/last-weather";
 import { LAYOUT_COOKIE, parseLayout } from "@/lib/layout";
 import { hasUnread } from "@/lib/notifications";
+import { parseTemperatureUnit, TEMPERATURE_COOKIE } from "@/lib/preferences";
 import { loadSettings } from "@/lib/settings";
 import { createClient, getUserId } from "@/lib/supabase/server";
 import { exampleSettings } from "@/lib/system";
@@ -57,6 +58,7 @@ export default async function Home() {
         now={now}
         peakKw={peakKw}
         initialView={parseView(jar.get(VIEW_COOKIE)?.value)}
+        temperatureUnit={parseTemperatureUnit(jar.get(TEMPERATURE_COOKIE)?.value)}
         initialLayout={parseLayout(jar.get(LAYOUT_COOKIE)?.value)}
         production={ask && <ProductionCard key={ask} day={ask} today={now.date} forecast={asked?.forecast ?? null} actual={asked?.actual ?? null} />}
       />

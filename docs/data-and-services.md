@@ -35,7 +35,7 @@ Your name, email address and account id are not sent. The request comes from the
 | Hourly value | Used for |
 | --- | --- |
 | `global_tilted_irradiance` | Sunlight on the tilted panels, in W/m². This is what the energy is worked out from. |
-| `temperature_2m` | Air temperature, shown for each hour. Warm panels make a little less. |
+| `temperature_2m` | Air temperature, shown for each hour in Celsius or Fahrenheit. It always arrives in Celsius. Warm panels make a little less. |
 | `wind_speed_10m` | Wind, which cools the panels |
 | `weather_code` | The weather icon |
 
@@ -162,10 +162,12 @@ The app works these out when you open a page, and doesn't keep them:
 | --- | --- | --- |
 | Names starting with `sb-` | Your sign-in, including your basic Google profile. Set by Supabase. | Until you sign out, or up to 400 days |
 | `language` | The language you picked | 1 year |
+| `theme` | The colour theme you picked | 1 year |
+| `temperature` | Celsius or Fahrenheit | 1 year |
 | `hourly-view` | Whether you prefer the list or the curve | 1 year |
 | `panel-layout` | The order of your cards | 1 year |
 
-The last three stay in one browser and don't follow you to another device. The app sets no advertising or tracking cookies.
+All except the sign-in stay in one browser and don't follow you to another device. The app sets no advertising or tracking cookies.
 
 ## Who can see it
 
@@ -189,7 +191,7 @@ Nothing is deleted automatically. The history page shows the last 90 days. Older
 
 Deleting your account doesn't reach:
 
-- the `language`, `hourly-view` and `panel-layout` cookies, which stay in your browser and don't say who you are
+- the `language`, `theme`, `temperature`, `hourly-view` and `panel-layout` cookies, which stay in your browser and don't say who you are
 - the link to Solar Cast in your Google account, which you can remove in [Google's settings](https://myaccount.google.com/connections)
 - request logs that Vercel, Supabase and Open-Meteo keep for a while
 

@@ -3,12 +3,13 @@ import { hourLabel } from "@/lib/dates";
 import { strength } from "@/lib/display";
 import type { HourForecast } from "@/lib/forecast";
 import { useLanguage } from "@/lib/i18n/client";
+import { degrees, TEMPERATURE_UNITS, type TemperatureUnit } from "@/lib/preferences";
 import { cn } from "@/lib/utils";
 import { STRENGTH_COLOURS, StrengthLegend } from "./strength-legend";
 
-type Props = { hours: HourForecast[]; currentHour: number | null; best: number };
+type Props = { hours: HourForecast[]; currentHour: number | null; best: number; temperatureUnit: TemperatureUnit };
 
-export function HourlyList({ hours, currentHour, best }: Props) {
+export function HourlyList({ hours, currentHour, best, temperatureUnit }: Props) {
   const { t, number } = useLanguage();
   return (
     <>
@@ -18,7 +19,7 @@ export function HourlyList({ hours, currentHour, best }: Props) {
             <TableHead className="h-8 w-28 font-normal text-muted-foreground">{t.forecast.hour}</TableHead>
             <TableHead className="h-8" aria-hidden />
             <TableHead className="h-8 w-14 text-right font-normal text-muted-foreground">kWh</TableHead>
-            <TableHead className="h-8 w-10 text-right font-normal text-muted-foreground">°C</TableHead>
+            <TableHead className="h-8 w-10 text-right font-normal text-muted-foreground">{TEMPERATURE_UNITS[temperatureUnit]}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -42,7 +43,7 @@ export function HourlyList({ hours, currentHour, best }: Props) {
                 </TableCell>
                 <TableCell className="px-1 py-0 text-right">{number(h.kwh, 2)}</TableCell>
                 <TableCell className="rounded-r-lg py-0 pr-2 pl-0 text-right text-muted-foreground">
-                  {h.temperature === null ? "–" : Math.round(h.temperature)}
+                  {h.temperature === null ? "–" : degrees(h.temperature, temperatureUnit)}
                 </TableCell>
               </TableRow>
             );

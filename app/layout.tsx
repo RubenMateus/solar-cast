@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
+import { cookies } from "next/headers";
 import { LanguageProvider } from "@/lib/i18n/client";
 import { getLanguage } from "@/lib/i18n/server";
+import { parseTheme, THEME_COOKIE, THEMES } from "@/lib/preferences";
 import "./globals.css";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
@@ -15,17 +17,22 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbf6ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#15110d" },
-  ],
-};
+const getTheme = async () => parseTheme((await cookies()).get(THEME_COOKIE)?.value);
+
+export async function generateViewport(): Promise<Viewport> {
+  const { light, dark } = THEMES[await getTheme()];
+  return {
+    themeColor: [
+      { media: "(prefers-color-scheme: light)", color: light },
+      { media: "(prefers-color-scheme: dark)", color: dark },
+    ],
+  };
+}
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { language, locale, t } = await getLanguage();
   return (
-    <html lang={locale} className={geist.variable}>
+    <html lang={locale} data-theme={await getTheme()} className={geist.variable}>
       <body><LanguageProvider language={language} messages={t}>{children}</LanguageProvider></body>
     </html>
   );

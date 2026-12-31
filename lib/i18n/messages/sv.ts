@@ -153,6 +153,16 @@ export const sv: Messages = {
     google: "Fortsätt med Google",
     lookAround: "Se dig omkring med ett exempeltak",
   },
+  preferences: {
+    title: "Appinställningar",
+    intro: "Sparas direkt, bara i den här webbläsaren.",
+    theme: "Färgtema",
+    themeHint: "Ljust eller mörkt läge följer din enhet.",
+    themes: { sunny: "Sol", ocean: "Hav", forest: "Skog", rose: "Ros", lavender: "Lavendel" },
+    temperature: "Temperatur",
+    celsius: "Celsius",
+    fahrenheit: "Fahrenheit",
+  },
   settings: {
     title: "Din anläggning",
     signOut: "Logga ut",

@@ -87,7 +87,9 @@ GitHub runs ESLint, the unit tests, the build, the database tests and the browse
 
 ## Change it
 
-**Components and colours.** Add a shadcn/ui component with `npx shadcn@latest add <name>`. Colours are at the top of `app/globals.css`.
+**Components and colours.** Add a shadcn/ui component with `npx shadcn@latest add <name>`. Colours are in `app/themes.css`.
+
+**Colour themes.** Each theme has a light and a dark block in `app/themes.css`. To add one, copy both, list the theme with its two backgrounds in `lib/preferences.ts`, and name it in every messages file. A unit test checks that no colour is missing.
 
 **Texts.** They are in `lib/i18n/messages`, one file per language.
 

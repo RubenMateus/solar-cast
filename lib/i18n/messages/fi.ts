@@ -153,6 +153,16 @@ export const fi: Messages = {
     google: "Jatka Google-tilillä",
     lookAround: "Tutustu esimerkkikaton avulla",
   },
+  preferences: {
+    title: "Sovelluksen asetukset",
+    intro: "Tallentuvat heti, vain tähän selaimeen.",
+    theme: "Väriteema",
+    themeHint: "Vaalea tai tumma tila seuraa laitettasi.",
+    themes: { sunny: "Aurinko", ocean: "Meri", forest: "Metsä", rose: "Ruusu", lavender: "Laventeli" },
+    temperature: "Lämpötila",
+    celsius: "Celsius",
+    fahrenheit: "Fahrenheit",
+  },
   settings: {
     title: "Järjestelmäsi",
     signOut: "Kirjaudu ulos",
