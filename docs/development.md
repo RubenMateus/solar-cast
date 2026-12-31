@@ -78,7 +78,7 @@ Good places to start reading:
 
 ```sh
 createdb solarcast_test
-psql -d solarcast_test -v ON_ERROR_STOP=1 -q -f supabase/tests/stub.sql $(ls supabase/migrations/*.sql | grep -v schedule | sed 's/^/-f /') -f supabase/tests/access.sql -f supabase/tests/save_settings.sql -f supabase/tests/evening_forecast.sql
+psql -d solarcast_test -v ON_ERROR_STOP=1 -q -f supabase/tests/stub.sql $(ls supabase/migrations/*.sql | grep -v schedule | sed 's/^/-f /') -f supabase/tests/access.sql -f supabase/tests/save_settings.sql -f supabase/tests/evening_forecast.sql -f supabase/tests/delete_account.sql
 ```
 
 They skip the migration ending in `evening_schedule`, because it needs Supabase's scheduler.
