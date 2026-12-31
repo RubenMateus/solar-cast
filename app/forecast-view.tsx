@@ -6,6 +6,7 @@ import type { DayForecast } from "@/lib/forecast";
 import { useLanguage } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/translator";
 import { DEFAULT_LAYOUT, formatLayout, type Layout, LAYOUT_COOKIE, only, type PanelId, parseLayout } from "@/lib/layout";
+import { type TemperatureUnit } from "@/lib/preferences";
 import { DaySummary } from "./day-summary";
 import { DaySwitch } from "./day-switch";
 import { HourlyCard } from "./hourly-card";
@@ -17,6 +18,7 @@ type Props = {
   now: { date: string; hour: number };
   /** Panel power in kWp, all sections together. */
   peakKw: number;
+  temperatureUnit: TemperatureUnit;
   initialView: HourlyView;
   initialLayout: Layout;
   /** The card that asks for the real total, for people with a setup. */
@@ -27,7 +29,7 @@ function remember(cookie: string, value: string) {
   document.cookie = `${cookie}=${value}; path=/; max-age=31536000; samesite=lax`;
 }
 
-export function ForecastView({ days, now, peakKw, initialView, initialLayout, production }: Props) {
+export function ForecastView({ days, now, peakKw, temperatureUnit, initialView, initialLayout, production }: Props) {
   const { t, longDate } = useLanguage();
   const [picked, setPicked] = useState(days[0].date);
   const [view, setView] = useState(initialView);
@@ -43,7 +45,7 @@ export function ForecastView({ days, now, peakKw, initialView, initialLayout, pr
   const cards: Record<PanelId, React.ReactNode> = {
     summary: <DaySummary day={day} title={title} daySwitch={daySwitch} peakKw={peakKw} currentHour={currentHour} tomorrow={isToday ? days[1] : undefined} />,
     week: <WeekCard days={days} today={now.date} picked={day.date} onPick={setPicked} />,
-    hours: <HourlyCard day={day} title={title} daySwitch={daySwitch} currentHour={currentHour} best={best} view={view} onViewChange={changeView} />,
+    hours: <HourlyCard day={day} title={title} daySwitch={daySwitch} currentHour={currentHour} best={best} temperatureUnit={temperatureUnit} view={view} onViewChange={changeView} />,
     production,
   };
   const names: Record<PanelId, string> = {

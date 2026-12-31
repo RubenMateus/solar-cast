@@ -15,7 +15,7 @@ Solar Cast tells you how much energy your solar panels should make over the next
 - **Evening notification:** from 20:00, a message inside the app says what tomorrow should bring.
 - **Forecast and reality:** type in what your panels really made, and compare it with the forecast saved the evening before.
 - **Estimated savings:** add your electricity prices to see what that energy was worth.
-- **Your way:** drag the cards into the order you like. The app comes in 12 languages, follows your device's light or dark mode, and can be added to your phone's home screen.
+- **Your way:** drag the cards into the order you like. Choose from five colour themes, and Celsius or Fahrenheit. The app comes in 12 languages, follows your device's light or dark mode, and can be added to your phone's home screen.
 
 ## Get started
 

@@ -152,6 +152,16 @@ export const da: Messages = {
     google: "Fortsæt med Google",
     lookAround: "Se dig omkring med et eksempeltag",
   },
+  preferences: {
+    title: "Appindstillinger",
+    intro: "Gemmes med det samme, kun i denne browser.",
+    theme: "Farvetema",
+    themeHint: "Lys eller mørk tilstand følger din enhed.",
+    themes: { sunny: "Sol", ocean: "Hav", forest: "Skov", rose: "Rose", lavender: "Lavendel" },
+    temperature: "Temperatur",
+    celsius: "Celsius",
+    fahrenheit: "Fahrenheit",
+  },
   settings: {
     title: "Dit anlæg",
     signOut: "Log ud",

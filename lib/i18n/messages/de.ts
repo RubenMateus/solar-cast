@@ -152,6 +152,16 @@ export const de: Messages = {
     google: "Weiter mit Google",
     lookAround: "Mit einem Beispieldach umsehen",
   },
+  preferences: {
+    title: "App-Einstellungen",
+    intro: "Werden sofort gespeichert, nur für diesen Browser.",
+    theme: "Farbschema",
+    themeHint: "Hell oder dunkel richtet sich nach deinem Gerät.",
+    themes: { sunny: "Sonne", ocean: "Ozean", forest: "Wald", rose: "Rose", lavender: "Lavendel" },
+    temperature: "Temperatur",
+    celsius: "Celsius",
+    fahrenheit: "Fahrenheit",
+  },
   settings: {
     title: "Deine Anlage",
     signOut: "Abmelden",

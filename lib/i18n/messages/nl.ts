@@ -152,6 +152,16 @@ export const nl: Messages = {
     google: "Doorgaan met Google",
     lookAround: "Rondkijken met een voorbeelddak",
   },
+  preferences: {
+    title: "App-instellingen",
+    intro: "Direct opgeslagen, alleen voor deze browser.",
+    theme: "Kleurenthema",
+    themeHint: "Licht of donker volgt je apparaat.",
+    themes: { sunny: "Zon", ocean: "Oceaan", forest: "Bos", rose: "Roze", lavender: "Lavendel" },
+    temperature: "Temperatuur",
+    celsius: "Celsius",
+    fahrenheit: "Fahrenheit",
+  },
   settings: {
     title: "Jouw installatie",
     signOut: "Uitloggen",

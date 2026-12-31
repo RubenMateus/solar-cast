@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "./themes.css";
 
 /* Light or dark follows the device. */
 @custom-variant dark (@media (prefers-color-scheme: dark));
@@ -8,67 +9,6 @@
 :root {
   color-scheme: light dark;
   --radius: 0.75rem;
-
-  --background: #fbf6ee;
-  --foreground: #2b2118;
-  --card: #ffffff;
-  --card-foreground: #2b2118;
-  --popover: #ffffff;
-  --popover-foreground: #2b2118;
-  --primary: #984a00;
-  --primary-foreground: #ffffff;
-  --secondary: #f5ecdd;
-  --secondary-foreground: #2b2118;
-  --muted: #f5ecdd;
-  --muted-foreground: #756555;
-  --accent: #fdf0d8;
-  --accent-foreground: #2b2118;
-  --destructive: #b3261e;
-  --border: #ece2d4;
-  --input: #dccfbd;
-  --ring: #b86500;
-
-  /* Production strength, from weak to strong sun. */
-  --strength-1: #e3a336;
-  --strength-2: #d08212;
-  --strength-3: #b86500;
-  --strength-4: #984a00;
-  --chart-1: #c47f1a;
-  --sun: #e09a1f;
-  --glow-from: #fff3da;
-  --glow-to: #ffe3a6;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #15110d;
-    --foreground: #f7efe4;
-    --card: #211b15;
-    --card-foreground: #f7efe4;
-    --popover: #211b15;
-    --popover-foreground: #f7efe4;
-    --primary: #ffc65c;
-    --primary-foreground: #2b2118;
-    --secondary: #35291a;
-    --secondary-foreground: #f7efe4;
-    --muted: #30271e;
-    --muted-foreground: #b3a392;
-    --accent: #35291a;
-    --accent-foreground: #f7efe4;
-    --destructive: #f2867c;
-    --border: #382e24;
-    --input: #55473a;
-    --ring: #ffb63d;
-
-    --strength-1: #7d5420;
-    --strength-2: #a9701f;
-    --strength-3: #d9952f;
-    --strength-4: #ffc65c;
-    --chart-1: #ffb63d;
-    --sun: #ffc65c;
-    --glow-from: #2a2016;
-    --glow-to: #5a3a10;
-  }
 }
 
 @theme inline {

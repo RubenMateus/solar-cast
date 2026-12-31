@@ -153,6 +153,16 @@ export const nb: Messages = {
     google: "Fortsett med Google",
     lookAround: "Se deg rundt med et eksempeltak",
   },
+  preferences: {
+    title: "Appinnstillinger",
+    intro: "Lagres med en gang, bare i denne nettleseren.",
+    theme: "Fargetema",
+    themeHint: "Lys eller mørk modus følger enheten din.",
+    themes: { sunny: "Sol", ocean: "Hav", forest: "Skog", rose: "Rose", lavender: "Lavendel" },
+    temperature: "Temperatur",
+    celsius: "Celsius",
+    fahrenheit: "Fahrenheit",
+  },
   settings: {
     title: "Anlegget ditt",
     signOut: "Logg ut",

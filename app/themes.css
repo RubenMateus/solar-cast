@@ -1,0 +1,301 @@
+/*
+ * The colour themes people can choose in Settings, each for light and dark. Light or dark follows the device.
+ * To add one, copy a pair of blocks and list its name in lib/preferences.ts.
+ * The attribute works on any element, so Settings can show a sample of each theme.
+ */
+
+:root,
+[data-theme="sunny"] {
+  --background: #fbf6ee;
+  --foreground: #2b2118;
+  --card: #ffffff;
+  --card-foreground: #2b2118;
+  --popover: #ffffff;
+  --popover-foreground: #2b2118;
+  --primary: #984a00;
+  --primary-foreground: #ffffff;
+  --secondary: #f5ecdd;
+  --secondary-foreground: #2b2118;
+  --muted: #f5ecdd;
+  --muted-foreground: #756555;
+  --accent: #fdf0d8;
+  --accent-foreground: #2b2118;
+  --destructive: #b3261e;
+  --border: #ece2d4;
+  --input: #dccfbd;
+  --ring: #b86500;
+
+  /* Production strength, from weak to strong sun. */
+  --strength-1: #e3a336;
+  --strength-2: #d08212;
+  --strength-3: #b86500;
+  --strength-4: #984a00;
+  --chart-1: #c47f1a;
+  --sun: #e09a1f;
+  --glow-from: #fff3da;
+  --glow-to: #ffe3a6;
+}
+
+[data-theme="ocean"] {
+  --background: #f0f8fe;
+  --foreground: #19252d;
+  --card: #ffffff;
+  --card-foreground: #19252d;
+  --popover: #ffffff;
+  --popover-foreground: #19252d;
+  --primary: #006a9a;
+  --primary-foreground: #ffffff;
+  --secondary: #e0f0fb;
+  --secondary-foreground: #19252d;
+  --muted: #e0f0fb;
+  --muted-foreground: #586b79;
+  --accent: #e4f4ff;
+  --accent-foreground: #19252d;
+  --destructive: #b3261e;
+  --border: #d7e6f1;
+  --input: #c1d4e2;
+  --ring: #0086c1;
+  --strength-1: #47bcff;
+  --strength-2: #17a1e4;
+  --strength-3: #0086c1;
+  --strength-4: #006a9a;
+  --chart-1: #249ad8;
+  --sun: #e09a1f;
+  --glow-from: #eaf6ff;
+  --glow-to: #ceebff;
+}
+
+[data-theme="forest"] {
+  --background: #f2f9f3;
+  --foreground: #1c261e;
+  --card: #ffffff;
+  --card-foreground: #1c261e;
+  --popover: #ffffff;
+  --popover-foreground: #1c261e;
+  --primary: #21753c;
+  --primary-foreground: #ffffff;
+  --secondary: #e4f1e6;
+  --secondary-foreground: #1c261e;
+  --muted: #e4f1e6;
+  --muted-foreground: #5c6d5f;
+  --accent: #e3f8e6;
+  --accent-foreground: #1c261e;
+  --destructive: #b3261e;
+  --border: #dae8dc;
+  --input: #c5d6c8;
+  --ring: #359351;
+  --strength-1: #6cc882;
+  --strength-2: #4ead67;
+  --strength-3: #359351;
+  --strength-4: #21753c;
+  --chart-1: #4ea665;
+  --sun: #e09a1f;
+  --glow-from: #e5fbe9;
+  --glow-to: #c1f6cb;
+}
+
+[data-theme="rose"] {
+  --background: #fef4f7;
+  --foreground: #2c1f23;
+  --card: #ffffff;
+  --card-foreground: #2c1f23;
+  --popover: #ffffff;
+  --popover-foreground: #2c1f23;
+  --primary: #983f65;
+  --primary-foreground: #ffffff;
+  --secondary: #fae7ee;
+  --secondary-foreground: #2c1f23;
+  --muted: #fae7ee;
+  --muted-foreground: #786169;
+  --accent: #ffecf2;
+  --accent-foreground: #2c1f23;
+  --destructive: #b3261e;
+  --border: #f0dee4;
+  --input: #e1cad1;
+  --ring: #bb5580;
+  --strength-1: #f689b4;
+  --strength-2: #da6d99;
+  --strength-3: #bb5580;
+  --strength-4: #983f65;
+  --chart-1: #cf6a93;
+  --sun: #e09a1f;
+  --glow-from: #ffeff4;
+  --glow-to: #ffdbe7;
+}
+
+[data-theme="lavender"] {
+  --background: #f7f5fe;
+  --foreground: #24212d;
+  --card: #ffffff;
+  --card-foreground: #24212d;
+  --popover: #ffffff;
+  --popover-foreground: #24212d;
+  --primary: #6c50a0;
+  --primary-foreground: #ffffff;
+  --secondary: #efeafb;
+  --secondary-foreground: #24212d;
+  --muted: #efeafb;
+  --muted-foreground: #6a6579;
+  --accent: #f3efff;
+  --accent-foreground: #24212d;
+  --destructive: #b3261e;
+  --border: #e5e1f1;
+  --input: #d3cde2;
+  --ring: #8868c4;
+  --strength-1: #bc9cfe;
+  --strength-2: #a281e3;
+  --strength-3: #8868c4;
+  --strength-4: #6c50a0;
+  --chart-1: #9b7cd7;
+  --sun: #e09a1f;
+  --glow-from: #f5f2ff;
+  --glow-to: #e9e1ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root,
+  [data-theme="sunny"] {
+    --background: #15110d;
+    --foreground: #f7efe4;
+    --card: #211b15;
+    --card-foreground: #f7efe4;
+    --popover: #211b15;
+    --popover-foreground: #f7efe4;
+    --primary: #ffc65c;
+    --primary-foreground: #2b2118;
+    --secondary: #35291a;
+    --secondary-foreground: #f7efe4;
+    --muted: #30271e;
+    --muted-foreground: #b3a392;
+    --accent: #35291a;
+    --accent-foreground: #f7efe4;
+    --destructive: #f2867c;
+    --border: #382e24;
+    --input: #55473a;
+    --ring: #ffb63d;
+    --strength-1: #7d5420;
+    --strength-2: #a9701f;
+    --strength-3: #d9952f;
+    --strength-4: #ffc65c;
+    --chart-1: #ffb63d;
+    --sun: #ffc65c;
+    --glow-from: #2a2016;
+    --glow-to: #5a3a10;
+  }
+
+  [data-theme="ocean"] {
+    --background: #0e1316;
+    --foreground: #e6f2fb;
+    --card: #161d22;
+    --card-foreground: #e6f2fb;
+    --popover: #161d22;
+    --popover-foreground: #e6f2fb;
+    --primary: #9fd9ff;
+    --primary-foreground: #19252d;
+    --secondary: #1c2e39;
+    --secondary-foreground: #e6f2fb;
+    --muted: #1f2b32;
+    --muted-foreground: #95a9b7;
+    --accent: #1c2e39;
+    --accent-foreground: #e6f2fb;
+    --destructive: #f2867c;
+    --border: #26323a;
+    --input: #3c4c58;
+    --ring: #86d0ff;
+    --strength-1: #256489;
+    --strength-2: #2886ba;
+    --strength-3: #3cb0f0;
+    --strength-4: #9fd9ff;
+    --chart-1: #86d0ff;
+    --sun: #ffc65c;
+    --glow-from: #17242c;
+    --glow-to: #144763;
+  }
+
+  [data-theme="forest"] {
+    --background: #0f1310;
+    --foreground: #e9f4eb;
+    --card: #181e19;
+    --card-foreground: #e9f4eb;
+    --popover: #181e19;
+    --popover-foreground: #e9f4eb;
+    --primary: #8ee9a2;
+    --primary-foreground: #1c261e;
+    --secondary: #213024;
+    --secondary-foreground: #e9f4eb;
+    --muted: #222c24;
+    --muted-foreground: #9aab9d;
+    --accent: #213024;
+    --accent-foreground: #e9f4eb;
+    --destructive: #f2867c;
+    --border: #29332a;
+    --input: #404e42;
+    --ring: #79e092;
+    --strength-1: #396b45;
+    --strength-2: #48905a;
+    --strength-3: #62bc78;
+    --strength-4: #8ee9a2;
+    --chart-1: #79e092;
+    --sun: #ffc65c;
+    --glow-from: #1b251c;
+    --glow-to: #244c2e;
+  }
+
+  [data-theme="rose"] {
+    --background: #161012;
+    --foreground: #faecf0;
+    --card: #22191c;
+    --card-foreground: #faecf0;
+    --popover: #22191c;
+    --popover-foreground: #faecf0;
+    --primary: #ffb9d2;
+    --primary-foreground: #2c1f23;
+    --secondary: #38252c;
+    --secondary-foreground: #faecf0;
+    --muted: #322529;
+    --muted-foreground: #b79ea6;
+    --accent: #38252c;
+    --accent-foreground: #faecf0;
+    --destructive: #f2867c;
+    --border: #3a2b30;
+    --input: #57444a;
+    --ring: #ffa8c8;
+    --strength-1: #84485f;
+    --strength-2: #b35e80;
+    --strength-3: #e77ea8;
+    --strength-4: #ffb9d2;
+    --chart-1: #ffa8c8;
+    --sun: #ffc65c;
+    --glow-from: #2c1d22;
+    --glow-to: #5f3143;
+  }
+
+  [data-theme="lavender"] {
+    --background: #121116;
+    --foreground: #f1eefb;
+    --card: #1d1b22;
+    --card-foreground: #f1eefb;
+    --popover: #1d1b22;
+    --popover-foreground: #f1eefb;
+    --primary: #d6c6ff;
+    --primary-foreground: #24212d;
+    --secondary: #2d2839;
+    --secondary-foreground: #f1eefb;
+    --muted: #2a2732;
+    --muted-foreground: #a8a2b7;
+    --accent: #2d2839;
+    --accent-foreground: #f1eefb;
+    --destructive: #f2867c;
+    --border: #312e3a;
+    --input: #4c4758;
+    --ring: #cdb8ff;
+    --strength-1: #645288;
+    --strength-2: #876dba;
+    --strength-3: #b090ef;
+    --strength-4: #d6c6ff;
+    --chart-1: #cdb8ff;
+    --sun: #ffc65c;
+    --glow-from: #23202c;
+    --glow-to: #473963;
+  }
+}

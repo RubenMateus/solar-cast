@@ -162,6 +162,16 @@ export const en = {
     google: "Continue with Google",
     lookAround: "Look around with an example roof",
   },
+  preferences: {
+    title: "App settings",
+    intro: "Saved right away, for this browser only.",
+    theme: "Colour theme",
+    themeHint: "Light or dark follows your device.",
+    themes: { sunny: "Sunny", ocean: "Ocean", forest: "Forest", rose: "Rose", lavender: "Lavender" },
+    temperature: "Temperature",
+    celsius: "Celsius",
+    fahrenheit: "Fahrenheit",
+  },
   settings: {
     title: "Your setup",
     signOut: "Sign out",

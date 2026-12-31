@@ -152,6 +152,16 @@ export const es: Messages = {
     google: "Continuar con Google",
     lookAround: "Explorar con un tejado de ejemplo",
   },
+  preferences: {
+    title: "Ajustes de la aplicación",
+    intro: "Se guardan al momento, solo en este navegador.",
+    theme: "Tema de color",
+    themeHint: "El modo claro u oscuro sigue el de tu dispositivo.",
+    themes: { sunny: "Sol", ocean: "Océano", forest: "Bosque", rose: "Rosa", lavender: "Lavanda" },
+    temperature: "Temperatura",
+    celsius: "Celsius",
+    fahrenheit: "Fahrenheit",
+  },
   settings: {
     title: "Tu instalación",
     signOut: "Cerrar sesión",
