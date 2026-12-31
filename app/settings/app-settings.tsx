@@ -17,9 +17,10 @@ export async function AppSettings() {
 
   return (
     <section className="mt-8 grid gap-3.5">
-      <div>
+      {/* Lines up with the text inside the cards. */}
+      <div className="px-4">
         <h2 className="text-xl font-semibold">{t.preferences.title}</h2>
-        <p className="mt-1 text-muted-foreground">{t.preferences.intro}</p>
+        <p className="mt-1 text-sm text-muted-foreground">{t.preferences.intro}</p>
       </div>
       <Card>
         <CardHeader>
