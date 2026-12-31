@@ -58,4 +58,8 @@ Other users can't see any of it. The app has no ads or visitor tracking of its o
 - [Developer guide](docs/development.md): run, test and change the app
 - [Design notes](docs/design.md): the formulas, and why things work the way they do
 
+## License
+
+Solar Cast is open source under the [MIT License](LICENSE).
+
 Weather data by [Open-Meteo](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
