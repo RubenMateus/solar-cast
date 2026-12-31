@@ -171,6 +171,8 @@ The app works these out when you open a page, and doesn't keep them:
 
 All except the sign-in stay in one browser and don't follow you to another device. The app sets no advertising or tracking cookies.
 
+Your browser also keeps a small script with the loading screen, so that it can show at once. It holds nothing about you.
+
 ## Who can see it
 
 - **You** can see and change your own data. The database checks this for every request ([row level security](https://supabase.com/docs/guides/database/postgres/row-level-security)), so one user can't read another's rows even if the app has a mistake.

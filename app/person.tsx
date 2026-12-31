@@ -1,13 +1,14 @@
 "use client";
 
-import { createContext, useContext } from "react";
+import { createContext, use } from "react";
 import type { Person } from "@/lib/supabase/person";
 
-const PersonContext = createContext<Person | null>(null);
+const PersonContext = createContext<Promise<Person | null>>(Promise.resolve(null));
 
 /** Set once around every page, so the loading and error pages know who is signed in too. */
 export const PersonProvider = PersonContext.Provider;
-export const usePerson = () => useContext(PersonContext);
+/** Waits for the answer, so use it inside a Suspense boundary. */
+export const usePerson = () => use(use(PersonContext));
 
 const hideBroken = (image: HTMLImageElement | null) => {
   if (image?.complete && !image.naturalWidth) image.hidden = true;
