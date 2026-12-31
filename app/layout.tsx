@@ -5,6 +5,7 @@ import { LanguageProvider } from "@/lib/i18n/client";
 import { getLanguage } from "@/lib/i18n/server";
 import { parseTheme, THEME_COOKIE, THEMES } from "@/lib/preferences";
 import { getPerson } from "@/lib/supabase/person";
+import { LoadingScreen } from "./loading-screen";
 import { PersonProvider } from "./person";
 import "./globals.css";
 
@@ -36,8 +37,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang={locale} data-theme={await getTheme()} className={geist.variable}>
       <body>
+        <LoadingScreen />
         <LanguageProvider language={language} messages={t}>
-          <PersonProvider value={await getPerson()}>{children}</PersonProvider>
+          {/* Not awaited, so the page can start to show before we know who it is. */}
+          <PersonProvider value={getPerson()}>{children}</PersonProvider>
         </LanguageProvider>
       </body>
     </html>

@@ -81,6 +81,15 @@ Below the setup on the settings page are the choices about the app itself: colou
 - Light or dark still follows the device, in every theme.
 - Weather is fetched and calculated with in Celsius. Fahrenheit is only worked out when a temperature is shown.
 
+## Opening the app
+
+The server checks the sign-in before it sends anything, and it takes longer after a quiet period. Until then the browser has nothing to show, which is a black screen on a dark device.
+
+- After the first visit, a small script stays in the browser (a service worker, `lib/loading-screen.ts`). If the server hasn't answered within 0.2 seconds, it shows the logo on the chosen theme's background.
+- The loading screen reloads itself at once, and the browser keeps showing it until the page starts to arrive. The script hands over the answer it was already waiting for, so the server is asked only once.
+- The script keeps the loading screen only, never pages or personal data. The app still needs a connection.
+- A first visit can't have this. The page doesn't wait to find out whose picture goes in the header, so its outline shows sooner.
+
 ## Approaches considered
 
 - **Schedule in the database (chosen):** can retry through the night. Vercel's free plan only runs a job once a day.

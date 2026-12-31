@@ -13,6 +13,8 @@ export default defineConfig({
     baseURL: APP,
     locale: "en-GB",
     timezoneId: "Europe/Lisbon",
+    // The loading screen would come between a test and its page. loading.spec.ts turns it on.
+    serviceWorkers: "block",
     screenshot: "only-on-failure",
     trace: "on-first-retry",
   },

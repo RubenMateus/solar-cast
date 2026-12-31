@@ -101,6 +101,8 @@ GitHub runs ESLint, the unit tests, the build, the database tests and the browse
 
 **Logo.** It is drawn in `app/icon.svg`. If you change it, export `app/favicon.ico`, `app/apple-icon.png` and `public/icon-*.png` again.
 
+**Loading screen.** It is in `lib/loading-screen.ts` and only works in the built app (`npm run build`, then `npm start`), not in `npm run dev`. The browser tests turn it off, except `e2e/loading.spec.ts`.
+
 **Database.** Add a new file to `supabase/migrations` rather than changing an old one. If it stores something new, add it to [services and stored data](data-and-services.md) too.
 
 ## Put it online

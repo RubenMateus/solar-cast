@@ -2,8 +2,10 @@
 
 import { Bell, ChartNoAxesColumn, Settings } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n/client";
+import type { Person } from "@/lib/supabase/person";
 import { cn } from "@/lib/utils";
 import { PersonPicture, usePerson } from "./person";
 
@@ -19,7 +21,6 @@ type Props = {
 
 export function AppShell({ subtitle, unread, children }: Props) {
   const { t } = useLanguage();
-  const person = usePerson();
   return (
     <main className="mx-auto max-w-xl px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] lg:max-w-5xl">
       {/* On phones the subtitle gets its own row, because the links fill the first one. */}
@@ -36,13 +37,24 @@ export function AppShell({ subtitle, unread, children }: Props) {
           <Link href="/history" className={buttonVariants({ variant: "ghost", className: NAV_LINK })}>
             <ChartNoAxesColumn aria-hidden /> {t.app.history}
           </Link>
-          {/* The picture takes the place of the cog, because phones have no room for both. */}
-          <Link href="/settings" title={person?.email} className={buttonVariants({ variant: "ghost", className: NAV_LINK })}>
-            {person ? <PersonPicture person={person} /> : <Settings aria-hidden />} {t.app.settings}
-          </Link>
+          <Suspense fallback={<SettingsLink person={null} />}>
+            <PersonalSettingsLink />
+          </Suspense>
         </nav>
       </header>
       {children}
     </main>
   );
 }
+
+/** The user's picture takes the place of the cog, because phones have no room for both. */
+function SettingsLink({ person }: { person: Person | null }) {
+  const { t } = useLanguage();
+  return (
+    <Link href="/settings" title={person?.email} className={buttonVariants({ variant: "ghost", className: NAV_LINK })}>
+      {person ? <PersonPicture person={person} /> : <Settings aria-hidden />} {t.app.settings}
+    </Link>
+  );
+}
+
+const PersonalSettingsLink = () => <SettingsLink person={usePerson()} />;

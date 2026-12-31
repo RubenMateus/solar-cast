@@ -25,6 +25,8 @@ const refused = new Set<string>();
 const UNSAVABLE_PLACE = "Broken";
 /** Deleting days, or the account, fails for a home with this name. */
 const UNDELETABLE_PLACE = "Stuck";
+/** Checking who is signed in is slow for a home with this name. */
+const SLOW_PLACE = "Slowville";
 /** The only token the evening job accepts. */
 const JOB_TOKEN = "evening-token";
 
@@ -106,7 +108,11 @@ async function answer(request: IncomingMessage, url: URL): Promise<unknown> {
   switch (`${request.method} ${url.pathname}`) {
     case "GET /health": return {};
     case "POST /auth/v1/token": return session();
-    case "GET /auth/v1/user": return authUser(signedIn(request)[0]);
+    case "GET /auth/v1/user": {
+      const [id, { home }] = signedIn(request);
+      if (home?.place === SLOW_PLACE) await new Promise((resolve) => setTimeout(resolve, 1000));
+      return authUser(id);
+    }
     case "POST /auth/v1/logout": return null;
     case "GET /rest/v1/homes": {
       const { home } = signedIn(request)[1];
