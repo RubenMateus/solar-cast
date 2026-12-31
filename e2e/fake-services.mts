@@ -61,14 +61,21 @@ function weather() {
 }
 
 const base64 = (value: object) => Buffer.from(JSON.stringify(value)).toString("base64url");
-const authUser = (id: string) => ({ id, aud: "authenticated", role: "authenticated", email: "test@example.com" });
+/** A picture without a face, as Google would host it. */
+const PICTURE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#2f6f73"/><circle cx="48" cy="38" r="17" fill="#f6d9b0"/><path d="M14 96a34 34 0 0 1 68 0" fill="#f6d9b0"/></svg>`;
+const EMAIL = "test@example.com";
+const authUser = (id: string) => ({ id, aud: "authenticated", role: "authenticated", email: EMAIL });
 
 function session() {
   const id = randomUUID();
   users.set(id, { home: null, weather: null, production: new Map(), deletedForecasts: new Set() });
   const expires_at = Math.floor(Date.now() / 1000) + 3600;
+  const claims = {
+    sub: id, exp: expires_at, email: EMAIL,
+    user_metadata: { full_name: "Test User", avatar_url: `http://localhost:${PORT}/picture` },
+  };
   // With HS256 the Supabase client asks the server who the user is, so the signature isn't checked.
-  const access_token = `${base64({ alg: "HS256", typ: "JWT" })}.${base64({ sub: id, exp: expires_at })}.${base64({})}`;
+  const access_token = `${base64({ alg: "HS256", typ: "JWT" })}.${base64(claims)}.${base64({})}`;
   return { access_token, token_type: "bearer", expires_in: 3600, expires_at, refresh_token: randomUUID(), user: authUser(id) };
 }
 
@@ -163,6 +170,10 @@ createServer(async (request, response) => {
     const back = new URL(url.searchParams.get("redirect_to") ?? "");
     back.searchParams.set("code", randomUUID());
     response.writeHead(302, { location: back.href }).end();
+    return;
+  }
+  if (url.pathname === "/picture") {
+    response.writeHead(200, { "content-type": "image/svg+xml" }).end(PICTURE);
     return;
   }
   try {

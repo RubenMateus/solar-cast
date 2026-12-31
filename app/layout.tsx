@@ -4,6 +4,8 @@ import { cookies } from "next/headers";
 import { LanguageProvider } from "@/lib/i18n/client";
 import { getLanguage } from "@/lib/i18n/server";
 import { parseTheme, THEME_COOKIE, THEMES } from "@/lib/preferences";
+import { getPerson } from "@/lib/supabase/person";
+import { PersonProvider } from "./person";
 import "./globals.css";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
@@ -33,7 +35,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const { language, locale, t } = await getLanguage();
   return (
     <html lang={locale} data-theme={await getTheme()} className={geist.variable}>
-      <body><LanguageProvider language={language} messages={t}>{children}</LanguageProvider></body>
+      <body>
+        <LanguageProvider language={language} messages={t}>
+          <PersonProvider value={await getPerson()}>{children}</PersonProvider>
+        </LanguageProvider>
+      </body>
     </html>
   );
 }
