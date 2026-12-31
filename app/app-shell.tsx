@@ -28,13 +28,13 @@ export function AppShell({ subtitle, unread, children }: Props) {
         <h1 className={cn("text-[1.0625rem] font-semibold whitespace-nowrap", subtitle ? "sm:self-end" : "sm:row-span-2")}><Link href="/">Solar Cast</Link></h1>
         {subtitle && <p className="col-span-full row-start-2 mt-1.5 text-[0.8125rem] text-muted-foreground sm:col-span-1 sm:col-start-2 sm:mt-0 sm:self-start">{subtitle}</p>}
         <nav className="col-start-3 row-start-1 -mr-1 flex justify-self-end sm:-mr-2.5 sm:row-span-2">
-          <Link href="/history" className={buttonVariants({ variant: "ghost", className: NAV_LINK })}>
-            <ChartNoAxesColumn aria-hidden /> {t.app.history}
-          </Link>
           <Link href="/notifications" aria-label={unread ? t.notifications.bellNew : t.notifications.title}
             className={buttonVariants({ variant: "ghost", className: "relative h-11 w-9 px-0 sm:w-11 [&_svg]:size-5" })}>
             <Bell aria-hidden />
             {unread && <span className="absolute top-2 right-1 sm:right-2 size-2.5 rounded-full bg-strength-4 ring-2 ring-background" />}
+          </Link>
+          <Link href="/history" className={buttonVariants({ variant: "ghost", className: NAV_LINK })}>
+            <ChartNoAxesColumn aria-hidden /> {t.app.history}
           </Link>
           {/* The picture takes the place of the cog, because phones have no room for both. */}
           <Link href="/settings" title={person?.email} className={buttonVariants({ variant: "ghost", className: NAV_LINK })}>
