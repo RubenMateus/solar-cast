@@ -43,9 +43,9 @@ export function ForecastView({ days, now, peakKw, temperatureUnit, initialView, 
   const daySwitch = days.length > 1 && <DaySwitch onStep={stepDay} />;
 
   const cards: Record<PanelId, React.ReactNode> = {
-    summary: <DaySummary day={day} title={title} daySwitch={daySwitch} peakKw={peakKw} currentHour={currentHour} tomorrow={isToday ? days[1] : undefined} />,
+    summary: <DaySummary day={day} title={title} daySwitch={daySwitch} onStep={stepDay} peakKw={peakKw} currentHour={currentHour} tomorrow={isToday ? days[1] : undefined} />,
     week: <WeekCard days={days} today={now.date} picked={day.date} onPick={setPicked} />,
-    hours: <HourlyCard day={day} title={title} daySwitch={daySwitch} currentHour={currentHour} best={best} temperatureUnit={temperatureUnit} view={view} onViewChange={changeView} />,
+    hours: <HourlyCard day={day} title={title} daySwitch={daySwitch} onStep={stepDay} currentHour={currentHour} best={best} temperatureUnit={temperatureUnit} view={view} onViewChange={changeView} />,
     production,
   };
   const names: Record<PanelId, string> = {
