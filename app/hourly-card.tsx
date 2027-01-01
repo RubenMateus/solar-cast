@@ -10,6 +10,7 @@ import type { DayForecast } from "@/lib/forecast";
 import { useLanguage } from "@/lib/i18n/client";
 import { type TemperatureUnit } from "@/lib/preferences";
 import { HourlyList } from "./hourly-list";
+import { useSwipe } from "./use-swipe";
 
 // The chart library is only downloaded by people who use the curve.
 const HourlyCurve = dynamic(() => import("./hourly-curve").then((m) => m.HourlyCurve), {
@@ -20,6 +21,7 @@ type Props = {
   day: DayForecast;
   title: string;
   daySwitch: React.ReactNode;
+  onStep: (by: -1 | 1) => void;
   /** The current hour, when the day shown is today. */
   currentHour: number | null;
   /** The best hour of the whole week, so a cloudy day looks like one. */
@@ -29,13 +31,14 @@ type Props = {
   onViewChange: (view: HourlyView) => void;
 };
 
-export function HourlyCard({ day, title, daySwitch, currentHour, best, temperatureUnit, view, onViewChange }: Props) {
+export function HourlyCard({ day, title, daySwitch, onStep, currentHour, best, temperatureUnit, view, onViewChange }: Props) {
   const { t } = useLanguage();
+  const { area, moving } = useSwipe(onStep);
   const hours = day.hours.filter((h) => h.kwh >= 0.005);
 
   return (
     <Tabs value={view} onValueChange={(value) => onViewChange(parseView(value))}>
-      <Card>
+      <Card {...area}>
         <CardHeader>
           <CardTitle className="self-center"><h2>{t.forecast.hourByHour}</h2></CardTitle>
           <CardDescription className="col-span-full mt-1 flex items-center gap-2.5">
@@ -49,7 +52,7 @@ export function HourlyCard({ day, title, daySwitch, currentHour, best, temperatu
             </TabsList>
           </CardAction>
         </CardHeader>
-        <CardContent>
+        <CardContent ref={moving}>
           {hours.length === 0 ? <p>{t.forecast.noProduction}</p> : (
             <>
               <TabsContent value="list"><HourlyList hours={hours} currentHour={currentHour} best={best} temperatureUnit={temperatureUnit} /></TabsContent>

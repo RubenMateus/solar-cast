@@ -10,7 +10,7 @@ Solar Cast tells you how much energy your solar panels should make over the next
 
 ## What it does
 
-- **Forecast:** expected kWh and weather for today and the next 6 days. Pick a day to see it hour by hour, as a list or a curve.
+- **Forecast:** expected kWh and weather for today and the next 6 days. Pick a day, or swipe to it on your phone, to see it hour by hour, as a list or a curve.
 - **Best hours:** how good a solar day it is, and when to run big appliances such as the dishwasher.
 - **Evening notification:** from 20:00, a message inside the app says what tomorrow should bring.
 - **Forecast and reality:** type in what your panels really made, and compare it with the forecast saved the evening before.

@@ -2,23 +2,27 @@ import { Card, CardContent } from "@/components/ui/card";
 import { dayRating } from "@/lib/advice";
 import type { DayForecast } from "@/lib/forecast";
 import { useLanguage } from "@/lib/i18n/client";
+import { cn } from "@/lib/utils";
 import { DayAdvice } from "./day-advice";
+import { useSwipe } from "./use-swipe";
 import { WeatherIcon } from "./weather-icon";
 
 type Props = {
   day: DayForecast;
   title: string;
   daySwitch: React.ReactNode;
+  onStep: (by: -1 | 1) => void;
   peakKw: number;
   currentHour: number | null;
   tomorrow: DayForecast | undefined;
 };
 
-export function DaySummary({ day, title, daySwitch, peakKw, currentHour, tomorrow }: Props) {
+export function DaySummary({ day, title, daySwitch, onStep, peakKw, currentHour, tomorrow }: Props) {
   const { t, number } = useLanguage();
+  const { area, moving } = useSwipe(onStep);
   return (
-    <Card className="bg-linear-135 from-glow-from to-glow-to">
-      <CardContent className="grid gap-4">
+    <Card {...area} className={cn("bg-linear-135 from-glow-from to-glow-to", area.className)}>
+      <CardContent ref={moving} className="grid gap-4">
         <div className="flex items-center justify-between gap-4">
           <div aria-live="polite">
             <div className="mb-1 flex items-center gap-2.5">
