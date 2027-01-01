@@ -4,9 +4,14 @@ test.use({ hasTouch: true });
 
 const day = (page: Page, index: number) => page.getByRole("button", { name: /kWh/ }).nth(index);
 
+/** The day next to the current one, which is only there while the card moves. */
+const beside = (page: Page) => page.locator("main [inert]");
+const settled = (page: Page) => expect(beside(page)).toHaveCount(0);
+
 /** Moves a real finger, so the browser decides itself what scrolls. */
 async function swipe(page: Page, target: string, by: { x?: number; y?: number }, beforeLettingGo?: () => Promise<void>) {
   const element = page.locator(target);
+  await settled(page);
   await expect(element).toBeVisible();
   // A finger moved before the page's scripts run does nothing, which would prove nothing.
   await expect.poll(() => element.evaluate((e) => Object.keys(e).some((key) => key.startsWith("__reactProps")))).toBe(true);
@@ -36,10 +41,33 @@ for (const card of ["[data-card=summary]", "[data-card=hours] table"]) {
   });
 }
 
+for (const [card, tab] of [["summary", "List"], ["hours", "List"], ["hours", "Curve"]]) {
+  test(`shows the days beside it during a swipe on the ${card} card (${tab})`, async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("tab", { name: tab }).click();
+    for (const [x, other] of [[-150, 1], [150, 6]]) {
+      const name = (await day(page, other).getAttribute("aria-label"))!.split(/, \d/)[0];
+      // The arrows' row can be swiped in both views; on the curve a finger picks an hour.
+      await swipe(page, `[data-card=${card}] h2`, { x }, async () => {
+        await expect(beside(page)).toBeInViewport();
+        await expect(beside(page).getByText(name, { exact: true })).toBeAttached();
+        await expect(day(page, 0)).toHaveAttribute("aria-pressed", "true");
+      });
+      await expect(day(page, other)).toHaveAttribute("aria-pressed", "true");
+      await settled(page);
+      await expect(page.locator(`[data-card=${card}]`).getByText(name, { exact: true })).toBeInViewport({ ratio: 1 });
+      await day(page, 0).click();
+    }
+  });
+}
+
 test("keeps the day after a short swipe, and puts the card back", async ({ page }) => {
   await page.goto("/");
   await swipe(page, "[data-card=summary]", { x: -30 });
-  await expect(page.locator("[data-card=summary] [data-slot=card-content]")).not.toHaveAttribute("style", /translate/);
+  await settled(page);
+  const title = page.locator("[data-card=summary] h2");
+  await expect(title).toHaveText("Today");
+  await expect(title).toBeInViewport({ ratio: 1 });
   await expect(day(page, 0)).toHaveAttribute("aria-pressed", "true");
 });
 
