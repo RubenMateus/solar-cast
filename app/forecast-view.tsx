@@ -7,6 +7,7 @@ import { useLanguage } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/translator";
 import { DEFAULT_LAYOUT, formatLayout, type Layout, LAYOUT_COOKIE, only, type PanelId, parseLayout } from "@/lib/layout";
 import { type TemperatureUnit } from "@/lib/preferences";
+import type { ShownDay } from "./day-slides";
 import { DaySummary } from "./day-summary";
 import { DaySwitch } from "./day-switch";
 import { HourlyCard } from "./hourly-card";
@@ -35,17 +36,15 @@ export function ForecastView({ days, now, peakKw, temperatureUnit, initialView, 
   const [view, setView] = useState(initialView);
   const [layout, setLayout] = useState(initialLayout);
   const day = days.find((d) => d.date === picked) ?? days[0];
-  const isToday = day.date === now.date;
-  const currentHour = isToday ? now.hour : null;
-  const title = isToday ? t.forecast.today : longDate(day.date);
+  const shownDays = { previous: show(dayAway(-1)), current: show(day), next: show(dayAway(1)) };
   const best = Math.max(...days.flatMap((d) => d.hours.map((h) => h.kwh)));
 
   const daySwitch = days.length > 1 && <DaySwitch onStep={stepDay} />;
 
   const cards: Record<PanelId, React.ReactNode> = {
-    summary: <DaySummary day={day} title={title} daySwitch={daySwitch} onStep={stepDay} peakKw={peakKw} currentHour={currentHour} tomorrow={isToday ? days[1] : undefined} />,
+    summary: <DaySummary days={shownDays} daySwitch={daySwitch} onStep={stepDay} peakKw={peakKw} />,
     week: <WeekCard days={days} today={now.date} picked={day.date} onPick={setPicked} />,
-    hours: <HourlyCard day={day} title={title} daySwitch={daySwitch} onStep={stepDay} currentHour={currentHour} best={best} temperatureUnit={temperatureUnit} view={view} onViewChange={changeView} />,
+    hours: <HourlyCard days={shownDays} daySwitch={daySwitch} onStep={stepDay} best={best} temperatureUnit={temperatureUnit} view={view} onViewChange={changeView} />,
     production,
   };
   const names: Record<PanelId, string> = {
@@ -57,8 +56,18 @@ export function ForecastView({ days, now, peakKw, temperatureUnit, initialView, 
   const shown = only(layout, DEFAULT_LAYOUT.flat().filter((id) => cards[id]));
 
   /** Goes round: after the last day comes the first. */
+  function dayAway(by: -1 | 1) {
+    return days[(days.indexOf(day) + by + days.length) % days.length];
+  }
+
   function stepDay(by: -1 | 1) {
-    setPicked(days[(days.indexOf(day) + by + days.length) % days.length].date);
+    setPicked(dayAway(by).date);
+  }
+
+  function show(day: DayForecast): ShownDay {
+    return day.date === now.date
+      ? { day, title: t.forecast.today, currentHour: now.hour, tomorrow: days[1] }
+      : { day, title: longDate(day.date), currentHour: null, tomorrow: undefined };
   }
 
   function changeView(next: HourlyView) {

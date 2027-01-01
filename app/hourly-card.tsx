@@ -2,13 +2,14 @@
 
 import { ChartSpline, List } from "lucide-react";
 import dynamic from "next/dynamic";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { parseView, type HourlyView } from "@/lib/display";
-import type { DayForecast } from "@/lib/forecast";
 import { useLanguage } from "@/lib/i18n/client";
 import { type TemperatureUnit } from "@/lib/preferences";
+import { cn } from "@/lib/utils";
+import { DaySlides, type ShownDays } from "./day-slides";
 import { HourlyList } from "./hourly-list";
 import { useSwipe } from "./use-swipe";
 
@@ -18,12 +19,10 @@ const HourlyCurve = dynamic(() => import("./hourly-curve").then((m) => m.HourlyC
 });
 
 type Props = {
-  day: DayForecast;
-  title: string;
+  days: ShownDays;
+  /** The arrows, when there is more than one day. */
   daySwitch: React.ReactNode;
   onStep: (by: -1 | 1) => void;
-  /** The current hour, when the day shown is today. */
-  currentHour: number | null;
   /** The best hour of the whole week, so a cloudy day looks like one. */
   best: number;
   temperatureUnit: TemperatureUnit;
@@ -31,20 +30,16 @@ type Props = {
   onViewChange: (view: HourlyView) => void;
 };
 
-export function HourlyCard({ day, title, daySwitch, onStep, currentHour, best, temperatureUnit, view, onViewChange }: Props) {
+export function HourlyCard({ days, daySwitch, onStep, best, temperatureUnit, view, onViewChange }: Props) {
   const { t } = useLanguage();
-  const { area, moving } = useSwipe(onStep);
-  const hours = day.hours.filter((h) => h.kwh >= 0.005);
+  const { area, track, slides } = useSwipe(onStep, !!daySwitch);
+  const Hours = { list: HourlyList, curve: HourlyCurve }[view];
 
   return (
     <Tabs value={view} onValueChange={(value) => onViewChange(parseView(value))}>
-      <Card {...area}>
+      <Card {...area} className={cn("gap-2", area.className)}>
         <CardHeader>
           <CardTitle className="self-center"><h2>{t.forecast.hourByHour}</h2></CardTitle>
-          <CardDescription className="col-span-full mt-1 flex items-center gap-2.5">
-            {daySwitch}
-            {title}
-          </CardDescription>
           <CardAction className="row-span-1">
             <TabsList aria-label={t.forecast.hourlyView}>
               <TabsTrigger value="list"><List aria-hidden /> {t.forecast.list}</TabsTrigger>
@@ -52,15 +47,25 @@ export function HourlyCard({ day, title, daySwitch, onStep, currentHour, best, t
             </TabsList>
           </CardAction>
         </CardHeader>
-        <CardContent ref={moving}>
-          {hours.length === 0 ? <p>{t.forecast.noProduction}</p> : (
-            <>
-              <TabsContent value="list"><HourlyList hours={hours} currentHour={currentHour} best={best} temperatureUnit={temperatureUnit} /></TabsContent>
-              <TabsContent value="curve">
-                <HourlyCurve key={day.date} hours={hours} title={title} currentHour={currentHour} best={best} temperatureUnit={temperatureUnit} />
-              </TabsContent>
-            </>
-          )}
+        <CardContent>
+          <TabsContent key={view} value={view}>
+            <DaySlides track={track} slides={slides} days={days}>
+              {({ day, title, currentHour }) => {
+                const hours = day.hours.filter((h) => h.kwh >= 0.005);
+                return (
+                  <>
+                    <div className="mb-4 flex items-center gap-2.5 text-muted-foreground">
+                      {daySwitch}
+                      {title}
+                    </div>
+                    {hours.length === 0 ? <p>{t.forecast.noProduction}</p> : (
+                      <Hours key={day.date} hours={hours} title={title} currentHour={currentHour} best={best} temperatureUnit={temperatureUnit} />
+                    )}
+                  </>
+                );
+              }}
+            </DaySlides>
+          </TabsContent>
         </CardContent>
       </Card>
     </Tabs>
